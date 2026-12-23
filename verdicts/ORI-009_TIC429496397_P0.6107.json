@@ -1,0 +1,158 @@
+{
+ "submission": "submissions/ORI-009/TIC429496397_P0.6107.json",
+ "status": "done",
+ "verdict": "rejected",
+ "reasons": [
+  "FA: not enough valid transits",
+  "FA: events not unique in phased light curve",
+  "FA: unphysical transit orbit",
+  "FP: radius too large",
+  "FP: significant secondary",
+  "FPP 0.992 >= 0.5",
+  "NFPP 9.54e-01 >= 0.001"
+ ],
+ "gate": {
+  "gate_version": "0.4.2",
+  "run_at": "2026-12-23T22:20:09+00:00",
+  "input": {
+   "tic": 429496397,
+   "period_days": 0.61066,
+   "epoch_btjd": 2474.3953,
+   "duration_hours": 1.5
+  },
+  "policy": {
+   "max_fpp": 0.5,
+   "max_nfpp": 0.001,
+   "fpp_statistic": "median",
+   "triceratops_runs": 5,
+   "triceratops_early_stop": true,
+   "triceratops_budget_min": 75,
+   "triceratops_hard_limit_min": 100,
+   "max_lc_sectors": 12,
+   "max_pixel_sectors": 4,
+   "period_tol": 0.01
+  },
+  "stages": {
+   "leo_vetter": {
+    "passed": false,
+    "false_alarm_failures": [
+     "FA: not enough valid transits",
+     "FA: events not unique in phased light curve",
+     "FA: unphysical transit orbit"
+    ],
+    "false_positive_failures": [
+     "FP: radius too large",
+     "FP: significant secondary"
+    ],
+    "pixel_tests": "ran",
+    "metrics": {
+     "MES": 17.275846022415138,
+     "N_transit": 110.0,
+     "SHP": 0.39440777778508845,
+     "dep": 0.04167838377088573,
+     "transit_per": 0.6107451200591406,
+     "transit_epo": 2474.3891586358973,
+     "transit_dur": 0.16958131404736637,
+     "transit_RpRs": 0.435296775309484,
+     "transit_b": 0.999999984710298,
+     "Rp": 42.54315331896803,
+     "offset_qual": 1.84444416913507,
+     "offset_mean": 1.4532540783508603
+    },
+    "depth": 0.04167838377088573
+   },
+   "triceratops": {
+    "FPP": 0.9915803914248001,
+    "FPP_mean": 0.9917133625669504,
+    "FPP_std": 0.00048428382760981695,
+    "NFPP": 0.954279968435612,
+    "NFPP_mean": 0.95476732944633,
+    "NFPP_std": 0.0026663226150481357,
+    "FPP_runs": [
+     0.9915803914248001,
+     0.9923616859548121,
+     0.9911980103212388
+    ],
+    "NFPP_runs": [
+     0.9517728354867782,
+     0.954279968435612,
+     0.9582491844165996
+    ],
+    "scenario_probs_mean": {
+     "BEB": 9e-06,
+     "BEBx2P": 0.000433,
+     "BTP": 0.0,
+     "DEB": 9.7e-05,
+     "DEBx2P": 0.000139,
+     "DTP": 7.1e-05,
+     "EB": 0.009493,
+     "EBx2P": 0.011834,
+     "NEB": 0.048511,
+     "NEBx2P": 0.906256,
+     "NTP": 0.0,
+     "PEB": 0.004542,
+     "PEBx2P": 0.004652,
+     "PTP": 0.000912,
+     "SEB": 0.001551,
+     "SEBx2P": 0.004195,
+     "STP": 0.0,
+     "TP": 0.007304
+    },
+    "n_draws": 1000000,
+    "n_runs_planned": 5,
+    "n_runs": 3,
+    "stop_reason": "verdict decided",
+    "depths_s": 0.0,
+    "run_s": [
+     76.9,
+     67.2,
+     67.8
+    ],
+    "flux_err_used": 0.009999278870261957,
+    "apertures": "default"
+   },
+   "crossmatch": {
+    "toi_matches": [],
+    "ctoi_matches": [],
+    "same_star_other_period": [],
+    "is_known": false
+   }
+  },
+  "errors": [],
+  "star": {
+   "tic": 429496397.0,
+   "ra": 90.4502387023078,
+   "dec": 20.1569100023187,
+   "Tmag": 11.3679,
+   "Teff": 5107.69,
+   "e_Teff": 105.954,
+   "logg": 4.4679,
+   "rad": 0.895014,
+   "e_rad": 0.049206,
+   "mass": 0.858,
+   "e_mass": 0.106372,
+   "rho": 1.19674,
+   "lumclass": "DWARF"
+  },
+  "data": {
+   "author": "TESS-SPOC",
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "n_cadences": 9496
+  },
+  "verdict": "rejected",
+  "reasons": [
+   "FA: not enough valid transits",
+   "FA: events not unique in phased light curve",
+   "FA: unphysical transit orbit",
+   "FP: radius too large",
+   "FP: significant secondary",
+   "FPP 0.992 >= 0.5",
+   "NFPP 9.54e-01 >= 0.001"
+  ]
+ },
+ "tries": 1
+}
