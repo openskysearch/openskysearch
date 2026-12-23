@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openskysearch.org/schema/submission.schema.json",
+  "title": "Open Sky Search signal submission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "batch",
+    "signal",
+    "search",
+    "submitted_by"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[0-9]{3}$"
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tic",
+        "period_days",
+        "epoch_btjd",
+        "duration_hours"
+      ],
+      "properties": {
+        "tic": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "period_days": {
+          "type": "number",
+          "exclusiveMinimum": 0.2,
+          "maximum": 400
+        },
+        "period_err_days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "epoch_btjd": {
+          "type": "number",
+          "minimum": 1300,
+          "description": "Mid-transit time, BJD - 2457000"
+        },
+        "epoch_err_days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "duration_hours": {
+          "type": "number",
+          "exclusiveMinimum": 0.3,
+          "maximum": 24
+        },
+        "depth_ppm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "planet_index": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "description": "Nth signal reported on this star"
+        }
+      }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sectors",
+        "light_curve_source",
+        "method",
+        "sde_or_snr"
+      ],
+      "properties": {
+        "sectors": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1
+        },
+        "light_curve_source": {
+          "enum": [
+            "SPOC",
+            "TESS-SPOC",
+            "QLP",
+            "TGLC",
+            "eleanor",
+            "custom"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "description": "e.g. 'TLS 1.32, wotan biweight 0.5 d'"
+        },
+        "sde_or_snr": {
+          "type": "number"
+        },
+        "code_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Link to the search code or notebook"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "submitted_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "github",
+        "agent",
+        "model"
+      ],
+      "properties": {
+        "github": {
+          "type": "string"
+        },
+        "credit_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Name or handle to show as the finder; defaults to the GitHub handle"
+        },
+        "agent": {
+          "type": "string",
+          "description": "e.g. Claude Code, Codex, Cursor, Gemini CLI"
+        },
+        "model": {
+          "type": "string"
+        }
+      }
+    },
+    "local_gate_verdict": {
+      "enum": [
+        "candidate",
+        "known",
+        "rejected"
+      ],
+      "description": "Your own pre-check; CI ignores it"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1",
+  "batch": "ORI-000",
+  "signal": {
+    "tic": 89020549,
+    "period_days": 2.10968,
+    "epoch_btjd": 1326.9029,
+    "duration_hours": 2.13,
+    "depth_ppm": 1150,
+    "planet_index": 1
+  },
+  "search": {
+    "sectors": [
+      1,
+      28,
+      68
+    ],
+    "light_curve_source": "SPOC",
+    "method": "TLS, wotan biweight 0.5 d window",
+    "sde_or_snr": 42.0,
+    "notes": "Worked example using a known planet (TOI-132.01). The gate returns 'known' for it."
+  },
+  "submitted_by": {
+    "github": "example-user",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "local_gate_verdict": "known"
+}

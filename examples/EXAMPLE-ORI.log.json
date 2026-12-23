@@ -1,0 +1,1165 @@
+{
+ "schema_version": "0.1",
+ "batch": "EXAMPLE-ORI",
+ "constellation": "Ori",
+ "tool": "search_batch.py 0.2.0",
+ "finished_at": "2026-12-22T16:46:54Z",
+ "submitted_by": {
+  "github": "",
+  "credit_name": "",
+  "agent": "",
+  "model": ""
+ },
+ "stars": [
+  {
+   "tic": 44937952,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 6.90295,
+    "epoch_btjd": 2479.6733,
+    "duration_hours": 2.55,
+    "depth_ppm": 3034,
+    "snr": 7.1,
+    "sde": 6.4,
+    "dips": 6,
+    "odd_ppm": 5245,
+    "even_ppm": 2040
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 45365728,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 3.11404,
+    "epoch_btjd": 2475.8475,
+    "duration_hours": 6.45,
+    "depth_ppm": 556,
+    "snr": 13.6,
+    "sde": 11.6,
+    "dips": 21,
+    "odd_ppm": 416,
+    "even_ppm": 280
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 45448187,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 12.97753,
+    "epoch_btjd": 2474.5399,
+    "duration_hours": 4.05,
+    "depth_ppm": 2002,
+    "snr": 13.2,
+    "sde": 6.3,
+    "dips": 4,
+    "odd_ppm": 492,
+    "even_ppm": 1363
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 47394395,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.76225,
+    "epoch_btjd": 2474.3556,
+    "duration_hours": 6.45,
+    "depth_ppm": 183,
+    "snr": 6.1,
+    "sde": 5.7,
+    "dips": 87,
+    "odd_ppm": 224,
+    "even_ppm": 68
+   },
+   "flags": [
+    "dip too long for its period",
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 52416062,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.88499,
+    "epoch_btjd": 2474.3428,
+    "duration_hours": 6.45,
+    "depth_ppm": 201,
+    "snr": 13.6,
+    "sde": 12.5,
+    "dips": 77,
+    "odd_ppm": 212,
+    "even_ppm": 260
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 52422180,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.83453,
+    "epoch_btjd": 2474.474,
+    "duration_hours": 6.45,
+    "depth_ppm": 265,
+    "snr": 24.3,
+    "sde": 13.8,
+    "dips": 81,
+    "odd_ppm": 331,
+    "even_ppm": 354
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 59547789,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 6.44477,
+    "epoch_btjd": 3239.9712,
+    "duration_hours": 6.45,
+    "depth_ppm": 552,
+    "snr": 14.0,
+    "sde": 8.0,
+    "dips": 7,
+    "odd_ppm": 893,
+    "even_ppm": 426
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 89104911,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.59105,
+    "epoch_btjd": 3236.0803,
+    "duration_hours": 1.5,
+    "depth_ppm": 1295,
+    "snr": 8.7,
+    "sde": 10.4,
+    "dips": 64,
+    "odd_ppm": 1433,
+    "even_ppm": 1967
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 91600924,
+   "sectors": [
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.52662,
+    "epoch_btjd": 2500.4035,
+    "duration_hours": 1.5,
+    "depth_ppm": 141,
+    "snr": 4.7,
+    "sde": 4.7,
+    "dips": 85,
+    "odd_ppm": 175,
+    "even_ppm": 7
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 102287582,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 8.8927,
+    "epoch_btjd": 3244.1501,
+    "duration_hours": 6.45,
+    "depth_ppm": 2616,
+    "snr": 36.0,
+    "sde": 7.7,
+    "dips": 4,
+    "odd_ppm": 2878,
+    "even_ppm": 1404
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 114505059,
+   "sectors": [
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.7364,
+    "epoch_btjd": 2500.5442,
+    "duration_hours": 6.45,
+    "depth_ppm": 149,
+    "snr": 7.6,
+    "sde": 5.1,
+    "dips": 60,
+    "odd_ppm": 215,
+    "even_ppm": 149
+   },
+   "flags": [
+    "dip too long for its period",
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 114775539,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.63569,
+    "epoch_btjd": 3236.0338,
+    "duration_hours": 2.55,
+    "depth_ppm": 1954,
+    "snr": 17.1,
+    "sde": 16.8,
+    "dips": 63,
+    "odd_ppm": 3319,
+    "even_ppm": 3853
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 114778757,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 3.93928,
+    "epoch_btjd": 2474.5569,
+    "duration_hours": 6.45,
+    "depth_ppm": 235,
+    "snr": 7.8,
+    "sde": 5.7,
+    "dips": 18,
+    "odd_ppm": 89,
+    "even_ppm": 362
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 119127711,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.4756,
+    "epoch_btjd": 2475.036,
+    "duration_hours": 6.45,
+    "depth_ppm": 6553,
+    "snr": 43.9,
+    "sde": 41.7,
+    "dips": 44,
+    "odd_ppm": 8250,
+    "even_ppm": 7929
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 139677788,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 4.66666,
+    "epoch_btjd": 3236.1415,
+    "duration_hours": 1.5,
+    "depth_ppm": 414,
+    "snr": 7.2,
+    "sde": 4.6,
+    "dips": 10,
+    "odd_ppm": 210,
+    "even_ppm": 180
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 151234544,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.8382,
+    "epoch_btjd": 2474.9108,
+    "duration_hours": 6.45,
+    "depth_ppm": 199,
+    "snr": 6.0,
+    "sde": 5.2,
+    "dips": 79,
+    "odd_ppm": 208,
+    "even_ppm": 174
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 151283193,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 12.75734,
+    "epoch_btjd": 2474.2296,
+    "duration_hours": 2.55,
+    "depth_ppm": 1404,
+    "snr": 8.4,
+    "sde": 5.8,
+    "dips": 1,
+    "odd_ppm": null,
+    "even_ppm": 994
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 151290873,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.57987,
+    "epoch_btjd": 2474.3671,
+    "duration_hours": 6.45,
+    "depth_ppm": 28076,
+    "snr": 43.1,
+    "sde": 46.3,
+    "dips": 42,
+    "odd_ppm": 28138,
+    "even_ppm": 26640
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 247587818,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 10.05793,
+    "epoch_btjd": 3239.3371,
+    "duration_hours": 1.5,
+    "depth_ppm": 3721,
+    "snr": 20.3,
+    "sde": 4.7,
+    "dips": 4,
+    "odd_ppm": -431,
+    "even_ppm": 1086
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 293635726,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.2802,
+    "epoch_btjd": 2474.6153,
+    "duration_hours": 1.5,
+    "depth_ppm": 547,
+    "snr": 5.8,
+    "sde": 5.6,
+    "dips": 34,
+    "odd_ppm": 372,
+    "even_ppm": 346
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 293700469,
+   "sectors": [
+    71
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 2.33195,
+    "epoch_btjd": 3236.1805,
+    "duration_hours": 6.45,
+    "depth_ppm": 662,
+    "snr": 18.0,
+    "sde": 7.6,
+    "dips": 9,
+    "odd_ppm": 569,
+    "even_ppm": 798
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 293700615,
+   "sectors": [
+    43
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.74025,
+    "epoch_btjd": 2474.7372,
+    "duration_hours": 6.45,
+    "depth_ppm": 273,
+    "snr": 5.6,
+    "sde": 4.9,
+    "dips": 30,
+    "odd_ppm": 189,
+    "even_ppm": 185
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 293893873,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.73447,
+    "epoch_btjd": 2474.5777,
+    "duration_hours": 1.5,
+    "depth_ppm": 136,
+    "snr": 5.2,
+    "sde": 3.9,
+    "dips": 26,
+    "odd_ppm": 68,
+    "even_ppm": 171
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 294222175,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": true,
+   "best": {
+    "period_days": 2.62739,
+    "epoch_btjd": 2476.1794,
+    "duration_hours": 4.05,
+    "depth_ppm": 7040,
+    "snr": 354.3,
+    "sde": 44.1,
+    "dips": 24,
+    "odd_ppm": 7368,
+    "even_ppm": 8799
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 302830354,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.47777,
+    "epoch_btjd": 2475.3554,
+    "duration_hours": 6.45,
+    "depth_ppm": 22069,
+    "snr": 31.9,
+    "sde": 38.4,
+    "dips": 45,
+    "odd_ppm": 18684,
+    "even_ppm": 15081
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 302902943,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 6.59342,
+    "epoch_btjd": 2478.7533,
+    "duration_hours": 6.45,
+    "depth_ppm": 231,
+    "snr": 14.2,
+    "sde": 6.1,
+    "dips": 7,
+    "odd_ppm": 301,
+    "even_ppm": 204
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 303766331,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.57682,
+    "epoch_btjd": 2474.2654,
+    "duration_hours": 1.5,
+    "depth_ppm": 279,
+    "snr": 4.1,
+    "sde": 4.9,
+    "dips": 77,
+    "odd_ppm": 347,
+    "even_ppm": 235
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 358570787,
+   "sectors": [
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.5154,
+    "epoch_btjd": 2500.2101,
+    "duration_hours": 2.55,
+    "depth_ppm": 138,
+    "snr": 4.4,
+    "sde": 4.7,
+    "dips": 85,
+    "odd_ppm": 67,
+    "even_ppm": -18
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 358570968,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.69781,
+    "epoch_btjd": 3235.8559,
+    "duration_hours": 6.45,
+    "depth_ppm": 363,
+    "snr": 14.5,
+    "sde": 6.1,
+    "dips": 56,
+    "odd_ppm": 291,
+    "even_ppm": 513
+   },
+   "flags": [
+    "dip too long for its period",
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 399870368,
+   "sectors": [
+    32
+   ],
+   "signal": true,
+   "best": {
+    "period_days": 2.74463,
+    "epoch_btjd": 2175.0546,
+    "duration_hours": 2.55,
+    "depth_ppm": 8884,
+    "snr": 172.9,
+    "sde": 21.5,
+    "dips": 9,
+    "odd_ppm": 9238,
+    "even_ppm": 9371
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 411893932,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 3.70883,
+    "epoch_btjd": 2476.1964,
+    "duration_hours": 1.5,
+    "depth_ppm": 1047,
+    "snr": 7.2,
+    "sde": 5.9,
+    "dips": 13,
+    "odd_ppm": 414,
+    "even_ppm": 626
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 412061118,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.90606,
+    "epoch_btjd": 2474.4276,
+    "duration_hours": 1.5,
+    "depth_ppm": 274,
+    "snr": 6.0,
+    "sde": 5.7,
+    "dips": 75,
+    "odd_ppm": 255,
+    "even_ppm": 148
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 429494566,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 2.13705,
+    "epoch_btjd": 2474.7234,
+    "duration_hours": 2.55,
+    "depth_ppm": 348,
+    "snr": 5.4,
+    "sde": 5.4,
+    "dips": 32,
+    "odd_ppm": 339,
+    "even_ppm": 121
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 429498610,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.12453,
+    "epoch_btjd": 2475.0546,
+    "duration_hours": 4.05,
+    "depth_ppm": 58,
+    "snr": 5.1,
+    "sde": 4.3,
+    "dips": 59,
+    "odd_ppm": 76,
+    "even_ppm": 28
+   },
+   "flags": [
+    "dip too long for its period",
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 429600195,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.5207,
+    "epoch_btjd": 2474.4359,
+    "duration_hours": 6.45,
+    "depth_ppm": 353,
+    "snr": 12.4,
+    "sde": 13.8,
+    "dips": 50,
+    "odd_ppm": 184,
+    "even_ppm": 366
+   },
+   "flags": [
+    "dip too long for its period",
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 429665820,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 7.39172,
+    "epoch_btjd": 2479.923,
+    "duration_hours": 6.45,
+    "depth_ppm": 645,
+    "snr": 9.8,
+    "sde": 5.2,
+    "dips": 9,
+    "odd_ppm": 659,
+    "even_ppm": 158
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 432613826,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 12.01393,
+    "epoch_btjd": 2475.3118,
+    "duration_hours": 6.45,
+    "depth_ppm": 603,
+    "snr": 29.2,
+    "sde": 9.5,
+    "dips": 4,
+    "odd_ppm": 995,
+    "even_ppm": 32
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 434300338,
+   "sectors": [
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.42345,
+    "epoch_btjd": 2500.7826,
+    "duration_hours": 6.45,
+    "depth_ppm": 291,
+    "snr": 5.6,
+    "sde": 5.0,
+    "dips": 31,
+    "odd_ppm": 122,
+    "even_ppm": 102
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 434307049,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.5517,
+    "epoch_btjd": 2474.47,
+    "duration_hours": 1.5,
+    "depth_ppm": 171,
+    "snr": 4.7,
+    "sde": 4.2,
+    "dips": 120,
+    "odd_ppm": 259,
+    "even_ppm": 114
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 436638544,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 3.41356,
+    "epoch_btjd": 2477.2002,
+    "duration_hours": 6.45,
+    "depth_ppm": 622,
+    "snr": 6.0,
+    "sde": 4.5,
+    "dips": 14,
+    "odd_ppm": 26,
+    "even_ppm": 293
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 436640559,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.77073,
+    "epoch_btjd": 2474.8127,
+    "duration_hours": 6.45,
+    "depth_ppm": 301,
+    "snr": 4.9,
+    "sde": 4.1,
+    "dips": 56,
+    "odd_ppm": 149,
+    "even_ppm": 318
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 436666782,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.23434,
+    "epoch_btjd": 2474.6376,
+    "duration_hours": 2.55,
+    "depth_ppm": 472,
+    "snr": 4.9,
+    "sde": 5.0,
+    "dips": 35,
+    "odd_ppm": 594,
+    "even_ppm": 401
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 436675745,
+   "sectors": [
+    43,
+    44
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 2.29668,
+    "epoch_btjd": 2476.4313,
+    "duration_hours": 2.55,
+    "depth_ppm": 576,
+    "snr": 5.3,
+    "sde": 5.4,
+    "dips": 18,
+    "odd_ppm": 375,
+    "even_ppm": 560
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 437886872,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.95826,
+    "epoch_btjd": 2475.673,
+    "duration_hours": 6.45,
+    "depth_ppm": 270,
+    "snr": 8.7,
+    "sde": 5.5,
+    "dips": 34,
+    "odd_ppm": 144,
+    "even_ppm": 345
+   },
+   "flags": [
+    "dip too long for its period",
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 437918306,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.00007,
+    "epoch_btjd": 2474.5605,
+    "duration_hours": 6.45,
+    "depth_ppm": 321,
+    "snr": 11.1,
+    "sde": 12.2,
+    "dips": 66,
+    "odd_ppm": 351,
+    "even_ppm": 269
+   },
+   "flags": [
+    "dip too long for its period",
+    "period matches Earth's day"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 437954169,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.51867,
+    "epoch_btjd": 2474.6855,
+    "duration_hours": 2.55,
+    "depth_ppm": 340,
+    "snr": 5.9,
+    "sde": 5.4,
+    "dips": 44,
+    "odd_ppm": 205,
+    "even_ppm": 216
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 437960839,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": true,
+   "best": {
+    "period_days": 1.40057,
+    "epoch_btjd": 3235.5316,
+    "duration_hours": 2.55,
+    "depth_ppm": 6774,
+    "snr": 152.9,
+    "sde": 37.0,
+    "dips": 27,
+    "odd_ppm": 7518,
+    "even_ppm": 8072
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 437988195,
+   "sectors": [
+    43,
+    44,
+    45
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.04731,
+    "epoch_btjd": 2474.4355,
+    "duration_hours": 6.45,
+    "depth_ppm": 142,
+    "snr": 5.4,
+    "sde": 5.2,
+    "dips": 63,
+    "odd_ppm": 80,
+    "even_ppm": 155
+   },
+   "flags": [
+    "dip too long for its period"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 438124815,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.70616,
+    "epoch_btjd": 3235.8238,
+    "duration_hours": 6.45,
+    "depth_ppm": 385,
+    "snr": 15.1,
+    "sde": 6.0,
+    "dips": 58,
+    "odd_ppm": 320,
+    "even_ppm": 446
+   },
+   "flags": [
+    "dip too long for its period",
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 438167982,
+   "sectors": [
+    71,
+    72
+   ],
+   "signal": true,
+   "best": {
+    "period_days": 3.67669,
+    "epoch_btjd": 3238.7921,
+    "duration_hours": 6.45,
+    "depth_ppm": 8776,
+    "snr": 106.7,
+    "sde": 32.5,
+    "dips": 11,
+    "odd_ppm": 9449,
+    "even_ppm": 9483
+   },
+   "flags": [],
+   "status": "searched"
+  }
+ ]
+}

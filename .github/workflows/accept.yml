@@ -1,0 +1,45 @@
+name: Add an accepted browser log
+# Only people with triage rights can add a label, so a maintainer decides.
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: accept-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  accept:
+    if: github.event.label.name == 'accept' && github.event.issue.state == 'open' && startsWith(github.event.issue.title, 'Search log ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v7
+        with: {node-version: 22}
+      - run: pip install -q -r tools/requirements.txt
+      - id: take
+        run: python tools/intake.py accept
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CONTROLS_B64: ${{ secrets.CONTROLS_B64 }}
+      - run: bash tools/push.sh "Add search log $BATCH" logs submissions
+        env:
+          BATCH: ${{ steps.take.outputs.batch }}
+      - name: Close the issue, update the site and start the gate
+        run: |
+          gh issue close "$N" --comment "Batch $BATCH is on the public list. Thank you! Signals sent to the gate: $S."
+          gh workflow run site.yml
+          if [ "$S" != "0" ]; then gh workflow run gate.yml; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          N: ${{ github.event.issue.number }}
+          BATCH: ${{ steps.take.outputs.batch }}
+          S: ${{ steps.take.outputs.signals }}

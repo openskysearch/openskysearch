@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openskysearch.org/schema/result.schema.json",
+  "title": "Open Sky Search gate result (written by CI)",
+  "type": "object",
+  "required": ["gate_version", "run_at", "input", "policy", "stages", "verdict", "reasons", "errors"],
+  "properties": {
+    "gate_version": {"type": "string"},
+    "run_at": {"type": "string", "format": "date-time"},
+    "input": {"type": "object", "required": ["tic", "period_days", "epoch_btjd", "duration_hours"]},
+    "policy": {"type": "object", "required": ["max_fpp", "max_nfpp", "triceratops_runs"]},
+    "star": {"type": "object"},
+    "data": {"type": "object", "properties": {"author": {"type": "string"}, "sectors": {"type": "array", "items": {"type": "integer"}}}},
+    "stages": {
+      "type": "object",
+      "properties": {
+        "leo_vetter": {"type": "object"},
+        "triceratops": {"type": "object"},
+        "crossmatch": {"type": "object"}
+      }
+    },
+    "verdict": {"enum": ["candidate", "known", "rejected"]},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "errors": {"type": "array", "items": {"type": "string"}}
+  }
+}

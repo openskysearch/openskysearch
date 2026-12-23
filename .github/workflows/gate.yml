@@ -1,0 +1,63 @@
+name: Run the gate
+on:
+  push:
+    branches: [main]
+    paths: ["submissions/**"]
+  schedule:
+    - cron: "17 5 * * *"      # once a day, for signals whose checks could not run
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gate
+  cancel-in-progress: false
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.l.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - id: l
+        run: echo "todo=$(python3 tools/run_gate.py list)" >> "$GITHUB_OUTPUT"
+  gate:
+    needs: list
+    if: needs.list.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        signal: ${{ fromJSON(needs.list.outputs.todo) }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.10", cache: pip, cache-dependency-path: gate/requirements*.txt}
+      - run: pip install -q -r gate/requirements-ci.txt
+      - run: python tools/run_gate.py run "$SIGNAL" --out out
+        env:
+          SIGNAL: ${{ matrix.signal }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: verdict-${{ strategy.job-index }}
+          path: out/*.json
+  record:
+    needs: [list, gate]
+    if: always() && needs.list.outputs.todo != '[]' && needs.list.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {path: out, pattern: verdict-*}
+      - run: python3 tools/run_gate.py record out
+      - run: bash tools/push.sh "Add gate results" verdicts candidates
+      - run: gh workflow run site.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

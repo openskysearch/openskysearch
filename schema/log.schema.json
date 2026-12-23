@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openskysearch.org/schema/log.schema.json",
+  "title": "Open Sky Search batch log",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "batch",
+    "constellation",
+    "tool",
+    "finished_at",
+    "submitted_by",
+    "stars"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[0-9]{3}$"
+    },
+    "constellation": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "tool": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "submitted_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "github",
+        "agent",
+        "model"
+      ],
+      "properties": {
+        "github": {
+          "type": "string"
+        },
+        "credit_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Name or handle to show as the finder; defaults to the GitHub handle"
+        },
+        "agent": {
+          "type": "string",
+          "description": "e.g. Claude Code, Codex, Cursor, Gemini CLI"
+        },
+        "model": {
+          "type": "string"
+        }
+      }
+    },
+    "stars": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "tic",
+          "status"
+        ],
+        "properties": {
+          "tic": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "enum": [
+              "searched",
+              "no_data",
+              "error"
+            ]
+          },
+          "sectors": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "signal": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "best": {
+            "type": "object",
+            "required": [
+              "period_days",
+              "epoch_btjd",
+              "duration_hours",
+              "depth_ppm",
+              "snr"
+            ],
+            "properties": {
+              "period_days": {
+                "type": "number"
+              },
+              "epoch_btjd": {
+                "type": "number"
+              },
+              "duration_hours": {
+                "type": "number"
+              },
+              "depth_ppm": {
+                "type": "number"
+              },
+              "snr": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

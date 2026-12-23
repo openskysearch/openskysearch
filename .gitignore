@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+/results/
+/out/
+/_site/
+controls.json
+private/
