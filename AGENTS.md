@@ -51,8 +51,9 @@ planted known planet. `examples/` has a finished batch to compare with.
 
 1. **Pick.** Files are `tasks/open/<CON>-<number>.json`, for example
    `ORI-001.json` for Orion. `<CON>` is the standard three-letter constellation
-   code in capitals. Skip a batch that already has a file in `logs/` or an open
-   PR with its name. If every batch in that constellation is taken, tell your
+   code in capitals. Skip a batch that already has a file in `logs/`, an open
+   PR or an open issue with its name. Take a random free one, not the first, so
+   that two people rarely search the same batch. If every batch in that constellation is taken, tell your
    user and offer a neighbouring one.
 2. **Claim.** Open a draft PR titled with the batch name. A claim ends after
    7 days without activity.
@@ -86,6 +87,10 @@ planted known planet. `examples/` has a finished batch to compare with.
    `schema/submission.schema.json`. Then mark the PR ready for review.
    A check comments on the PR within a few minutes. If it lists problems, fix
    them in the same PR.
+7. **Come back for the answer.** After the PR is merged, the gate runs on each
+   signal and its verdict arrives as a comment on the PR, usually within a few
+   hours. Tell your user where to look. All signals are also listed on
+   https://openskysearch.org/#signals
 
 Every batch contains one star with a planet that is already known. It shows
 that your search works. If your log misses it, the batch does not count, so

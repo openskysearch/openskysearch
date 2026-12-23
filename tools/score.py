@@ -35,6 +35,49 @@ def same_period(found, true):
     return any(abs(found * m / true - 1) < 0.01 for m in (1, 2, 0.5))
 
 
+PLAIN = [("off-target", "the dip comes from a neighboring star"), ("significant secondary", "there is a second, shallower dip, which points to two stars"),
+         ("odd-even", "every other dip has a different depth, which points to two stars"), ("V-shaped", "the dip is a sharp point, which points to two stars"),
+         ("radius too large", "the object would be too big for a planet"), ("sinusoidal", "the star itself brightens and fades"),
+         ("not enough valid transits", "there are fewer than three clean dips"), ("too weak", "the dip is too faint to trust"),
+         ("too many transits near gaps", "most dips sit next to gaps in the data"), ("single event", "one single dip does most of the work"),
+         ("not unique", "similar dips show up at other times, so it may be noise"), ("inconsistent transit", "the dips do not look alike"),
+         ("asymmetric", "the dip is lopsided"), ("transit shape", "the dip does not have the shape of a transit"), ("bad transit model fit", "the dip does not have the shape of a transit"),
+         ("unphysical", "a planet on that orbit could not make a dip this long"), ("NFPP", "a neighboring star could be the cause"), ("FPP", "two stars explain it as well as a planet does")]
+
+
+def plain(reasons):
+    """The gate's reasons in everyday words, without repeats."""
+    out = []
+    for r in reasons:
+        t = next((b for a, b in PLAIN if a in str(r)), None)
+        if t and t not in out:
+            out.append(t)
+    return out[:3]
+
+
+def signals(root):
+    """Every signal people sent in and what became of it, newest batch last. Shown on the site."""
+    out = []
+    for f, s in load(os.path.join(root, "submissions/*/*.json")):
+        try:
+            base = f"{s['batch']}_{os.path.basename(f)}"; v, c = {}, {}
+            for d, box in (("verdicts", v), ("candidates", c)):
+                if os.path.exists(os.path.join(root, d, base)):
+                    with open(os.path.join(root, d, base)) as h:
+                        box.update(json.load(h))
+            state = "accepted" if c.get("accepted_by") else "sent" if c.get("sent") else v.get("verdict") or "testing"
+            row = {"tic": int(s["signal"]["tic"]), "period": round(float(s["signal"]["period_days"]), 5), "batch": s["batch"], "github": s["submitted_by"]["github"], "name": name_of(s["submitted_by"]), "state": state,
+                   "epoch": float(s["signal"]["epoch_btjd"]), "hours": float(s["signal"]["duration_hours"]), "sectors": [int(x) for x in s["search"]["sectors"]][-12:]}
+            if state == "rejected":
+                row["why"] = plain(v["reasons"])
+            if v:
+                row["file"] = f"verdicts/{base}"
+            out.append(row)
+        except (KeyError, TypeError, ValueError, AttributeError) as e:
+            print(f"left out: {f}: {e}", file=sys.stderr)
+    return out
+
+
 def check(log, batch, control):
     """Return a list of reasons why this log does not count (empty = it counts)."""
     want = {s["tic"] for s in batch["stars"]}
@@ -74,7 +117,7 @@ def build(root, controls, when=None):
     with open(controls) as h:
         key = json.load(h)
     when = when or (lambda f: merged_at(root, f))
-    people, cons, order = {}, {}, []
+    people, cons, order, finished = {}, {}, [], {}
 
     def person(by):
         return people.setdefault(by["github"].lower(), {"github": by["github"], "name": name_of(by), "batches": 0, "stars": 0, "candidates": 0, "accepted": 0, "constellations": {}})
@@ -99,6 +142,7 @@ def build(root, controls, when=None):
         p = person(l["submitted_by"]); p["batches"] += 1; p["stars"] += n
         p["constellations"][c] = p["constellations"].get(c, 0) + 1
         q = con(c); q["batches"] += 1; q["stars"] += n
+        finished[b] = l["submitted_by"]["github"]
         k = l["submitted_by"]["github"].lower()
         if k not in order:
             order.append(k)
@@ -126,7 +170,7 @@ def build(root, controls, when=None):
     open_by = {}
     for b in batches.values():
         open_by[b["constellation"]] = open_by.get(b["constellation"], 0) + 1
-    return {"people": rows, "constellations": cons, "batches": open_by,
+    return {"people": rows, "constellations": cons, "batches": open_by, "finished": finished, "signals": signals(root),
             "totals": {"people": len(rows), "founders": len(order[:FOUNDERS]), **{x: sum(r[x] for r in rows) for x in ("batches", "stars", "candidates", "accepted")}}}
 
 

@@ -4,6 +4,7 @@
     python tools/run_gate.py list                     signals still to do, as JSON for the job matrix
     python tools/run_gate.py run FILE --out DIR       run the gate on one submission
     python tools/run_gate.py record DIR               file the results under verdicts/ and candidates/
+    python tools/run_gate.py tell DIR                 tell the people who sent the signals in
 
 The gate decides. This script adds two things around it: a signal whose checks
 could not all run is tried again on another day instead of being judged, and a
@@ -12,7 +13,7 @@ itself only knows ExoFOP's lists.
 """
 import argparse, csv, glob, io, json, os, re, subprocess, sys, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from score import same_period
+from score import plain, same_period
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("INTAKE_ROOT") or os.path.dirname(HERE)
@@ -125,13 +126,72 @@ def record(folder):
     print(n, "results filed")
 
 
+SAY = {"candidate": "**Passed every test.** It is now a candidate, not yet a planet. A person looks at it before anything goes to astronomers.",
+       "known": "**A real signal that astronomers already know.** Your search works.",
+       "rejected": "**Did not pass.**",
+       "could not be checked": "**Could not be checked.** The data the tests need would not load on three different days."}
+
+
+def message(results):
+    """What the finder reads. `results` holds (submission, verdict record)."""
+    out = ["The gate has an answer for " + ("your signal" if len(results) == 1 else f"{len(results)} of your signals") + ".", ""]
+    for s, v in results:
+        why = plain(v["reasons"]) if v["verdict"] == "rejected" else [r for r in v["reasons"] if r.startswith("already known as ")]
+        out.append(f"- **TIC {int(s['signal']['tic'])}**, a dip every {float(s['signal']['period_days']):.4g} days. {SAY[v['verdict']]}" + (" " + "; ".join(why)[:1].upper() + "; ".join(why)[1:] + "." if why else "")
+                   + f" [Full result](https://github.com/openskysearch/openskysearch/blob/main/{verdict_file(v['submission'])})")
+    if any(v["verdict"] == "rejected" for _, v in results):
+        out += ["", "Most signals end this way, and it still helps: nobody has to chase them again. The tests are strict and also turn away some real planets."]
+    return "\n".join(out + ["", "[Search 50 more stars](https://openskysearch.org/#sweep)"])
+
+
+def thread_of(batch, sub, api):
+    """The issue or pull request a signal came from, or None."""
+    try:
+        with open(os.path.join(ROOT, f"logs/{batch}.json")) as h:
+            n = json.load(h).get("thread")
+        if isinstance(n, int):
+            return n
+        r = subprocess.run(["git", "-C", ROOT, "log", "--diff-filter=A", "--format=%H", "--", sub], capture_output=True, text=True).stdout.split()
+        prs = api("GET", f"commits/{r[-1]}/pulls") if r else []
+        return prs[0]["number"] if prs else None
+    except (OSError, ValueError):
+        return None
+
+
+def tell(folder, api):
+    by = {}
+    for f in sorted(glob.glob(os.path.join(folder, "**", "*.json"), recursive=True)):
+        with open(f) as h:
+            sub = json.load(h).get("submission")
+        if not sub or not NAME.fullmatch(sub) or not os.path.exists(os.path.join(ROOT, verdict_file(sub))):
+            continue
+        with open(os.path.join(ROOT, verdict_file(sub))) as h:
+            v = json.load(h)
+        if v["verdict"] is None:
+            continue                                          # it is tried again another day
+        with open(os.path.join(ROOT, sub)) as h:
+            s = json.load(h)
+        n = thread_of(s["batch"], sub, api)
+        if n:
+            by.setdefault(n, []).append((s, v))
+    for n, r in by.items():
+        try:
+            api("POST", f"issues/{n}/comments", {"body": message(r)})
+        except OSError as e:
+            print(f"could not write to {n}: {e}", file=sys.stderr)
+    print(len(by), "people told")
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("what", choices=["list", "run", "record"]); a.add_argument("path", nargs="?"); a.add_argument("--out", default="out")
+    a.add_argument("what", choices=["list", "run", "record", "tell"]); a.add_argument("path", nargs="?"); a.add_argument("--out", default="out")
     o = a.parse_args()
     if o.what == "list":
         print(json.dumps(pending()))
     elif o.what == "run":
         run(o.path, o.out)
-    else:
+    elif o.what == "record":
         record(o.path)
+    else:
+        from intake import api
+        tell(o.path, api)

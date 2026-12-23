@@ -9,8 +9,8 @@ def log(batch="ORI-001", who="ada", period=2.0, n=10, name=None, **more):
     return {"batch": batch, "finished_at": "2000-01-01T00:00:00Z", "submitted_by": {"github": who, "credit_name": name or who}, "stars": rows, **more}
 
 
-def cand(tic=5, period=3.0, who="ada", **more):
-    return {"signal": {"tic": tic, "period_days": period}, "submitted_by": {"github": who, "credit_name": who}, "constellation": "ORI", **more}
+def cand(tic=5, period=3.0, who="ada", epoch_btjd=2000.0, duration_hours=2.0, **more):
+    return {"signal": {"tic": tic, "period_days": period, "epoch_btjd": epoch_btjd, "duration_hours": duration_hours}, "submitted_by": {"github": who, "credit_name": who}, "constellation": "ORI", **more}
 
 
 class Score(unittest.TestCase):
@@ -37,6 +37,25 @@ class Score(unittest.TestCase):
     def test_empty(self):
         r = self.run_with([])
         self.assertEqual((r["people"], r["totals"]["stars"], r["batches"]["ORI"]), ([], 0, 2))
+
+    def test_signals_and_finished(self):
+        with tempfile.TemporaryDirectory() as d:
+            def put(p, x):
+                os.makedirs(os.path.dirname(f"{d}/{p}"), exist_ok=True)
+                with open(f"{d}/{p}", "w") as h:
+                    json.dump(x, h)
+            for i, (v, c) in enumerate([(None, None), ({"verdict": None}, None), ({"verdict": "rejected", "reasons": ["FP: off-target", "FA: bad transit shape"]}, None),
+                                        ({"verdict": "candidate", "reasons": []}, {}), ({"verdict": "candidate", "reasons": []}, {"sent": "2027-01-01"}), ({"verdict": "candidate", "reasons": []}, {"accepted_by": "TOI"})]):
+                put(f"submissions/ORI-001/TIC{i}_P3.0000.json", {"batch": "ORI-001", "search": {"sectors": [1, 2]}, **cand(i, epoch_btjd=2000.5, duration_hours=2)})
+                if v:
+                    put(f"verdicts/ORI-001_TIC{i}_P3.0000.json", v)
+                if c is not None:
+                    put(f"candidates/ORI-001_TIC{i}_P3.0000.json", c)
+            r = score.signals(d)
+        self.assertEqual([x["state"] for x in r], ["testing", "testing", "rejected", "candidate", "sent", "accepted"])
+        self.assertEqual((r[0]["epoch"], r[0]["hours"], r[0]["sectors"]), (2000.5, 2.0, [1, 2]))
+        self.assertEqual(r[2]["why"], ["the dip comes from a neighboring star", "the dip does not have the shape of a transit"])
+        self.assertEqual(self.run_with([log()])["finished"], {"ORI-001": "ada"})
 
     def test_empty_batch_earns_points(self):
         p = self.run_with([log()])["people"][0]

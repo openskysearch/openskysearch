@@ -7,11 +7,13 @@
 3. **Issues > Labels:** create a label named `accept`.
 4. **Settings > Actions > General:** allow all actions, and keep "Read repository contents" as the default permission.
 
+5. **Settings > Secrets and variables > Actions > Variables:** `AUTO_ACCEPT` = `yes` lets browser logs in without you when every check passed and the credit name is the person's own GitHub username. Delete the variable to go back to accepting each one by hand.
+
 ## Every few days
 
 | What you see | What to do |
 |---|---|
-| An issue "Search log XXX-000" with "All checks passed" | Look at the credit name. If it is fine, add the label `accept`. The rest is automatic. |
+| An open issue "Search log XXX-000" with "A maintainer will add it" | Look at the credit name. If it is fine, add the label `accept`. The rest is automatic. |
 | A pull request with "All checks passed" | Look at the files and merge it. |
 | "A maintainer will look at it" | The log came from another tool, or the archive was down. Run `tools/audit.py` yourself, or edit the issue to start the check again. |
 | A red cross | Nothing. The comment tells the sender what to fix. |
@@ -20,7 +22,7 @@ Signals go through the gate by themselves. That can take from ten minutes to a f
 
 ## Before you send a candidate to ExoFOP
 
-A passed gate is not a planet. Look at the light curve and the pixel test, search for the star in ExoFOP and in papers, and send candidates in small batches. If an outside body accepts one, put its name in `accepted_by` in the candidate's file.
+A passed gate is not a planet. Look at the light curve and the pixel test, search for the star in ExoFOP and in papers, and send candidates in small batches. When you have sent one, add `"sent": "2027-01-31"` (the date) to its file in `candidates/`. If an outside body accepts it, put that body's name in `accepted_by`. The site and the points follow by themselves.
 
 ## Launch day
 

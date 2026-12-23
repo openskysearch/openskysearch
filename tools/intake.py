@@ -3,12 +3,13 @@
 
     python tools/intake.py pr       a pull request that adds logs or signals
     python tools/intake.py issue    a browser log pasted into an issue
-    python tools/intake.py accept   a maintainer put the label "accept" on such an issue
+    python tools/intake.py accept   file such a log: a maintainer put the label "accept" on the
+                                    issue, or every check passed and automatic accepting is on
 
 Everything that comes from outside is read as JSON and never run. The scripts
 used are always the ones on the main branch.
 """
-import base64, gzip, json, math, os, re, subprocess, sys, tempfile, urllib.request
+import base64, gzip, json, math, os, re, subprocess, sys, tempfile, urllib.request, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import score
 from jsonschema import Draft202012Validator
@@ -16,6 +17,7 @@ from jsonschema import Draft202012Validator
 ROOT = os.environ.get("INTAKE_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_PATH = re.compile(r"logs/([A-Z]{3}-\d{3})\.json")
 SIG_PATH = re.compile(r"submissions/([A-Z]{3}-\d{3})/TIC(\d+)_P(\d+\.\d{4})\.json")
+PACKED = re.compile(r"OSS1:([A-Za-z0-9_-]+)")          # a log as the website packs it: JSON, zlib, base64url
 MAX_BYTES, MAX_SIGNALS, MARK = 200_000, 10, "<!-- open-sky-search check -->"
 
 
@@ -49,6 +51,18 @@ def parse(raw):
     return d
 
 
+def unpack(text):
+    """The JSON inside a packed log, or ValueError. It never grows past MAX_BYTES, whatever was sent."""
+    try:
+        z = zlib.decompressobj()
+        raw = z.decompress(base64.urlsafe_b64decode(text + "=" * (-len(text) % 4)), MAX_BYTES + 1)
+    except (ValueError, zlib.error):
+        raise ValueError("the log is cut off or changed. Send it again from the site")
+    if len(raw) <= MAX_BYTES and not z.eof:
+        raise ValueError("the log is cut off or changed. Send it again from the site")
+    return raw
+
+
 def by_schema(d, name):
     """Problems by place in the file only: the values came from outside, so they are never repeated in a comment."""
     out = []
@@ -68,6 +82,8 @@ def check_log(d, name, author, controls):
         return [f"there is no open batch {name}"]
     if exists(f"logs/{name}.json"):
         return [f"batch {name} is already finished, thank you anyway. Please pick another one"]
+    if "thread" in d:
+        bad.append("`thread` is filled in by the project, so please remove it")
     batch = read(f"tasks/open/{name}.json")
     if d["submitted_by"]["github"].lower() != author.lower():
         bad.append("`submitted_by/github` must be the account that sends the log in")
@@ -225,10 +241,13 @@ def report(n, bad, text, look, then):
 
 def from_issue(ev):
     i = ev["issue"]; body, author = i.get("body") or "", i["user"]["login"]
-    a, b = body.find("{"), body.rfind("}")
-    if a < 0 or b < a:
+    m = PACKED.search(body); a, b = body.find("{"), body.rfind("}")
+    if m:
+        d = parse(unpack(m[1]))
+    elif a < 0 or b < a:
         raise ValueError("no log found. Open the site, press “Copy my log” and paste all of it here")
-    d = parse(body[a:b + 1])
+    else:
+        d = parse(body[a:b + 1])
     if not isinstance(d.get("submitted_by"), dict) or not isinstance(d.get("batch"), str) or not re.fullmatch(r"[A-Z]{3}-\d{3}", d["batch"]):
         raise ValueError("this is not a search log")
     d["submitted_by"]["github"] = author                      # the page can't know the account, GitHub does
@@ -237,7 +256,18 @@ def from_issue(ev):
     return d, author
 
 
+def output(**kv):
+    """Hand values to the next steps of the workflow."""
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("".join(f"{k}={v}\n" for k, v in kv.items()))
+
+
 def issue(ev, accept=False):
+    if "issue" not in ev:                                     # started by the check, which passes only the number
+        ev = {"issue": api("GET", f"issues/{int(ev['inputs']['issue'])}"), "auto": True}
+        if ev["issue"]["state"] != "open" or not ev["issue"]["title"].startswith("Search log ") or "pull_request" in ev["issue"]:
+            print("nothing to do"); return 0
     n = ev["issue"]["number"]
     try:
         d, author = from_issue(ev)
@@ -251,18 +281,22 @@ def issue(ev, accept=False):
         ok, t = audit(d, d["batch"]); text.append(t); look = ok is None
         if ok is False:
             bad.append("the repeat search does not match the log")
+    # A name other than the account's own is shown to everyone, so a person reads it first.
+    own = d is not None and d["submitted_by"].get("credit_name", "").lower() == author[:40].lower()
+    clean = not bad and not look and own and os.environ.get("AUTO_ACCEPT") == "yes"
     if not accept:
-        return report(n, bad, text, look, "A maintainer will add it to the public list.")
+        output(auto="yes" if clean else "no")
+        return report(n, bad, text, look, "It goes on the public list in a few minutes." if clean else "A maintainer will add it to the public list.")
     if bad:
         return report(n, bad, text, look, "")
-    sig = signals_of(d, key())
+    if ev.get("auto") and not clean:
+        print("a maintainer has to accept this one"); return 0
+    sig = signals_of(d, key()); d["thread"] = n               # where the gate's answers go
     for p, x in {f"logs/{d['batch']}.json": d, **sig}.items():
         p = os.path.join(ROOT, p); os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
             json.dump(x, f, indent=1)
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-            f.write(f"batch={d['batch']}\nsignals={len(sig)}\n")
+    output(batch=d["batch"], signals=len(sig), issue=n)
     print(f"accepted {d['batch']} with {len(sig)} signals")
     return 0
 

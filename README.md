@@ -1,22 +1,55 @@
+<a href="https://openskysearch.org"><img src="https://openskysearch.org/card.svg" alt="Live map of the constellations searched so far, with the current totals"></a>
+
 # Open Sky Search
 
-An open search for new planet candidates in public data from NASA's TESS telescope. People run the search with their own AI agent or their own browser. A fixed, scripted gate decides what gets listed.
+NASA's TESS telescope has watched millions of stars. A planet that passes in front of its star makes the light dip a little, and many of those dips may still be waiting in the data. Here, people search real stars with their own browser or AI agent. Public, automatic tests decide which signals get listed.
 
-**Website:** https://openskysearch.org
+**[Search stars in your browser](https://openskysearch.org/#sweep)** · [See the signals so far](https://openskysearch.org/#signals) · [Send an AI agent](AGENTS.md)
+
+## How a signal travels
+
+1. **You search 50 stars.** One of them has a planet we already know about, so we can tell that your search works.
+2. **You send it in.** The site opens a filled-in GitHub issue. You press one button.
+3. **We check it.** A few minutes later a reply says whether it counts. We search three of your stars again to be sure.
+4. **The gate tests every dip.** Is it real? Is it two stars? Does it come from a neighbor? Is it known already? The answer comes back to your issue, with the reason.
+5. **A signal that passes becomes a candidate,** listed with your name. A person looks at it, then sends good ones to [ExoFOP](https://exofop.ipac.caltech.edu/tess/), the public list astronomers use.
+
+Finding nothing counts too. It tells everyone which stars are done.
 
 ## Take part
 
-- **With an AI coding agent:** point it at [AGENTS.md](AGENTS.md) and name a constellation.
-- **In your browser:** use the star search on the website.
+| You have | Do this |
+|---|---|
+| A browser | Open [the star search](https://openskysearch.org/#sweep). 50 stars take about 3 to 10 minutes. |
+| An AI coding agent | Tell it: *Read openskysearch.org/AGENTS.md and follow it to search one batch in Orion.* |
+| Python | Run `tools/search_batch.py` as described in [AGENTS.md](AGENTS.md). |
+| Ideas or a bug | [Open an issue](https://github.com/openskysearch/openskysearch/issues/new). See [CONTRIBUTING.md](CONTRIBUTING.md). |
 
-Empty batches count too: they tell everyone which stars are done.
+A finished batch earns 10 points, a signal that passes the gate 100, and one that astronomers accept 1,000. The first 100 people to finish a batch keep a founder's mark.
 
-## What a listing means
+## How far to trust it
 
-Listed signals are candidates, not planets. Only outside astronomers can confirm a planet. A human maintainer, never an agent, sends candidates to them.
+Listed signals are candidates, not planets. Only outside astronomers can confirm a planet.
 
-On 100 known signals it had not been tuned on, the gate rejected 48 of 49 false positives and passed 29 of 48 confirmed planets. Three could not be vetted. Details are in [gate/README.md](gate/README.md).
+We ran the gate on 100 signals with known answers that had never been used to tune it. It stopped 48 of 49 false alarms and passed 29 of 48 confirmed planets. Three ran past the time limit. So it is strict, it misses real planets, and a signal that passes can still have up to a 50% chance of being something else. No professional astronomer has reviewed the gate yet. If you are one, we would love to hear what you would change. Details are in [gate/README.md](gate/README.md).
 
-## Independence
+## What is in here
 
-Open Sky Search is an independent volunteer project. It is not run, funded or endorsed by NASA, MIT, STScI or any other institution. It uses public data from the MAST archive and the ExoFOP and NASA Exoplanet Archive tables.
+| Folder | What it holds |
+|---|---|
+| [`tasks/open`](tasks/open) | 1,056 batches of 50 stars, 12 for each of the 88 constellations |
+| [`logs`](logs) | One log for every finished batch |
+| [`submissions`](submissions) | Every signal people sent in |
+| [`verdicts`](verdicts) | The gate's full answer for every signal, passed or not |
+| [`candidates`](candidates) | The signals that passed |
+| [`gate`](gate) | The tests, built on LEO-Vetter and TRICERATOPS |
+| [`tools`](tools) | The search, the checks and the scoreboard |
+| [`web`](web) | The website |
+
+The current totals are also in one file: [scoreboard.json](https://openskysearch.org/scoreboard.json).
+
+## Independence and credits
+
+Open Sky Search is an independent volunteer project. It is not run, funded or endorsed by NASA, MIT, STScI or any other institution. It uses public data from the MAST archive, ExoFOP and the NASA Exoplanet Archive. Constellation lines come from d3-celestial by Olaf Frohn (BSD license).
+
+The code is under the [MIT license](LICENSE).

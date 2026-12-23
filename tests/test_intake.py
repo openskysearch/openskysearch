@@ -1,4 +1,4 @@
-import base64, contextlib, copy, gzip, io, json, os, shutil, sys, tempfile, unittest
+import base64, contextlib, copy, gzip, io, json, os, shutil, sys, tempfile, unittest, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import intake, run_gate
@@ -79,6 +79,9 @@ class Logs(Base):
         d = log(); d["stars"][7]["best"]["period_days"] = 2.2; self.bad(d, "known planet")
         self.assertNotIn("1007", self.said[-1])           # never give the answer away
 
+    def test_thread_is_ours(self):
+        self.bad(log(thread=1), "thread")
+
     def test_too_few_stars(self):
         d = log()
         for r in d["stars"][10:20]:
@@ -156,6 +159,43 @@ class Issues(Base):
             self.assertEqual(self.issue(b), 1, b); self.assertEqual(self.issue(b, True), 1)
         self.assertFalse(self.has("logs"))
 
+    def pack(self, d):
+        return "OSS1:" + base64.urlsafe_b64encode(zlib.compress(json.dumps(d).encode())).decode().rstrip("=")
+
+    def test_packed(self):
+        self.assertEqual(self.issue("Press the green button.\n\n```\n" + self.pack(log("")) + "\n```\n"), 0)
+        self.assertIn("All checks passed", self.said[-1])
+
+    def test_bad_packs(self):
+        p = self.pack(log(""))
+        for b in (p[:-40], p[:200] + "A" + p[201:], "OSS1:abc", "OSS1:" + "A" * 5000, self.pack([]), self.pack({"x": 1})):
+            self.assertEqual(self.issue(b), 1, b[:20])
+        bomb = "OSS1:" + base64.urlsafe_b64encode(zlib.compress(b" " * 50_000_000)).decode()
+        self.assertEqual(self.issue(bomb), 1); self.assertIn("too large", self.said[-1])
+
+    def auto(self, d, on="yes", state="open", who="ada", title="Search log ORI-001"):
+        """What the check hands on, and what the second workflow files."""
+        os.environ["AUTO_ACCEPT"] = on; self.addCleanup(os.environ.pop, "AUTO_ACCEPT", None)
+        with tempfile.NamedTemporaryFile() as t:
+            os.environ["GITHUB_OUTPUT"] = t.name; self.addCleanup(os.environ.pop, "GITHUB_OUTPUT", None)
+            self.issue(json.dumps(d), who=who); said = t.read().decode()
+            intake.api = lambda m, p, b=None: {"number": 7, "state": state, "title": title, "body": json.dumps(d), "user": {"login": who}}
+            self.quiet(intake.issue, {"inputs": {"issue": "7"}}, True)
+        return "auto=yes" in said, self.has("logs/ORI-001.json")
+
+    def test_auto(self):
+        self.assertEqual(self.auto(log("")), (False, False))   # "x" is not the account's own name, so a person looks
+        self.assertEqual(self.auto(log("ada")), (True, True))
+        with open(os.path.join(self.d, "logs/ORI-001.json")) as f:
+            self.assertEqual(json.load(f)["thread"], 7)
+
+    def test_auto_off_closed_or_doubtful(self):
+        self.assertEqual(self.auto(log("ada"), on=""), (False, False))
+        self.assertEqual(self.auto(log("ada"), state="closed")[1], False)
+        self.assertEqual(self.auto(log("ada"), title="hello")[1], False)
+        intake.audit = lambda d, n: (None, "A person looks."); self.assertEqual(self.auto(log("ada")), (False, False))
+        intake.audit = lambda d, n: (False, "no"); self.assertEqual(self.auto(log("ada")), (False, False))
+
     def test_changed_after_the_check(self):
         d = log(""); d["stars"][7]["best"]["period_days"] = 9.9
         self.assertEqual(self.issue(json.dumps(d), True), 1); self.assertFalse(self.has("logs/ORI-001.json"))
@@ -191,6 +231,21 @@ class Gate(Base):
 
     def test_rejected_is_not(self):
         self.put(Signals.P, signal()); self.file("done", "rejected"); self.assertFalse(self.has("candidates")); self.assertEqual(run_gate.pending(), [])
+
+    def tell(self, verdict, reasons=(), status="done"):
+        self.put("logs/ORI-001.json", log(thread=12)); self.put(Signals.P, signal()); sent = []
+        with tempfile.TemporaryDirectory() as t:
+            with open(os.path.join(t, "r.json"), "w") as f:
+                json.dump({"submission": Signals.P, "status": status, "verdict": verdict, "reasons": list(reasons), "gate": self.rep()}, f)
+            self.quiet(run_gate.record, t); self.quiet(run_gate.tell, t, lambda m, p, b=None: sent.append((p, b["body"])))
+        return sent
+
+    def test_tell(self):
+        self.assertEqual(self.tell(None, ["x"], "incomplete"), [])    # not yet judged
+        (p, b), = self.tell("rejected", ["FP: off-target", "FPP 0.900 >= 0.5"])
+        self.assertEqual(p, "issues/12/comments"); self.assertIn("neighboring star; two stars", b); self.assertIn("verdicts/ORI-001_TIC1003_P1.2340.json", b)
+        self.assertIn("Passed every test", self.tell("candidate")[0][1])
+        self.assertIn("Already known as X b.", self.tell("known", ["already known as X b"])[0][1])
 
     def test_three_tries(self):
         self.put(Signals.P, signal())

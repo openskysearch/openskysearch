@@ -8,6 +8,7 @@ if [ -n "${CONTROLS_B64:-}" ]; then
   k=$(mktemp); trap 'rm -f "$k"' EXIT
   printf %s "$CONTROLS_B64" | base64 -d | gunzip > "$k"
   python3 tools/score.py --root . --controls "$k" --out "$out/scoreboard.json"
+  python3 tools/card.py "$out/scoreboard.json" "$out/card.svg"
 else
   echo "::warning::The secret CONTROLS_B64 is not set, so there is no scoreboard yet."
 fi

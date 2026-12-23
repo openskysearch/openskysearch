@@ -51,12 +51,21 @@ jobs:
     permissions:
       contents: write
       actions: write
+      issues: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
       - uses: actions/download-artifact@v8
         with: {path: out, pattern: verdict-*}
       - run: python3 tools/run_gate.py record out
       - run: bash tools/push.sh "Add gate results" verdicts candidates
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install -q -r tools/requirements.txt
+      - run: python tools/run_gate.py tell out
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: gh workflow run site.yml
         env:
           GH_TOKEN: ${{ github.token }}

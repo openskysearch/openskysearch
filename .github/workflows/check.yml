@@ -10,6 +10,7 @@ permissions:
   contents: read
   issues: write
   pull-requests: write
+  actions: write             # only to start "Add an accepted browser log"
 concurrency:
   group: check-${{ github.event.number || github.event.issue.number }}
   cancel-in-progress: true
@@ -28,7 +29,15 @@ jobs:
       - uses: actions/setup-node@v7
         with: {node-version: 22}
       - run: pip install -q -r tools/requirements.txt
-      - run: python tools/intake.py ${{ github.event_name == 'issues' && 'issue' || 'pr' }}
+      - id: look
+        run: python tools/intake.py ${{ github.event_name == 'issues' && 'issue' || 'pr' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CONTROLS_B64: ${{ secrets.CONTROLS_B64 }}
+          AUTO_ACCEPT: ${{ vars.AUTO_ACCEPT }}
+      - if: steps.look.outputs.auto == 'yes'
+        run: gh workflow run accept.yml -f issue="$N"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          N: ${{ github.event.issue.number }}
