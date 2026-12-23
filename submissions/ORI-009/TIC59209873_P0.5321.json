@@ -1,0 +1,27 @@
+{
+ "schema_version": "0.1",
+ "batch": "ORI-009",
+ "signal": {
+  "tic": 59209873,
+  "period_days": 0.5321,
+  "epoch_btjd": 2474.2583,
+  "duration_hours": 1.5,
+  "depth_ppm": 726
+ },
+ "search": {
+  "sectors": [
+   43,
+   44,
+   45
+  ],
+  "light_curve_source": "TESS-SPOC",
+  "method": "browser sweep 0.1.0",
+  "sde_or_snr": 12.6
+ },
+ "submitted_by": {
+  "github": "Ein-fachman",
+  "credit_name": "Ein-fachman",
+  "agent": "",
+  "model": ""
+ }
+}
