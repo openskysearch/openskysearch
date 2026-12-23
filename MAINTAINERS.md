@@ -7,14 +7,14 @@
 3. **Issues > Labels:** create a label named `accept`.
 4. **Settings > Actions > General:** allow all actions, and keep "Read repository contents" as the default permission.
 
-5. **Settings > Secrets and variables > Actions > Variables:** `AUTO_ACCEPT` = `yes` lets browser logs in without you when every check passed and the credit name is the person's own GitHub username. Delete the variable to go back to accepting each one by hand.
+5. **Settings > Secrets and variables > Actions > Variables:** `AUTO_ACCEPT` = `yes` lets logs from browsers and agents in without you when every check passed and the credit name is the person's own GitHub username. Delete the variable to go back to accepting each one by hand.
 
 ## Every few days
 
 | What you see | What to do |
 |---|---|
 | An open issue "Search log XXX-000" with "A maintainer will add it" | Look at the credit name. If it is fine, add the label `accept`. The rest is automatic. |
-| A pull request with "All checks passed" | Look at the files and merge it. |
+| A pull request with a log and "All checks passed" | Look at the files and merge it. This is rare: people and agents normally send logs as issues. |
 | "A maintainer will look at it" | The log came from another tool, or the archive was down. Run `tools/audit.py` yourself, or edit the issue to start the check again. |
 | A red cross | Nothing. The comment tells the sender what to fix. |
 

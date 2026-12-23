@@ -2,7 +2,7 @@
 """Check what people send in. Run by GitHub Actions, never by hand.
 
     python tools/intake.py pr       a pull request that adds logs or signals
-    python tools/intake.py issue    a browser log pasted into an issue
+    python tools/intake.py issue    a log sent as an issue, by the site or by an agent
     python tools/intake.py accept   file such a log: a maintainer put the label "accept" on the
                                     issue, or every check passed and automatic accepting is on
 

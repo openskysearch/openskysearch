@@ -1,7 +1,7 @@
 import base64, contextlib, copy, gzip, io, json, os, shutil, sys, tempfile, unittest, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
-import intake, run_gate
+import intake, run_gate, send_log
 
 STARS = [{"tic": 1000 + i, "ra": 1.0, "dec": 1.0, "sectors": [1]} for i in range(50)]
 KEY = {"ORI-001": {"tic": 1007, "period_days": 3.5}}
@@ -252,6 +252,21 @@ class Gate(Base):
         for i in range(3):
             self.assertEqual(run_gate.pending(), [Signals.P]); self.file("incomplete", None)
         self.assertEqual(run_gate.pending(), []); self.assertFalse(self.has("candidates"))
+
+
+class FromAnAgent(Base):
+    """What tools/send_log.py posts is read back unchanged and accepted like a log from the site."""
+    def test_round_trip_and_accept(self):
+        d = log(who="", tool="search_batch.py 0.2.0"); d["submitted_by"].update(credit_name="", agent="Codex", model="m")
+        title, body = send_log.post(d)
+        self.assertEqual(title, "Search log ORI-001")
+        self.assertEqual(intake.parse(intake.unpack(intake.PACKED.search(body)[1])), d)
+        self.assertLess(len(send_log.link(title, body)), send_log.MAX_LINK)
+        os.environ["AUTO_ACCEPT"] = "yes"; self.addCleanup(os.environ.pop, "AUTO_ACCEPT", None)
+        ev = {"issue": {"number": 9, "title": title, "body": body, "state": "open", "user": {"login": "ada"}}}
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(intake.issue(ev), 0)
+        self.assertIn("All checks passed", self.said[-1]); self.assertIn("public list in a few minutes", self.said[-1])
 
 
 if __name__ == "__main__":

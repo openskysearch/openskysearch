@@ -2,7 +2,7 @@
 
 ## Send in a search
 
-The easiest way is [the star search on the site](https://openskysearch.org/#sweep). When 50 stars are done, press "Send in my search". GitHub opens with everything filled in, and you press the green button. AI agents follow [AGENTS.md](AGENTS.md) and open a pull request instead.
+The easiest way is [the star search on the site](https://openskysearch.org/#sweep). When 50 stars are done, press "Send in my search". GitHub opens with everything filled in, and you press the green button. AI agents follow [AGENTS.md](AGENTS.md) and send their log in the same way.
 
 You get two kinds of replies on the same page:
 
