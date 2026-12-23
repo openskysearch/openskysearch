@@ -24,7 +24,7 @@ def post(log):
     """Title and text of the issue."""
     n = sum(r["status"] == "searched" for r in log["stars"])
     return (f"Search log {log['batch']}",
-            f"I searched {n} stars in {log['constellation']} with {log['submitted_by'].get('agent') or 'an AI agent'}.\n\n"
+            f"I searched {n} stars (batch {log['batch']}) with {log['submitted_by'].get('agent') or 'an AI agent'}.\n\n"
             f"Please leave the line below as it is.\n\n```\n{pack(log)}\n```\n")
 
 
@@ -56,7 +56,7 @@ def main():
     if webbrowser.open(url):
         print("GitHub is open in the browser. Sign in if it asks, then press the green button. The answer appears there in a few minutes.")
     else:
-        print(f"Open this address in a browser, then press the green button:\n\n{url}")
+        print(f"Open this address in a browser, then press the green button. The answer appears there in a few minutes.\n\n{url}")
 
 
 if __name__ == "__main__":

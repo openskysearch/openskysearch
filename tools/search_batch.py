@@ -2,7 +2,7 @@
 """Search one Open Sky Search batch for repeating dips.
 
     pip install numpy astropy
-    python tools/search_batch.py tasks/open/ORI-001.json --out ORI-001.log.json
+    python tools/search_batch.py tasks/open/ORI-001.json --out logs/ORI-001.json
 
 Downloads the public TESS-SPOC light curves for every star in the batch, removes
 slow brightness changes, runs a box least squares search and writes a log with
