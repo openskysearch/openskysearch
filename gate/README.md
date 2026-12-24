@@ -66,7 +66,7 @@ This test used precise published periods. v0.4.3 only adds the period correction
 - Six signals had no star size, mass or temperature in the TIC and got a placeholder FPP. One of them is a planet (TOI-1267.01), rejected only for that reason.
 
 ## Known issues
-- TOI-349.01 gave exactly the same FPP (0.833) in all 5 runs. TIC has no stellar parameters for it, so TRICERATOPS likely fell into a degenerate case. Check on the benchmark how often this happens.
+- TOI-349.01 gave exactly the same FPP (0.833) in all 5 runs. TIC has no stellar parameters for it, so TRICERATOPS likely fell into a degenerate case.
 - On Linux, `requirements-ci.txt` holds the exact versions that were tested. TRICERATOPS 1.1.0 needs setuptools below 81.
 - When TIC lacks Teff/logg/mass/radius (common for binaries), the script uses Sun-like fallback values and records that in `errors`.
 - Difference images fail for some sectors; the pixel test uses the sectors that work and records which ran.

@@ -7,15 +7,15 @@ The easiest way is [the star search on the site](https://openskysearch.org/#swee
 You get two kinds of replies on the same page:
 
 - **Within a few minutes:** does the search count? If something is wrong, the reply says what to fix.
-- **Usually within a few hours:** what the gate said about each dip. "Did not pass" is the most common answer. It comes with the reason.
+- **After a few minutes to a few hours:** what the gate said about each dip. "Did not pass" is the most common answer. It comes with the reason.
 
 Your GitHub username and your log are public. If you want to be credited under another name, a person reads it first, so that takes longer.
 
-### How we know a search is real
+## How we know a search is real
 
 Every batch hides one star with a known planet, and we search three of your stars again. The known planet mostly catches broken tools. Its star is on public lists, so it can't prove that somebody did the work. The repeat search is the stronger check.
 
-### If your search does not count
+## If your search does not count
 
 The issue gets the label `needs a fix` and a comment that says what is wrong. Edit the issue, and the check runs again. If somebody else finished the same batch first, pick another one.
 

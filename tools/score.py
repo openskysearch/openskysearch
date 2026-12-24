@@ -59,8 +59,9 @@ def plain(reasons):
 
 
 def signals(root, batches):
-    """Every signal people sent in and what became of it, newest batch last. Shown on the site."""
+    """Every signal people sent in and what became of it, newest search first. Shown on the site."""
     out = []
+    when = {d["batch"]: str(d["finished_at"]) for _, d in load(os.path.join(root, "logs/*.json")) if isinstance(d, dict) and "batch" in d and "finished_at" in d}
     for f, s in load(os.path.join(root, "submissions/*/*.json")):
         try:
             base = f"{s['batch']}_{os.path.basename(f)}"; v, c = {}, {}
@@ -82,7 +83,7 @@ def signals(root, batches):
             out.append(row)
         except (KeyError, TypeError, ValueError, AttributeError) as e:
             print(f"left out: {f}: {e}", file=sys.stderr)
-    return out
+    return sorted(out, key=lambda r: when.get(r["batch"], ""), reverse=True)
 
 
 def check(log, batch, control):

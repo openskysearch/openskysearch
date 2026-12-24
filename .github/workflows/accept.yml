@@ -44,8 +44,8 @@ jobs:
         run: |
           case "$S" in
             0) t="There was no new signal in it, so there is nothing more to wait for.";;
-            1) t="It holds 1 signal that goes through our tests now. The answer will appear here, usually within a few hours.";;
-            *) t="It holds $S signals that go through our tests now. The answers will appear here, usually within a few hours.";;
+            1) t="It holds 1 signal that goes through our tests now. The answer will appear here, after a few minutes to a few hours.";;
+            *) t="It holds $S signals that go through our tests now. The answers will appear here, after a few minutes to a few hours.";;
           esac
           gh issue close "$N" --comment "Batch $BATCH is on the public list. Thank you! $t You can also follow it on https://openskysearch.org/#signals"
           gh label create "search log" --color 1d76db --description "A finished search of 50 stars" --force || true

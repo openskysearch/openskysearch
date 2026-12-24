@@ -22,6 +22,14 @@ class Look(unittest.TestCase):
     def test_second_dip(self):
         self.assertAlmostEqual(self.star(second=.003)[1][0], 3000, delta=1)
 
+    def test_warnings(self):
+        self.assertEqual(look.warnings(*self.star(), 10000), [])
+        self.assertIn("30% as deep", look.warnings(*self.star(second=.003), 10000)[0])
+        self.assertIn("half as long", look.warnings(*self.star(second=.01), 10000)[0])
+        self.assertIn("odd and even", look.warnings(*self.star(odd=.004), 7000)[0])
+        self.assertIn("only a few", look.warnings(*self.star(odd=.001, even=.001), 9000)[0])
+        self.assertEqual(look.warnings([], None, 10000), [])
+
 
 if __name__ == "__main__":
     unittest.main()

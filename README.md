@@ -11,7 +11,7 @@ NASA's TESS telescope has watched millions of stars. A planet that passes in fro
 1. **You search 50 stars.** One of them has a planet we already know about, so we can tell that your search works.
 2. **You send it in.** The site opens a filled-in GitHub issue. You press one button.
 3. **We check it.** A few minutes later a reply says whether it counts. We search three of your stars again to be sure.
-4. **The gate tests every dip.** Is it real? Is it two stars? Does it come from a neighbor? Is it known already? The answer comes back to your issue, with the reason.
+4. **The gate tests every dip.** Is it real? Is it two stars? Does it come from a neighbor? Is it known already? The answer comes back to your issue, with the reason, after a few minutes to a few hours.
 5. **A signal that passes becomes a candidate,** listed with your name. A person looks at it, then sends good ones to [ExoFOP](https://exofop.ipac.caltech.edu/tess/), the public list astronomers use.
 
 Finding nothing counts too. It tells everyone which stars are done.
@@ -47,6 +47,8 @@ The stars on the list are faint, so few people have looked at them. We ran the g
 | [`candidates`](candidates) | The signals that passed |
 | [`gate`](gate) | The tests, built on LEO-Vetter and TRICERATOPS |
 | [`tools`](tools) | The search, the checks and the scoreboard |
+| [`schema`](schema) | The format of the logs and signals |
+| [`tests`](tests) | Tests for the tools, run on every change |
 | [`examples`](examples) | One finished batch, its log and a signal, to compare with |
 | [`web`](web) | The website |
 

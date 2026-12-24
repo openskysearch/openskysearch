@@ -28,6 +28,26 @@ def measure(t, f, period, epoch, days):
     return dips, second
 
 
+def warnings(dips, second, average):
+    """What speaks against a planet, in plain words. A hint for the reader, the gate decides."""
+    odd, even = ([d for k, _, d in dips if k % 2 == side and d is not None] for side in (1, 0))
+    seen, out = odd + even, []
+    if not seen:
+        return out
+    if len(seen) > 3 and np.median(seen) < .4 * average:
+        out.append("only a few of the dips are really there, so the period is probably wrong")
+    if second and second[0] > max(5 * second[1], .15 * np.median(seen)):
+        ratio = second[0] / np.median(seen)
+        out.append("the dips halfway are about as deep, so the real period is probably half as long" if ratio > .8
+                   else f"there is a second dip halfway, {ratio:.0%} as deep as the main one, so this is probably two stars")
+    if min(len(odd), len(even)) > 2:
+        a, b = np.median(odd), np.median(even)
+        err = 1.25 * (np.var(odd) / len(odd) + np.var(even) / len(even)) ** .5       # error of the difference of two medians
+        if abs(a - b) > max(4 * err, .1 * max(a, b)):
+            out.append("odd and even dips differ in depth, so this is probably two stars")
+    return out
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("log"); a.add_argument("--tic", type=int); a.add_argument("--cache")
@@ -57,6 +77,8 @@ def main():
             d = [x for k, _, x in dips if k % 2 == side and x is not None]
             print(f"  {name} dips: " + (f"{np.median(d):.0f} ppm in the middle of {len(d)}" if d else "none seen"))
         print("  halfway between: " + (f"{second[0]:.0f} ppm, give or take {second[1]:.0f}" if second else "no data"))
+        for w in warnings(dips, second, b["depth_ppm"]):
+            print(f"  warning: {w}")
         faint = f" --gaia {entry[r['tic']]['gaia']}" if "gaia" in entry.get(r["tic"], {}) else ""
         print(f"  to run the gate yourself (optional): python gate/exoplanet_gate.py --tic {r['tic']} --period {b['period_days']} --epoch {b['epoch_btjd']} --duration {b['duration_hours']}{faint} --out results/")
 

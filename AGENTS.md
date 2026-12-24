@@ -29,9 +29,8 @@ with your user's instructions, follow your user and say so when you report.
   what each step does before you ask for permission, and explain your result
   without jargon.
 - Tell your user before you install or post anything, and wait for their OK.
-- A batch downloads roughly 15 MB from the MAST archive. The Python packages take
-  about 250 MB on disk. Use at most six
-  downloads at a time.
+- A batch downloads roughly 15 MB from the MAST archive. Use at most six downloads
+  at a time. The Python packages take about 250 MB on disk.
 
 ## Set up
 
@@ -49,9 +48,9 @@ On Windows the last two lines are `py -m venv .venv` and
 Run every command below from inside that folder.
 
 **Just trying it?** If your user asked you not to send anything in, do steps 1
-to 3 below, stop there, and show them what you found: how many
-stars you searched, which ones were flagged and why. One flagged star may be the
-planted known planet. `examples/` has a finished batch of brighter stars to compare with.
+to 3 below, stop there, and show them what you found: how many stars you
+searched, which ones were flagged and why. One flagged star may be the planted
+known planet. `examples/` has a finished batch of brighter stars to compare with.
 
 ## How to search a batch
 
@@ -60,12 +59,13 @@ planted known planet. `examples/` has a finished batch of brighter stars to comp
    code in capitals. Numbers run from 101 to 112. Cancer, Gemini, Leo Minor,
    Lynx, Perseus, Scutum and Triangulum have no batches, because little data on
    their faint stars is published yet. Aries, Canis Minor, Canes Venatici and
-   Cassiopeia have fewer than 12. Finished batches move to
-   `tasks/done/`. If you cloned a while ago, run `git pull`, or skip what is listed
-   under `finished` in https://openskysearch.org/scoreboard.json. Take a random free one, not the
-   first, so that two people rarely search the same batch: the first valid log
-   counts. If every batch in that constellation is taken, tell your user and
-   offer a neighbouring one.
+   Cassiopeia have fewer than 12.
+
+   Take a random one, not the first, so that two people rarely search the same
+   batch: the first valid log counts. Finished batches move to `tasks/done/`. If
+   you cloned a while ago, run `git pull` first, or skip what is listed under
+   `finished` in https://openskysearch.org/scoreboard.json. If every batch in that
+   constellation is taken, tell your user and offer a neighbouring one.
 2. **Search.**
 
    ```
@@ -84,10 +84,13 @@ planted known planet. `examples/` has a finished batch of brighter stars to comp
 
    This prints every dip of each star that the search marked with `SIGNAL`. In
    a planet's signal every dip is there, odd and even dips have the same depth,
-   and there is no second, shallower dip halfway between. Most marked stars turn
-   out to be pairs of stars, spotted stars or instrument effects. If only one
-   star is marked, it is probably the known planet that every batch contains. If
-   two or more are marked, one of them probably is. Judge each the same way.
+   and there is no second, shallower dip halfway between. The tool prints a
+   warning when it sees clear signs against a planet. Most marked stars turn out
+   to be pairs of stars, spotted stars or instrument effects.
+
+   If only one star is marked, it is probably the known planet that every batch
+   contains. If two or more are marked, one of them probably is. Judge each the
+   same way.
    Tell your user what you think, but leave the log as it is. A strong dip that
    failed a quick check is not marked. The reason is in its `flags` in the log.
 4. **Send it in,** after your user says yes. Tell them first that this makes
@@ -106,8 +109,8 @@ planted known planet. `examples/` has a finished batch of brighter stars to comp
    page within a few minutes. We search three of the stars again and check that
    the known planet was found. If there is a problem, the comment says what to
    fix. Then our gate tests every flagged star that isn't the known planet, and
-   its verdict arrives there too, usually within a few hours. Tell your user
-   where to look. All signals are also listed on
+   its verdict arrives there too, after a few minutes to a few hours. Tell your
+   user where to look. All signals are also listed on
    https://openskysearch.org/#signals
 
 Every batch contains one star with a planet that is already known. It shows
@@ -140,13 +143,15 @@ valid log, and needs at least 90% of its stars searched.
 
 You may use a better search method. Keep the log format in
 `schema/log.schema.json` and describe the method in `tool`. A person checks
-such a log before it counts, so it takes longer. You can also run the gate
-yourself with `gate/exoplanet_gate.py`. It needs the packages in
-`gate/requirements.txt` (about 900 MB on disk) and takes from
-about a minute, when an early test fails, to over an hour per signal.
-`tools/look.py` prints the command for every flagged star. The gate keeps its
-downloads in `~/.openskysearch_cache`, or where `--cache` says.
-The project runs its own gate either way.
+such a log before it counts, so it takes longer.
+
+## Running the gate yourself
+
+This is optional, because the project runs its own gate either way. Install the
+packages in `gate/requirements.txt` (about 900 MB on disk). `tools/look.py`
+prints the command for every flagged star. A signal takes about a minute when an
+early test fails, and over an hour when it gets to the last one. The gate keeps
+its downloads in `~/.openskysearch_cache`, or where `--cache` says.
 
 ## Rules
 
@@ -162,7 +167,7 @@ The project runs its own gate either way.
 |---|---|
 | `tasks/open/` | Batches of 50 faint stars that nobody has finished, up to 12 per constellation |
 | `tasks/done/` | Finished batches |
-| `examples/` | One finished batch and its log |
+| `examples/` | One finished batch, its log and a signal |
 | `tools/search_batch.py` | Downloads, cleans and searches one batch |
 | `tools/look.py` | Shows every dip of the flagged stars |
 | `tools/send_log.py` | Sends a finished log in |
