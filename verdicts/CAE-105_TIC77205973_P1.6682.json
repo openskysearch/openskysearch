@@ -1,0 +1,140 @@
+{
+ "submission": "submissions/CAE-105/TIC77205973_P1.6682.json",
+ "status": "done",
+ "verdict": "rejected",
+ "reasons": [
+  "FA: not enough valid transits",
+  "FA: inconsistent transit depths",
+  "FA: unphysical transit orbit",
+  "FP: odd-even transit differences",
+  "FP: radius too large",
+  "TGLC: dip fades in some months",
+  "TGLC: radius too large (46.7 Earth radii)"
+ ],
+ "gate": {
+  "gate_version": "0.5.0",
+  "run_at": "2026-12-24T19:18:42+00:00",
+  "input": {
+   "tic": 77205973,
+   "period_days": 1.66821,
+   "epoch_btjd": 2145.8581,
+   "duration_hours": 2.55,
+   "gaia": "4864951997831919488"
+  },
+  "policy": {
+   "max_fpp": 0.5,
+   "max_nfpp": 0.001,
+   "fpp_statistic": "median",
+   "triceratops_runs": 5,
+   "triceratops_early_stop": true,
+   "triceratops_budget_min": 75,
+   "triceratops_hard_limit_min": 100,
+   "max_lc_sectors": 12,
+   "max_pixel_sectors": 4,
+   "period_tol": 0.01
+  },
+  "stages": {
+   "leo_vetter": {
+    "passed": false,
+    "false_alarm_failures": [
+     "FA: not enough valid transits",
+     "FA: inconsistent transit depths",
+     "FA: unphysical transit orbit"
+    ],
+    "false_positive_failures": [
+     "FP: odd-even transit differences",
+     "FP: radius too large"
+    ],
+    "pixel_tests": "ran",
+    "metrics": {
+     "MES": 373.7224823192299,
+     "N_transit": 54.0,
+     "SHP": 0.004676495516679588,
+     "dep": 0.060042308463086225,
+     "transit_per": 1.6679776460880342,
+     "transit_epo": 2145.8613159780257,
+     "transit_dur": 0.18020589663120026,
+     "transit_RpRs": 0.42872690665820656,
+     "transit_b": 0.9998100929395735,
+     "Rp": 46.694134018563496,
+     "offset_qual": 0.7641360498850478,
+     "offset_mean": 1.7665308627923948
+    },
+    "depth": 0.060042308463086225
+   },
+   "faint_star_tests": {
+    "passed": false,
+    "failures": [
+     "TGLC: dip fades in some months",
+     "TGLC: radius too large (46.7 Earth radii)"
+    ],
+    "rules": {
+     "neighbor_ratio": 0.5,
+     "neighbor_sigma": -2.0,
+     "half_snr": 2.5,
+     "second_snr": 4.0,
+     "month_min": 0.6,
+     "flat_min": 0.4,
+     "max_radius": 18.0
+    },
+    "dips": {
+     "depth": 0.0008381142837584621,
+     "n_dips": 53,
+     "second_snr": 1.5147626783620085,
+     "second_phase": 0.4267854388825403,
+     "half_snr": 1.46920466155134,
+     "month_min": -0.21176272707992722,
+     "flat": 0.8955741518622097
+    },
+    "neighbors": []
+   },
+   "crossmatch": {
+    "toi_matches": [],
+    "ctoi_matches": [],
+    "same_star_other_period": [],
+    "is_known": false
+   }
+  },
+  "errors": [],
+  "star": {
+   "tic": 77205973.0,
+   "ra": 68.7233995696904,
+   "dec": -38.0932100845698,
+   "Tmag": 13.829,
+   "Teff": 4931.0,
+   "e_Teff": 122.0,
+   "logg": 4.34882,
+   "rad": 0.997395,
+   "e_rad": 0.09973950000000001,
+   "mass": 0.81,
+   "e_mass": 0.08100000000000002,
+   "rho": 0.816363,
+   "lumclass": "DWARF"
+  },
+  "data": {
+   "author": "TGLC",
+   "sectors": [
+    4,
+    5,
+    31,
+    32
+   ],
+   "n_cadences": 8689,
+   "period_days": 1.6679927081484192,
+   "epoch_btjd": 2145.8615766696257,
+   "ephemeris_refined": true,
+   "noisy_days_left_out": 2
+  },
+  "verdict": "rejected",
+  "reasons": [
+   "FA: not enough valid transits",
+   "FA: inconsistent transit depths",
+   "FA: unphysical transit orbit",
+   "FP: odd-even transit differences",
+   "FP: radius too large",
+   "TGLC: dip fades in some months",
+   "TGLC: radius too large (46.7 Earth radii)"
+  ]
+ },
+ "tries": 1
+}

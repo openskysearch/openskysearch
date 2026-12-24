@@ -1,0 +1,149 @@
+{
+ "submission": "submissions/HYA-109/TIC157270701_P2.6056.json",
+ "status": "done",
+ "verdict": "rejected",
+ "reasons": [
+  "FA: signal too weak",
+  "FA: not enough valid transits",
+  "FA: events not unique in phased light curve",
+  "FA: unphysical transit orbit",
+  "FP: radius too large",
+  "FP: significant secondary",
+  "TGLC: V-shaped dip",
+  "TGLC: radius too large (26.8 Earth radii)"
+ ],
+ "gate": {
+  "gate_version": "0.5.0",
+  "run_at": "2026-12-24T19:18:42+00:00",
+  "input": {
+   "tic": 157270701,
+   "period_days": 2.60563,
+   "epoch_btjd": 2284.5154,
+   "duration_hours": 6.45,
+   "gaia": "3465254694738396672"
+  },
+  "policy": {
+   "max_fpp": 0.5,
+   "max_nfpp": 0.001,
+   "fpp_statistic": "median",
+   "triceratops_runs": 5,
+   "triceratops_early_stop": true,
+   "triceratops_budget_min": 75,
+   "triceratops_hard_limit_min": 100,
+   "max_lc_sectors": 12,
+   "max_pixel_sectors": 4,
+   "period_tol": 0.01
+  },
+  "stages": {
+   "leo_vetter": {
+    "passed": false,
+    "false_alarm_failures": [
+     "FA: signal too weak",
+     "FA: not enough valid transits",
+     "FA: events not unique in phased light curve",
+     "FA: unphysical transit orbit"
+    ],
+    "false_positive_failures": [
+     "FP: radius too large",
+     "FP: significant secondary"
+    ],
+    "pixel_tests": "failed: URLError(TimeoutError('timed out'))",
+    "metrics": {
+     "MES": 6.092062170475269,
+     "N_transit": 22.0,
+     "SHP": 0.47172857439181454,
+     "dep": 0.03326985125340132,
+     "transit_per": 2.6059618975525294,
+     "transit_epo": 2284.5109479319967,
+     "transit_dur": 0.49729992967020953,
+     "transit_RpRs": 0.24606887206095018,
+     "transit_b": 0.604576480114053,
+     "Rp": 26.782157320399552
+    },
+    "depth": 0.03326985125340132
+   },
+   "faint_star_tests": {
+    "passed": false,
+    "failures": [
+     "TGLC: V-shaped dip",
+     "TGLC: radius too large (26.8 Earth radii)"
+    ],
+    "rules": {
+     "neighbor_ratio": 0.5,
+     "neighbor_sigma": -2.0,
+     "half_snr": 2.5,
+     "second_snr": 4.0,
+     "month_min": 0.6,
+     "flat_min": 0.4,
+     "max_radius": 18.0
+    },
+    "dips": {
+     "depth": 0.04379900627296762,
+     "n_dips": 21,
+     "second_snr": 0.8387867389819446,
+     "second_phase": 0.4847675993905505,
+     "half_snr": 0.8387867389819446,
+     "month_min": 0.8365024530979216,
+     "flat": 0.3980811619049487
+    },
+    "neighbors": [
+     {
+      "tic": 157270705,
+      "arcsec": 61.5,
+      "ratio": -0.0863664414280028,
+      "sigma": -14.228090921090038
+     }
+    ]
+   },
+   "crossmatch": {
+    "toi_matches": [],
+    "ctoi_matches": [],
+    "same_star_other_period": [],
+    "is_known": false
+   }
+  },
+  "errors": [
+   "pixel tests failed: URLError(TimeoutError('timed out'))"
+  ],
+  "star": {
+   "tic": 157270701.0,
+   "ra": 176.684629979556,
+   "dec": -34.5015662192375,
+   "Tmag": 14.7906,
+   "Teff": 4782.0,
+   "e_Teff": 124.0,
+   "logg": 4.32741,
+   "rad": 0.996723,
+   "e_rad": 0.0996723,
+   "mass": 0.77,
+   "e_mass": 0.07700000000000001,
+   "rho": 0.77762,
+   "lumclass": "DWARF"
+  },
+  "data": {
+   "author": "TGLC",
+   "sectors": [
+    10,
+    36,
+    37
+   ],
+   "n_cadences": 6185,
+   "period_days": 2.60563,
+   "epoch_btjd": 2284.5154,
+   "ephemeris_refined": false,
+   "noisy_days_left_out": 1
+  },
+  "verdict": "rejected",
+  "reasons": [
+   "FA: signal too weak",
+   "FA: not enough valid transits",
+   "FA: events not unique in phased light curve",
+   "FA: unphysical transit orbit",
+   "FP: radius too large",
+   "FP: significant secondary",
+   "TGLC: V-shaped dip",
+   "TGLC: radius too large (26.8 Earth radii)"
+  ]
+ },
+ "tries": 1
+}
