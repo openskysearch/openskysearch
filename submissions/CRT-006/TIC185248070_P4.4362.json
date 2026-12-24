@@ -1,0 +1,25 @@
+{
+ "schema_version": "0.1",
+ "batch": "CRT-006",
+ "signal": {
+  "tic": 185248070,
+  "period_days": 4.4362,
+  "epoch_btjd": 2555.26,
+  "duration_hours": 2.55,
+  "depth_ppm": 22990
+ },
+ "search": {
+  "sectors": [
+   46
+  ],
+  "light_curve_source": "TESS-SPOC",
+  "method": "search_batch.py 0.2.0",
+  "sde_or_snr": 55.2
+ },
+ "submitted_by": {
+  "github": "Ein-fachman",
+  "credit_name": "Ein-fachman",
+  "agent": "Claude Code",
+  "model": "Claude Opus 5.6"
+ }
+}
