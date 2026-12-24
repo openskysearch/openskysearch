@@ -1,0 +1,146 @@
+{
+ "submission": "submissions/CRT-006/TIC185248070_P4.4362.json",
+ "status": "done",
+ "verdict": "rejected",
+ "reasons": [
+  "FP: radius too large",
+  "FPP 1.000 >= 0.5"
+ ],
+ "gate": {
+  "gate_version": "0.4.3",
+  "run_at": "2026-12-24T02:39:52+00:00",
+  "input": {
+   "tic": 185248070,
+   "period_days": 4.4362,
+   "epoch_btjd": 2555.26,
+   "duration_hours": 2.55
+  },
+  "policy": {
+   "max_fpp": 0.5,
+   "max_nfpp": 0.001,
+   "fpp_statistic": "median",
+   "triceratops_runs": 5,
+   "triceratops_early_stop": true,
+   "triceratops_budget_min": 75,
+   "triceratops_hard_limit_min": 100,
+   "max_lc_sectors": 12,
+   "max_pixel_sectors": 4,
+   "period_tol": 0.01
+  },
+  "stages": {
+   "leo_vetter": {
+    "passed": false,
+    "false_alarm_failures": [],
+    "false_positive_failures": [
+     "FP: radius too large"
+    ],
+    "pixel_tests": "ran",
+    "metrics": {
+     "MES": 91.89114838562979,
+     "N_transit": 14.0,
+     "SHP": 0.022107402769706266,
+     "dep": 0.021557628303175758,
+     "transit_per": 4.436312329364176,
+     "transit_epo": 2555.259143678838,
+     "transit_dur": 0.15876098770148736,
+     "transit_RpRs": 0.14660296361263792,
+     "transit_b": 0.4308589305025493,
+     "Rp": 22.048357176653106,
+     "offset_qual": 1.565777892822623,
+     "offset_mean": 1.8567223158086565
+    },
+    "depth": 0.021557628303175758
+   },
+   "triceratops": {
+    "FPP": 0.9999999999561447,
+    "FPP_mean": 0.9999999439767985,
+    "FPP_std": 7.917045188880215e-08,
+    "NFPP": 0.0,
+    "NFPP_mean": 0.0,
+    "NFPP_std": 0.0,
+    "FPP_runs": [
+     0.9999999999613789,
+     0.9999998320128717,
+     0.9999999999561447
+    ],
+    "NFPP_runs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scenario_probs_mean": {
+     "BEB": 0.0,
+     "BEBx2P": 0.0,
+     "BTP": 0.318385,
+     "DEB": 0.0,
+     "DEBx2P": 0.288093,
+     "DTP": 0.0,
+     "EB": 0.0,
+     "EBx2P": 0.292186,
+     "NEB": 0.0,
+     "NEBx2P": 0.0,
+     "NTP": 0.0,
+     "PEB": 0.0,
+     "PEBx2P": 0.101335,
+     "PTP": 0.0,
+     "SEB": 0.0,
+     "SEBx2P": 0.0,
+     "STP": 0.0,
+     "TP": 0.0
+    },
+    "n_draws": 1000000,
+    "n_runs_planned": 5,
+    "n_runs": 3,
+    "stop_reason": "verdict decided",
+    "depths_s": 0.0,
+    "run_s": [
+     42.5,
+     34.1,
+     34.1
+    ],
+    "flux_err_used": 0.0010367918901213308,
+    "apertures": "default"
+   },
+   "crossmatch": {
+    "toi_matches": [],
+    "ctoi_matches": [],
+    "same_star_other_period": [],
+    "is_known": false
+   }
+  },
+  "errors": [],
+  "star": {
+   "tic": 185248070.0,
+   "ra": 174.960326211095,
+   "dec": -7.01298228318225,
+   "Tmag": 13.1383,
+   "Teff": 5608.0,
+   "e_Teff": 123.0,
+   "logg": 4.15566,
+   "rad": 1.37727,
+   "e_rad": 0.13772700000000002,
+   "mass": 0.99,
+   "e_mass": 0.099,
+   "rho": 0.378945,
+   "lumclass": "DWARF"
+  },
+  "data": {
+   "author": "TESS-SPOC",
+   "sectors": [
+    9,
+    36,
+    46
+   ],
+   "n_cadences": 7521,
+   "period_days": 4.4362,
+   "epoch_btjd": 2555.26,
+   "ephemeris_refined": false
+  },
+  "verdict": "rejected",
+  "reasons": [
+   "FP: radius too large",
+   "FPP 1.000 >= 0.5"
+  ]
+ },
+ "tries": 1
+}
