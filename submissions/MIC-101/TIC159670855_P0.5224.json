@@ -1,0 +1,26 @@
+{
+ "schema_version": "0.1",
+ "batch": "MIC-101",
+ "signal": {
+  "tic": 159670855,
+  "period_days": 0.52242,
+  "epoch_btjd": 2039.9684,
+  "duration_hours": 1.5,
+  "depth_ppm": 31045
+ },
+ "search": {
+  "sectors": [
+   27,
+   28
+  ],
+  "light_curve_source": "TGLC",
+  "method": "search_batch.py 0.3.0",
+  "sde_or_snr": 18.5
+ },
+ "submitted_by": {
+  "github": "Ein-fachman",
+  "credit_name": "Ein-fachman",
+  "agent": "Claude Code",
+  "model": "Claude Opus 5.6"
+ }
+}
