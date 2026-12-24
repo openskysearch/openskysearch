@@ -1,0 +1,1071 @@
+{
+ "schema_version": "0.1",
+ "batch": "HYA-109",
+ "constellation": "Hya",
+ "tool": "search_batch.py 0.3.0",
+ "finished_at": "2026-12-24T18:42:32Z",
+ "submitted_by": {
+  "github": "Ein-fachman",
+  "credit_name": "Ein-fachman",
+  "agent": "Claude Code",
+  "model": "Claude Opus 5.6"
+ },
+ "stars": [
+  {
+   "tic": 151920165,
+   "sectors": [
+    36
+   ],
+   "signal": true,
+   "best": {
+    "period_days": 3.46458,
+    "epoch_btjd": 2283.173,
+    "duration_hours": 2.55,
+    "depth_ppm": 4245,
+    "snr": 17.6,
+    "sde": 11.3,
+    "dips": 6,
+    "odd_ppm": 4685,
+    "even_ppm": 4112
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157231065,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 4.73043,
+    "epoch_btjd": 2285.0196,
+    "duration_hours": 2.55,
+    "depth_ppm": 5488,
+    "snr": 5.5,
+    "sde": 3.9,
+    "dips": 7,
+    "odd_ppm": 6420,
+    "even_ppm": 7728
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255191,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.60133,
+    "epoch_btjd": 2282.7227,
+    "duration_hours": 1.5,
+    "depth_ppm": 821,
+    "snr": 4.3,
+    "sde": 3.4,
+    "dips": 63,
+    "odd_ppm": 606,
+    "even_ppm": 280
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255196,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.10771,
+    "epoch_btjd": 2283.7664,
+    "duration_hours": 1.5,
+    "depth_ppm": 1284,
+    "snr": 4.6,
+    "sde": 3.7,
+    "dips": 34,
+    "odd_ppm": 1130,
+    "even_ppm": 903
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255202,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.07168,
+    "epoch_btjd": 2283.7539,
+    "duration_hours": 1.5,
+    "depth_ppm": 1050,
+    "snr": 4.8,
+    "sde": 4.7,
+    "dips": 33,
+    "odd_ppm": 365,
+    "even_ppm": 636
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255213,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 2.93772,
+    "epoch_btjd": 2284.2852,
+    "duration_hours": 1.5,
+    "depth_ppm": 3773,
+    "snr": 5.8,
+    "sde": 5.2,
+    "dips": 13,
+    "odd_ppm": 3517,
+    "even_ppm": 4762
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255222,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 10.23805,
+    "epoch_btjd": 2289.4883,
+    "duration_hours": 4.05,
+    "depth_ppm": 7593,
+    "snr": 6.0,
+    "sde": 4.3,
+    "dips": 3,
+    "odd_ppm": 9336,
+    "even_ppm": 8216
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255237,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 3.46953,
+    "epoch_btjd": 2282.8508,
+    "duration_hours": 2.55,
+    "depth_ppm": 3478,
+    "snr": 4.9,
+    "sde": 4.0,
+    "dips": 12,
+    "odd_ppm": 5887,
+    "even_ppm": 3773
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255258,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.93506,
+    "epoch_btjd": 2283.1602,
+    "duration_hours": 1.5,
+    "depth_ppm": 1369,
+    "snr": 5.6,
+    "sde": 4.7,
+    "dips": 41,
+    "odd_ppm": 1511,
+    "even_ppm": 1561
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255259,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.05685,
+    "epoch_btjd": 2282.7221,
+    "duration_hours": 1.5,
+    "depth_ppm": 2869,
+    "snr": 4.6,
+    "sde": 4.0,
+    "dips": 36,
+    "odd_ppm": 4532,
+    "even_ppm": 2904
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255303,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 7.42636,
+    "epoch_btjd": 2288.9196,
+    "duration_hours": 6.45,
+    "depth_ppm": 13540,
+    "snr": 7.7,
+    "sde": 4.8,
+    "dips": 6,
+    "odd_ppm": 17398,
+    "even_ppm": 22601
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255316,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 4.36907,
+    "epoch_btjd": 2286.4446,
+    "duration_hours": 4.05,
+    "depth_ppm": 2114,
+    "snr": 5.3,
+    "sde": 4.3,
+    "dips": 8,
+    "odd_ppm": 2379,
+    "even_ppm": 2559
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255337,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 3.96043,
+    "epoch_btjd": 2284.5758,
+    "duration_hours": 2.55,
+    "depth_ppm": 3192,
+    "snr": 5.5,
+    "sde": 4.6,
+    "dips": 11,
+    "odd_ppm": 3587,
+    "even_ppm": 3480
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255360,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.72791,
+    "epoch_btjd": 2283.2258,
+    "duration_hours": 2.55,
+    "depth_ppm": 2123,
+    "snr": 5.1,
+    "sde": 3.7,
+    "dips": 22,
+    "odd_ppm": 1547,
+    "even_ppm": 1032
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255377,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.85445,
+    "epoch_btjd": 2282.9977,
+    "duration_hours": 1.5,
+    "depth_ppm": 2042,
+    "snr": 4.2,
+    "sde": 3.6,
+    "dips": 44,
+    "odd_ppm": 2131,
+    "even_ppm": 728
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157255483,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 11.26027,
+    "epoch_btjd": 2288.3824,
+    "duration_hours": 1.5,
+    "depth_ppm": 10025,
+    "snr": 6.4,
+    "sde": 4.5,
+    "dips": 3,
+    "odd_ppm": 4551,
+    "even_ppm": 9088
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157259600,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 7.10765,
+    "epoch_btjd": 2285.4571,
+    "duration_hours": 4.05,
+    "depth_ppm": 1958,
+    "snr": 5.8,
+    "sde": 4.1,
+    "dips": 5,
+    "odd_ppm": 2375,
+    "even_ppm": 1593
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157259637,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 7.0531,
+    "epoch_btjd": 2285.5571,
+    "duration_hours": 6.45,
+    "depth_ppm": 4620,
+    "snr": 7.1,
+    "sde": 5.5,
+    "dips": 5,
+    "odd_ppm": 10294,
+    "even_ppm": 2808
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 157259706,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 2.02992,
+    "epoch_btjd": 2284.7039,
+    "duration_hours": 1.5,
+    "depth_ppm": 2004,
+    "snr": 4.9,
+    "sde": 3.7,
+    "dips": 18,
+    "odd_ppm": 1984,
+    "even_ppm": 2029
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157259740,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 2.35042,
+    "epoch_btjd": 2283.1758,
+    "duration_hours": 6.45,
+    "depth_ppm": 2040,
+    "snr": 5.2,
+    "sde": 3.7,
+    "dips": 16,
+    "odd_ppm": 2232,
+    "even_ppm": 1216
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157259770,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.39466,
+    "epoch_btjd": 2282.8567,
+    "duration_hours": 1.5,
+    "depth_ppm": 1946,
+    "snr": 4.9,
+    "sde": 4.0,
+    "dips": 27,
+    "odd_ppm": 1899,
+    "even_ppm": 1638
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157259808,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 11.67051,
+    "epoch_btjd": 2288.0216,
+    "duration_hours": 6.45,
+    "depth_ppm": 14216,
+    "snr": 10.4,
+    "sde": 3.9,
+    "dips": 3,
+    "odd_ppm": 42310,
+    "even_ppm": 9385
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 157259838,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.90131,
+    "epoch_btjd": 2283.206,
+    "duration_hours": 1.5,
+    "depth_ppm": 911,
+    "snr": 4.7,
+    "sde": 3.0,
+    "dips": 41,
+    "odd_ppm": 1091,
+    "even_ppm": 953
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157259846,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.8129,
+    "epoch_btjd": 2283.4258,
+    "duration_hours": 4.05,
+    "depth_ppm": 2026,
+    "snr": 5.5,
+    "sde": 4.4,
+    "dips": 21,
+    "odd_ppm": 1522,
+    "even_ppm": 322
+   },
+   "flags": [
+    "alternate dips differ"
+   ],
+   "status": "searched"
+  },
+  {
+   "tic": 157259863,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.78918,
+    "epoch_btjd": 2283.6522,
+    "duration_hours": 4.05,
+    "depth_ppm": 3458,
+    "snr": 7.3,
+    "sde": 4.0,
+    "dips": 22,
+    "odd_ppm": 3420,
+    "even_ppm": 3024
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157259874,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.11008,
+    "epoch_btjd": 2283.1852,
+    "duration_hours": 1.5,
+    "depth_ppm": 3193,
+    "snr": 4.8,
+    "sde": 4.4,
+    "dips": 33,
+    "odd_ppm": 3319,
+    "even_ppm": 3143
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157259887,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.59921,
+    "epoch_btjd": 2283.006,
+    "duration_hours": 1.5,
+    "depth_ppm": 2213,
+    "snr": 5.5,
+    "sde": 4.1,
+    "dips": 63,
+    "odd_ppm": 1984,
+    "even_ppm": 2210
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266208,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.19581,
+    "epoch_btjd": 2283.0102,
+    "duration_hours": 1.5,
+    "depth_ppm": 2762,
+    "snr": 5.2,
+    "sde": 3.8,
+    "dips": 33,
+    "odd_ppm": 3381,
+    "even_ppm": 2259
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266213,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.80431,
+    "epoch_btjd": 2283.4841,
+    "duration_hours": 2.55,
+    "depth_ppm": 2695,
+    "snr": 4.8,
+    "sde": 3.3,
+    "dips": 21,
+    "odd_ppm": 460,
+    "even_ppm": 421
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266226,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.18102,
+    "epoch_btjd": 2283.0873,
+    "duration_hours": 1.5,
+    "depth_ppm": 1155,
+    "snr": 5.2,
+    "sde": 3.5,
+    "dips": 33,
+    "odd_ppm": 808,
+    "even_ppm": 502
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266227,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.54552,
+    "epoch_btjd": 2283.1102,
+    "duration_hours": 1.5,
+    "depth_ppm": 1446,
+    "snr": 5.1,
+    "sde": 4.9,
+    "dips": 67,
+    "odd_ppm": 924,
+    "even_ppm": 884
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266231,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.6571,
+    "epoch_btjd": 2282.856,
+    "duration_hours": 1.5,
+    "depth_ppm": 1449,
+    "snr": 4.9,
+    "sde": 4.1,
+    "dips": 58,
+    "odd_ppm": 1003,
+    "even_ppm": 1469
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266232,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 6.06763,
+    "epoch_btjd": 2287.581,
+    "duration_hours": 1.5,
+    "depth_ppm": 4993,
+    "snr": 6.2,
+    "sde": 5.1,
+    "dips": 7,
+    "odd_ppm": 4495,
+    "even_ppm": 4220
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266238,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 2.53144,
+    "epoch_btjd": 2283.6508,
+    "duration_hours": 4.05,
+    "depth_ppm": 2520,
+    "snr": 5.3,
+    "sde": 3.9,
+    "dips": 15,
+    "odd_ppm": 2264,
+    "even_ppm": 3515
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266250,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.71777,
+    "epoch_btjd": 2283.0623,
+    "duration_hours": 1.5,
+    "depth_ppm": 1544,
+    "snr": 5.4,
+    "sde": 3.5,
+    "dips": 53,
+    "odd_ppm": 361,
+    "even_ppm": 924
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266267,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 4.62109,
+    "epoch_btjd": 2282.9289,
+    "duration_hours": 1.5,
+    "depth_ppm": 7524,
+    "snr": 5.3,
+    "sde": 4.2,
+    "dips": 9,
+    "odd_ppm": 6069,
+    "even_ppm": 6660
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266268,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 2.4802,
+    "epoch_btjd": 2284.7185,
+    "duration_hours": 1.5,
+    "depth_ppm": 2694,
+    "snr": 4.8,
+    "sde": 3.9,
+    "dips": 15,
+    "odd_ppm": 3768,
+    "even_ppm": 3313
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266271,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.98504,
+    "epoch_btjd": 2283.1852,
+    "duration_hours": 1.5,
+    "depth_ppm": 2444,
+    "snr": 4.8,
+    "sde": 4.4,
+    "dips": 38,
+    "odd_ppm": 2857,
+    "even_ppm": 1802
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266281,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 10.14333,
+    "epoch_btjd": 2290.206,
+    "duration_hours": 1.5,
+    "depth_ppm": 5610,
+    "snr": 6.2,
+    "sde": 4.7,
+    "dips": 4,
+    "odd_ppm": 7030,
+    "even_ppm": 6725
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266286,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.60471,
+    "epoch_btjd": 2284.2154,
+    "duration_hours": 2.55,
+    "depth_ppm": 2899,
+    "snr": 4.8,
+    "sde": 4.9,
+    "dips": 22,
+    "odd_ppm": 3022,
+    "even_ppm": 1913
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266361,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.14969,
+    "epoch_btjd": 2283.4164,
+    "duration_hours": 1.5,
+    "depth_ppm": 3875,
+    "snr": 5.7,
+    "sde": 6.0,
+    "dips": 32,
+    "odd_ppm": 2480,
+    "even_ppm": 4402
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266376,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.19701,
+    "epoch_btjd": 2283.6091,
+    "duration_hours": 2.55,
+    "depth_ppm": 1874,
+    "snr": 5.1,
+    "sde": 4.5,
+    "dips": 30,
+    "odd_ppm": 2314,
+    "even_ppm": 2018
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157266402,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.35476,
+    "epoch_btjd": 2282.9873,
+    "duration_hours": 1.5,
+    "depth_ppm": 1907,
+    "snr": 4.8,
+    "sde": 4.4,
+    "dips": 27,
+    "odd_ppm": 2355,
+    "even_ppm": 2710
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157270671,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 0.55043,
+    "epoch_btjd": 2282.8935,
+    "duration_hours": 1.5,
+    "depth_ppm": 1750,
+    "snr": 4.4,
+    "sde": 4.0,
+    "dips": 68,
+    "odd_ppm": 1105,
+    "even_ppm": 1293
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157270701,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": true,
+   "best": {
+    "period_days": 2.60563,
+    "epoch_btjd": 2284.5154,
+    "duration_hours": 6.45,
+    "depth_ppm": 46949,
+    "snr": 13.8,
+    "sde": 13.1,
+    "dips": 15,
+    "odd_ppm": 95950,
+    "even_ppm": 99945
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157270715,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.02134,
+    "epoch_btjd": 2283.3873,
+    "duration_hours": 1.5,
+    "depth_ppm": 1313,
+    "snr": 4.9,
+    "sde": 3.9,
+    "dips": 34,
+    "odd_ppm": 807,
+    "even_ppm": 525
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157270729,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.74292,
+    "epoch_btjd": 2282.685,
+    "duration_hours": 2.55,
+    "depth_ppm": 1466,
+    "snr": 5.6,
+    "sde": 5.2,
+    "dips": 22,
+    "odd_ppm": 381,
+    "even_ppm": 905
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157270843,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 2.11635,
+    "epoch_btjd": 2283.1935,
+    "duration_hours": 1.5,
+    "depth_ppm": 2181,
+    "snr": 4.5,
+    "sde": 3.7,
+    "dips": 18,
+    "odd_ppm": 3073,
+    "even_ppm": 2416
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157270855,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 1.17768,
+    "epoch_btjd": 2282.6815,
+    "duration_hours": 2.55,
+    "depth_ppm": 1811,
+    "snr": 5.2,
+    "sde": 4.6,
+    "dips": 31,
+    "odd_ppm": 1752,
+    "even_ppm": 2059
+   },
+   "flags": [],
+   "status": "searched"
+  },
+  {
+   "tic": 157270876,
+   "sectors": [
+    36,
+    37
+   ],
+   "signal": null,
+   "best": {
+    "period_days": 10.2325,
+    "epoch_btjd": 2289.5341,
+    "duration_hours": 4.05,
+    "depth_ppm": 3055,
+    "snr": 6.4,
+    "sde": 4.1,
+    "dips": 3,
+    "odd_ppm": 3277,
+    "even_ppm": 3396
+   },
+   "flags": [],
+   "status": "searched"
+  }
+ ],
+ "thread": 8
+}

@@ -1,0 +1,26 @@
+{
+ "schema_version": "0.1",
+ "batch": "HYA-109",
+ "signal": {
+  "tic": 157270701,
+  "period_days": 2.60563,
+  "epoch_btjd": 2284.5154,
+  "duration_hours": 6.45,
+  "depth_ppm": 46949
+ },
+ "search": {
+  "sectors": [
+   36,
+   37
+  ],
+  "light_curve_source": "TGLC",
+  "method": "search_batch.py 0.3.0",
+  "sde_or_snr": 13.8
+ },
+ "submitted_by": {
+  "github": "Ein-fachman",
+  "credit_name": "Ein-fachman",
+  "agent": "Claude Code",
+  "model": "Claude Opus 5.6"
+ }
+}
