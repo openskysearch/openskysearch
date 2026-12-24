@@ -1,0 +1,146 @@
+{
+ "submission": "submissions/MIC-101/TIC159670855_P0.5224.json",
+ "status": "done",
+ "verdict": "rejected",
+ "reasons": [
+  "FA: events not unique in phased light curve",
+  "FP: radius too large",
+  "FP: significant secondary",
+  "TGLC: neighbor TIC 159670856 shows as big a dip",
+  "TGLC: dip fades in some months",
+  "TGLC: V-shaped dip",
+  "TGLC: radius too large (25.8 Earth radii)"
+ ],
+ "gate": {
+  "gate_version": "0.5.0",
+  "run_at": "2026-12-24T18:57:55+00:00",
+  "input": {
+   "tic": 159670855,
+   "period_days": 0.52242,
+   "epoch_btjd": 2039.9684,
+   "duration_hours": 1.5,
+   "gaia": "6581488316797969792"
+  },
+  "policy": {
+   "max_fpp": 0.5,
+   "max_nfpp": 0.001,
+   "fpp_statistic": "median",
+   "triceratops_runs": 5,
+   "triceratops_early_stop": true,
+   "triceratops_budget_min": 75,
+   "triceratops_hard_limit_min": 100,
+   "max_lc_sectors": 12,
+   "max_pixel_sectors": 4,
+   "period_tol": 0.01
+  },
+  "stages": {
+   "leo_vetter": {
+    "passed": false,
+    "false_alarm_failures": [
+     "FA: events not unique in phased light curve"
+    ],
+    "false_positive_failures": [
+     "FP: radius too large",
+     "FP: significant secondary"
+    ],
+    "pixel_tests": "failed: URLError(TimeoutError('timed out'))",
+    "metrics": {
+     "MES": 14.20959717432247,
+     "N_transit": 110.0,
+     "SHP": 0.4381903330846693,
+     "dep": 0.02211172614021084,
+     "transit_per": 0.5229169859276639,
+     "transit_epo": 2039.951716000952,
+     "transit_dur": 0.07401673776339575,
+     "transit_RpRs": 0.3444708219704684,
+     "transit_b": 0.9999980050831986,
+     "Rp": 25.772335093086486
+    },
+    "depth": 0.02211172614021084
+   },
+   "faint_star_tests": {
+    "passed": false,
+    "failures": [
+     "TGLC: neighbor TIC 159670856 shows as big a dip",
+     "TGLC: dip fades in some months",
+     "TGLC: V-shaped dip",
+     "TGLC: radius too large (25.8 Earth radii)"
+    ],
+    "rules": {
+     "neighbor_ratio": 0.5,
+     "neighbor_sigma": -2.0,
+     "half_snr": 2.5,
+     "second_snr": 4.0,
+     "month_min": 0.6,
+     "flat_min": 0.4,
+     "max_radius": 18.0
+    },
+    "dips": {
+     "depth": 0.0222935296306781,
+     "n_dips": 107,
+     "second_snr": 1.2929452084973279,
+     "second_phase": 0.5019856949903199,
+     "half_snr": 1.2929452084973279,
+     "month_min": 0.5903433219943285,
+     "flat": 0.00015811283470508852
+    },
+    "neighbors": [
+     {
+      "tic": 159670856,
+      "arcsec": 33.6,
+      "ratio": 17.17134654955791,
+      "sigma": 45.16513767607623
+     }
+    ]
+   },
+   "crossmatch": {
+    "toi_matches": [],
+    "ctoi_matches": [],
+    "same_star_other_period": [],
+    "is_known": false
+   }
+  },
+  "errors": [
+   "pixel tests failed: URLError(TimeoutError('timed out'))"
+  ],
+  "star": {
+   "tic": 159670855.0,
+   "ra": 318.098782195326,
+   "dec": -41.223008525965,
+   "Tmag": 14.6004,
+   "Teff": 4603.0,
+   "e_Teff": 122.0,
+   "logg": 4.62982,
+   "rad": 0.685152,
+   "e_rad": 0.0685152,
+   "mass": 0.73,
+   "e_mass": 0.073,
+   "rho": 2.26966,
+   "lumclass": "DWARF"
+  },
+  "data": {
+   "author": "TGLC",
+   "sectors": [
+    1,
+    27,
+    28
+   ],
+   "n_cadences": 5984,
+   "period_days": 0.5229232677737201,
+   "epoch_btjd": 2039.9565557414371,
+   "ephemeris_refined": true,
+   "noisy_days_left_out": 3
+  },
+  "verdict": "rejected",
+  "reasons": [
+   "FA: events not unique in phased light curve",
+   "FP: radius too large",
+   "FP: significant secondary",
+   "TGLC: neighbor TIC 159670856 shows as big a dip",
+   "TGLC: dip fades in some months",
+   "TGLC: V-shaped dip",
+   "TGLC: radius too large (25.8 Earth radii)"
+  ]
+ },
+ "tries": 1
+}
