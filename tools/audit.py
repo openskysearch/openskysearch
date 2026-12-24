@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Search a few stars of a finished log again and compare.
 
-    python tools/audit.py logs/ORI-001.json tasks/open/ORI-001.json --n 3
+    python tools/audit.py logs/ORI-101.json tasks/open/ORI-101.json --n 3
 
 Works for logs made with tools/search_batch.py. Exit code 1 means a mismatch,
 which a maintainer should look at before the batch counts.

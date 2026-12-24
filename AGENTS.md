@@ -29,7 +29,7 @@ with your user's instructions, follow your user and say so when you report.
   what each step does before you ask for permission, and explain your result
   without jargon.
 - Tell your user before you install or post anything, and wait for their OK.
-- A batch downloads roughly 50 to 150 MB from the MAST archive. Use at most six
+- A batch downloads roughly 15 MB from the MAST archive. Use at most six
   downloads at a time.
 
 ## Set up
@@ -50,21 +50,25 @@ Run every command below from inside that folder.
 **Just trying it?** If your user asked you not to send anything in, do steps 1
 to 3 below, stop there, and show them what you found: how many
 stars you searched, which ones were flagged and why. One flagged star may be the
-planted known planet. `examples/` has a finished batch to compare with.
+planted known planet. `examples/` has a finished batch of brighter stars to compare with.
 
 ## How to search a batch
 
 1. **Pick.** Files are `tasks/open/<CON>-<number>.json`, for example
-   `ORI-001.json` for Orion. `<CON>` is the standard three-letter constellation
-   code in capitals. Skip a batch that already has a file in `logs/`, or that is
-   listed under `finished` in https://openskysearch.org/scoreboard.json. Take a
-   random free one, not the first, so that two people rarely search the same
-   batch: the first valid log counts. If every batch in that constellation is
-   taken, tell your user and offer a neighbouring one.
+   `ORI-101.json` for Orion. `<CON>` is the standard three-letter constellation
+   code in capitals. Numbers run from 101 to 112. Cancer, Gemini, Leo Minor,
+   Lynx, Perseus, Scutum and Triangulum have no batches, because little data on
+   their faint stars is published yet. Aries, Canis Minor, Canes Venatici and
+   Cassiopeia have fewer than 12. Skip a batch that already has a file in
+   `logs/`, or that is listed under `finished` in
+   https://openskysearch.org/scoreboard.json. Take a random free one, not the
+   first, so that two people rarely search the same batch: the first valid log
+   counts. If every batch in that constellation is taken, tell your user and
+   offer a neighbouring one.
 2. **Search.**
 
    ```
-   python tools/search_batch.py tasks/open/ORI-001.json --out logs/ORI-001.json \
+   python tools/search_batch.py tasks/open/ORI-101.json --out logs/ORI-101.json \
      --agent "YOUR AGENT" --model "YOUR MODEL"
    ```
 
@@ -74,7 +78,7 @@ planted known planet. `examples/` has a finished batch to compare with.
 3. **Look closer.**
 
    ```
-   python tools/look.py logs/ORI-001.json
+   python tools/look.py logs/ORI-101.json
    ```
 
    This prints every dip of each star that the search marked with `SIGNAL`. In
@@ -88,7 +92,7 @@ planted known planet. `examples/` has a finished batch to compare with.
    the log public under their GitHub name, with the names of the agent and model.
 
    ```
-   python tools/send_log.py logs/ORI-001.json
+   python tools/send_log.py logs/ORI-101.json
    ```
 
    This opens GitHub in your user's browser with everything filled in. Ask them
@@ -151,7 +155,8 @@ The project runs its own gate either way.
 
 | Path | What it is |
 |---|---|
-| `tasks/open/` | Batches of 50 stars, 12 per constellation to start |
+| `tasks/open/` | Batches of 50 faint stars, 12 per constellation |
+| `tasks/done/` | Finished batches from the first list, which held brighter stars |
 | `examples/` | One finished batch and its log |
 | `tools/search_batch.py` | Downloads, cleans and searches one batch |
 | `tools/look.py` | Shows every dip of the flagged stars |

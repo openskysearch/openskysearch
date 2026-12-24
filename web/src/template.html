@@ -699,7 +699,7 @@ p{text-wrap:pretty}#s-b .nt{flex-basis:100%;font-size:14px}
       <div class="row"><a class="btn go" href="#night" id="h-go">Play tonight’s five</a><a class="btn" href="#play" id="h-2">Learn in one minute</a></div>
       <p class="fine" id="h-w"></p>
       <p class="gk"><span><i></i>waiting for an answer</span><span><i class="o"></i>confirmed planet</span><span id="g-me" hidden><i class="me"></i>your constellations</span></p>
-      <p class="fine" id="h-f"><span class="mx8">Finds start as candidates, and astronomers decide. A search checks 50 stars, and about </span><span class="mx7">About </span>1 in 100 searches might turn something up.</p>
+      <p class="fine" id="h-f"><span class="mx8">Finds start as candidates, and astronomers decide. A search checks 50 stars, and about </span><span class="mx7">About </span>1 in 350 searches might turn something up.</p>
     </div>
     <div class="globe"><canvas id="globe" role="img" aria-label="Turning globe of the sky with a blue dot for each of the 4,783 unresolved TESS planet candidates and an orange dot for each confirmed planet"></canvas></div>
     <div class="found" id="found">
@@ -715,7 +715,7 @@ p{text-wrap:pretty}#s-b .nt{flex-basis:100%;font-size:14px}
     <div><b>0</b><span>found here so far. We’re just starting.</span></div>
   </div>
   <nav class="pth" id="pth" aria-label="Your path"><a href="#play"><i></i><b>Learn</b><span></span></a><a href="#night"><i></i><b>Play</b><span></span></a><a href="#sweep"><i></i><b>Search</b><span></span></a></nav>
-<p class="fine hfp">Finds start as candidates, and astronomers decide. A search checks 50 stars, and about 1 in 100 searches might turn something up.</p>
+<p class="fine hfp">Finds start as candidates, and astronomers decide. A search checks 50 stars, and about 1 in 350 searches might turn something up.</p>
 </header>
 
 <section class="band deep" id="night"><div class="wrap">
@@ -772,9 +772,9 @@ p{text-wrap:pretty}#s-b .nt{flex-basis:100%;font-size:14px}
   <div class="ymine" id="s-y" hidden></div>
   <p class="fine why0" id="s-w" hidden></p>
   <button type="button" class="btn copen" id="k-o" aria-expanded="false" aria-controls="claim">Choose another constellation</button>
-  <details class="bys" id="s-d"><summary>Before you search new stars</summary><div class="s3" id="s-o"><div><b>What it takes</b><p>50 stars are 50 to 150 MB from NASA’s archive, so Wi-Fi is best. Expect roughly 3 to 10 minutes. You can pause any time.</p></div><div><b>What it does</b><p>It checks each star for a dip that repeats, trying thousands of possible gaps between dips. It agreed with our full tool on 178 of 182 stars.</p></div><div><b>How it ends</b><p>You get a log, a short list of what each star showed. Sending it in takes two presses and a free GitHub account. It’s optional, but we only see it if you do. Your username is public there. Our full tests then run on anything new.</p></div></div></details>
+  <details class="bys" id="s-d"><summary>Before you search new stars</summary><div class="s3" id="s-o"><div><b>What it takes</b><p>50 stars are about 15 MB from NASA’s archive. Expect roughly 2 to 5 minutes. You can pause any time.</p></div><div><b>What it does</b><p>It checks each star for a dip that repeats, trying thousands of possible gaps between dips. It agreed with our full tool on 178 of 182 stars.</p></div><div><b>How it ends</b><p>You get a log, a short list of what each star showed. Sending it in takes two presses and a free GitHub account. It’s optional, but we only see it if you do. Your username is public there. Our full tests then run on anything new.</p></div></div></details>
     <details class="tip rks" id="ranks"><summary>Points, ranks and the founding crew</summary><div><p class="lead">Most stars turn up nothing, and that’s real science too. So you climb by finishing searches. False alarms earn nothing.</p>
-  <div class="jb"><div class="oddb"><h3>Every 50 stars count</h3><p class="odds">Each search crosses 50 stars off the list for everyone. About one search in 100 should turn up something new, judging by the biggest recent search, and it may be fewer here.</p></div><div class="hund" id="hund" aria-hidden="true"></div></div>
+  <div class="jb"><div class="oddb"><h3>Every 50 stars count</h3><p class="odds">Each search crosses 50 stars off the list for everyone. These stars are faint, so fewer people have looked, but finds are still rare. We searched 17,400 stars like these ourselves. One signal passed every test, and another team had published it a month before. That’s about one in 350 searches.</p></div><div class="hund" id="hund" aria-hidden="true"></div></div>
   <ol class="lad" id="r-l"></ol>
   <div class="rk">
     <dl class="pts"><div><dt>Finish a batch</dt><dd>10</dd></div><div><dt>A new signal passes our tests</dt><dd>100</dd></div><div><dt>Astronomers accept it onto their official list</dt><dd>1,000</dd></div></dl>
@@ -805,13 +805,13 @@ p{text-wrap:pretty}#s-b .nt{flex-basis:100%;font-size:14px}
   <div class="sigs" id="signals"><div class="sgh"><h3>Signals people sent in</h3><p id="g-c"></p></div>
     <p class="gkey" id="g-k" hidden><span>Sent in</span><span>Tested</span><span>Candidate</span><span>With astronomers</span><span>On their list</span></p>
     <ol id="g-l"></ol><button type="button" class="btn" id="g-m" hidden></button></div>
-  <details class="tip bench"><summary>How good are the tests? They’re strict. They stopped 98% of known impostors, but also missed 40% of real planets.</summary><div>
-  <p class="early">No professional astronomer has reviewed the tests yet. We ran them on 100 signals whose answer is already known, and that we had never used to tune the rules.</p>
+  <details class="tip bench"><summary>How good are the tests? They’re strict. They stopped 98% of known impostors, but also missed about two in three real planets.</summary><div>
+  <p class="early">No professional astronomer has reviewed the tests yet. We ran them on 222 signals from faint stars like the ones you search. The answer is already known for each, and we had never used them to tune the rules.</p>
   <div class="score">
-    <div><div class="big2">98%<small>48 of 49</small></div><div class="dots fp" id="d-fp" aria-hidden="true"></div><p>of known impostors were rejected. One slipped through: a small star that only a spectrograph could expose.</p></div>
-    <div><div class="big2">60%<small>29 of 48</small></div><div class="dots pl" id="d-pl" aria-hidden="true"></div><p>of real planets passed. A rejection doesn’t mean "not a planet".</p></div>
+    <div><div class="big2">98%<small>126 of 128</small></div><div class="dots fp" id="d-fp" aria-hidden="true"></div><p>of known impostors were rejected. Two slipped through. A light curve alone can’t expose every pair of stars.</p></div>
+    <div><div class="big2">35%<small>estimate from 94</small></div><div class="dots pl" id="d-pl" aria-hidden="true"></div><p>of real planets pass. 39 of 94 got through the quick tests, and 10 of the 12 we took further passed the rest. A rejection doesn’t mean "not a planet".</p></div>
   </div>
-  <p class="fine">Tested in December 2026. Three signals ran past the time limit and are left out. An earlier test, on signals we did use for tuning, gave 98% and 56%. Impostors are so common that even the 2% that slip through can add up to as many as the real planets. The tests tend to miss planets with fewer than 3 dips, very weak signals and planets whose timing shifts.</p>
+  <p class="fine">Tested in December 2026. On brighter stars, the same tests without the extra ones for faint stars stopped 48 of 49 impostors and passed 29 of 48 planets. Faint stars are harder, so we made the tests stricter there. Impostors are so common that even the 2% that slip through can add up to as many as the real planets. The tests tend to miss planets with fewer than 3 dips, very weak signals and planets whose timing shifts.</p>
 </div></details>
 
 </div></section>
@@ -910,7 +910,7 @@ p{text-wrap:pretty}#s-b .nt{flex-basis:100%;font-size:14px}
     </ol><p class="fine">Already have <a href="https://learn.chatgpt.com/codex/app" rel="noopener" target="_blank">Codex</a>, <a href="https://claude.com/download" rel="noopener" target="_blank">Claude</a> or Cursor? Open a new, empty folder in it and paste the same line. It uses your own AI plan.</p></details>
     <details class="tip jd wide exm" id="exm"><summary>See what an agent brought back</summary><div class="res chat"><div class="ch"><h3>What it looks like</h3><span>Example from Orion</span></div>
     <p class="me">Read openskysearch.org/AGENTS.md and follow it to try one search in Orion.</p>
-    <p class="it">This will download about 80 MB of public star data into this folder. OK?</p>
+    <p class="it">This will download about 15 MB of public star data into this folder. OK?</p>
     <p class="me">Go ahead</p>
     <div class="it"><p>Done. I searched 50 stars. 46 were quiet and 4 have dips worth a closer look.</p><div class="rs" id="rs" aria-hidden="true"></div><div class="rq" id="rq"></div><p>The orange one is TOI-624.01, a planet astronomers already know. The other three haven’t been checked.</p></div>
     <p class="fine"><span id="j-ex"></span>The chat is made up. The result is real: one batch of 50 stars. The known planet shows the search works. Most unchecked dips turn out to be pairs of stars or spots.</p></div></details>
@@ -951,7 +951,7 @@ p{text-wrap:pretty}#s-b .nt{flex-basis:100%;font-size:14px}
 </main>
 
 <footer><div class="wrap">
-  <div><p>Independent project using public data from NASA’s TESS mission. Not affiliated with or endorsed by NASA.</p><details><summary>Sources and credits</summary><p>Candidate counts and positions: ExoFOP TOI list, 22 December 2026 (4,783 marked planet candidate; 1,438 marked confirmed or known planet). Planet sizes and distances on the globe are catalog estimates. Gallery distances, Night Shift planets and birthday stars: NASA Exoplanet Archive. Star counts: TESS-SPOC target lists, sectors 27 to 86. Constellation lines: d3-celestial by Olaf Frohn (BSD license). Uses public data from NASA’s TESS mission via the MAST archive.</p></details></div>
+  <div><p>Independent project using public data from NASA’s TESS mission. Not affiliated with or endorsed by NASA.</p><details><summary>Sources and credits</summary><p>Candidate counts and positions: ExoFOP TOI list, 22 December 2026 (4,783 marked planet candidate; 1,438 marked confirmed or known planet). Planet sizes and distances on the globe are catalog estimates. Gallery distances, Night Shift planets and birthday stars: NASA Exoplanet Archive. Star counts: TESS-SPOC target lists, sectors 27 to 86. The light of the faint stars you search: TESS-Gaia Light Curves (TGLC) by Te Han and Timothy Brandt. Constellation lines: d3-celestial by Olaf Frohn (BSD license). Uses public data from NASA’s TESS mission via the MAST archive.</p></details></div>
   <a href="https://github.com/openskysearch">GitHub</a>
 </div></footer>
 

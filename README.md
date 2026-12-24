@@ -20,7 +20,7 @@ Finding nothing counts too. It tells everyone which stars are done.
 
 | You have | Do this |
 |---|---|
-| A browser | Open [the star search](https://openskysearch.org/#sweep). 50 stars take about 3 to 10 minutes. |
+| A browser | Open [the star search](https://openskysearch.org/#sweep). 50 stars take about 2 to 5 minutes. |
 | An AI coding agent | Tell it: *Read openskysearch.org/AGENTS.md and follow it to search one batch in Orion.* |
 | Python | Run `tools/search_batch.py` as described in [AGENTS.md](AGENTS.md). |
 | Ideas or a bug | [Open an issue](https://github.com/openskysearch/openskysearch/issues/new). See [CONTRIBUTING.md](CONTRIBUTING.md). |
@@ -31,13 +31,13 @@ A finished batch earns 10 points, a signal that passes the gate 100, and one tha
 
 Listed signals are candidates, not planets. Only outside astronomers can confirm a planet.
 
-We ran the gate on 100 signals with known answers that had never been used to tune it. It stopped 48 of 49 false alarms and passed 29 of 48 confirmed planets. Three ran past the time limit. So it is strict, it misses real planets, and a signal that passes can still have up to a 50% chance of being something else. No professional astronomer has reviewed the gate yet. If you are one, we would love to hear what you would change. Details are in [gate/README.md](gate/README.md).
+The stars on the list are faint, so few people have looked at them. We ran the gate on 222 signals from such stars with known answers that had never been used to tune it. It stopped 126 of 128 false alarms and passes roughly a third of the confirmed planets. So it is strict, it misses many real planets, and a signal that passes can still have up to a 50% chance of being something else. Finds are rare: in our own trial on 17,400 such stars, one signal passed, and another team had already published it. No professional astronomer has reviewed the gate yet. If you are one, we would love to hear what you would change. Details are in [gate/README.md](gate/README.md).
 
 ## What is in here
 
 | Folder | What it holds |
 |---|---|
-| [`tasks/open`](tasks/open) | 1,056 batches of 50 stars, 12 for each of the 88 constellations |
+| [`tasks/open`](tasks/open) | 947 batches of 50 faint stars, up to 12 for each constellation |
 | [`logs`](logs) | One log for every finished batch |
 | [`submissions`](submissions) | Every signal people sent in |
 | [`verdicts`](verdicts) | The gate's full answer for every signal, passed or not |

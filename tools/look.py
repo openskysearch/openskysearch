@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Take a closer look at the flagged stars of a finished log.
 
-    python tools/look.py logs/ORI-001.json              every flagged star
-    python tools/look.py logs/ORI-001.json --tic 1234   one star, flagged or not
+    python tools/look.py logs/ORI-101.json              every flagged star
+    python tools/look.py logs/ORI-101.json --tic 1234   one star, flagged or not
 
 Downloads the star again and prints each dip, the odd and even dips and any dip
 halfway between. It only prints: the log stays as it is.
@@ -33,7 +33,12 @@ def main():
     a.add_argument("log"); a.add_argument("--tic", type=int); a.add_argument("--cache")
     o = a.parse_args()
     with open(o.log, encoding="utf-8") as h:
-        rows = json.load(h)["stars"]
+        log = json.load(h)
+    rows = log["stars"]
+    entry, batch = {}, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tasks", "open", log["batch"] + ".json")
+    if os.path.exists(batch):
+        with open(batch, encoding="utf-8") as h:
+            entry = {s["tic"]: s for s in json.load(h)["stars"]}
     rows = [r for r in rows if r.get("best") and (r["tic"] == o.tic if o.tic else r["signal"])]
     if not rows:
         print("There is no such star with a result in this log." if o.tic else "No star was flagged, so there is nothing to look at.")
@@ -42,7 +47,7 @@ def main():
         print(f"\nTIC {r['tic']}: a dip of {b['depth_ppm']} ppm ({b['depth_ppm'] / 1e4:.2f}%) for about {b['duration_hours']} hours, every {b['period_days']} days")
         if r.get("flags"):
             print(f"  not flagged because: {', '.join(r['flags'])}")
-        parts = [sb.clean(x) for x in (sb.download(r["tic"], s, o.cache) for s in r["sectors"]) if x]
+        parts = [sb.clean(x) for x in (sb.download(entry.get(r["tic"], r), s, o.cache) for s in r["sectors"]) if x]
         dips, second = measure(np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts]), b["period_days"], b["epoch_btjd"], b["duration_hours"] / 24)
         for k, when, depth in dips:
             print(f"  day {when:8.2f}  {'odd ' if k % 2 else 'even'}  " + ("data gap" if depth is None else f"{depth:6.0f} ppm"))

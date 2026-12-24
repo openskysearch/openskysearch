@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Send a finished search log to Open Sky Search. Python 3.10+, no extra packages.
 
-    python tools/send_log.py logs/ORI-001.json          opens GitHub in the browser with everything
+    python tools/send_log.py logs/ORI-101.json          opens GitHub in the browser with everything
                                                         filled in. A person presses the green button.
-    python tools/send_log.py logs/ORI-001.json --gh     posts it with the GitHub command line tool,
+    python tools/send_log.py logs/ORI-101.json --gh     posts it with the GitHub command line tool,
                                                         from the account that is signed in there
 
 Either way the log becomes a public issue. Ask the person you work for first.

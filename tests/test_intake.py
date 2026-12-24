@@ -147,6 +147,14 @@ class Issues(Base):
         self.assertEqual(self.issue("Paste your log here, then submit.\n```json\n" + json.dumps(log("")) + "\n```"), 0)
         self.assertFalse(self.has("logs/ORI-001.json"))     # nothing is filed before a maintainer accepts it
 
+    def test_faint_stars_use_their_own_data(self):
+        faint = [dict(s, gaia="2258571744458082432", ccd=[32]) if s["tic"] == 1003 else s for s in STARS]
+        self.put("tasks/open/ORI-001.json", {"id": "ORI-001", "constellation": "Ori", "stars": faint})
+        d = log(); d["stars"][3]["signal"] = d["stars"][4]["signal"] = True
+        out = intake.signals_of(d, KEY, intake.read("tasks/open/ORI-001.json"))
+        self.assertEqual([x["search"]["light_curve_source"] for x in out.values()], ["TGLC", "TESS-SPOC"])
+        self.assertEqual((run_gate.gaia_of("ORI-001", 1003), run_gate.gaia_of("ORI-001", 1004)), ("2258571744458082432", None))
+
     def test_accept(self):
         d = log(""); d["stars"][3]["signal"] = True; d["stars"][7]["signal"] = True; d["submitted_by"]["credit_name"] = ""
         self.assertEqual(self.issue(json.dumps(d), True, "Bob"), 0)

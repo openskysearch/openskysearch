@@ -35,7 +35,10 @@ def same_period(found, true):
     return any(abs(found * m / true - 1) < 0.01 for m in (1, 2, 0.5))
 
 
-PLAIN = [("off-target", "the dip comes from a neighboring star"), ("significant secondary", "there is a second, shallower dip, which points to two stars"),
+PLAIN = [("TGLC: neighbor", "a neighboring star shows as big a dip"), ("TGLC: second dip", "there is a second, shallower dip, which points to two stars"),
+         ("TGLC: dip fades", "the dip fades in some months, which a planet’s would not"), ("TGLC: V-shaped", "the dip is a sharp point, which points to two stars"),
+         ("TGLC: radius", "the object would be too big for a planet"), ("TGLC: too few", "there are fewer than three clean dips"),
+         ("off-target", "the dip comes from a neighboring star"), ("significant secondary", "there is a second, shallower dip, which points to two stars"),
          ("odd-even", "every other dip has a different depth, which points to two stars"), ("V-shaped", "the dip is a sharp point, which points to two stars"),
          ("radius too large", "the object would be too big for a planet"), ("sinusoidal", "the star itself brightens and fades"),
          ("not enough valid transits", "there are fewer than three clean dips"), ("too weak", "the dip is too faint to trust"),
@@ -55,7 +58,7 @@ def plain(reasons):
     return out[:3]
 
 
-def signals(root):
+def signals(root, batches):
     """Every signal people sent in and what became of it, newest batch last. Shown on the site."""
     out = []
     for f, s in load(os.path.join(root, "submissions/*/*.json")):
@@ -68,6 +71,10 @@ def signals(root):
             state = "accepted" if c.get("accepted_by") else "sent" if c.get("sent") else v.get("verdict") or "testing"
             row = {"tic": int(s["signal"]["tic"]), "period": round(float(s["signal"]["period_days"]), 5), "batch": s["batch"], "github": s["submitted_by"]["github"], "name": name_of(s["submitted_by"]), "state": state,
                    "epoch": float(s["signal"]["epoch_btjd"]), "hours": float(s["signal"]["duration_hours"]), "sectors": [int(x) for x in s["search"]["sectors"]][-12:]}
+            star = next((x for x in batches.get(s["batch"], {}).get("stars", []) if x["tic"] == row["tic"]), {})
+            if "gaia" in star:                         # the site needs these to find the star's light
+                on = dict(zip(star["sectors"], star["ccd"])); row["sectors"] = [x for x in row["sectors"] if x in on]
+                row["gaia"], row["ccd"] = star["gaia"], [on[x] for x in row["sectors"]]
             if state == "rejected":
                 row["why"] = plain(v["reasons"])
             if v:
@@ -170,7 +177,7 @@ def build(root, controls, when=None):
     open_by = {}
     for b in batches.values():
         open_by[b["constellation"]] = open_by.get(b["constellation"], 0) + 1
-    return {"people": rows, "constellations": cons, "batches": open_by, "finished": finished, "signals": signals(root),
+    return {"people": rows, "constellations": cons, "batches": open_by, "finished": finished, "signals": signals(root, batches),
             "totals": {"people": len(rows), "founders": len(order[:FOUNDERS]), **{x: sum(r[x] for r in rows) for x in ("batches", "stars", "candidates", "accepted")}}}
 
 

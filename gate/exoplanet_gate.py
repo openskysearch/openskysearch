@@ -2,7 +2,8 @@
 """Open Sky Search exoplanet vetting gate.
 
 Runs one transit-like signal on one TESS target through three stages and
-writes a JSON verdict:
+writes a JSON verdict. With --gaia it reads TGLC light curves, for stars too
+faint for the usual ones, and runs the extra tests in faint.py after stage 1.
 
   1. LEO-Vetter flux-level tests (false alarm "FA" and false positive "FP"
      checks), plus pixel-level centroid tests when transit-diffImage is
@@ -34,7 +35,9 @@ import numpy as np
 import pandas as pd
 import requests
 
-GATE_VERSION = "0.4.3"
+import faint
+
+GATE_VERSION = "0.5.0"
 
 # Defaults. These are Open Sky Search policy, not physics: change them only after
 # the benchmark says to, and record the change in the output.
@@ -547,6 +550,7 @@ def main():
     ap.add_argument("--period", type=float, required=True, help="days")
     ap.add_argument("--epoch", type=float, required=True, help="BTJD")
     ap.add_argument("--duration", type=float, required=True, help="hours")
+    ap.add_argument("--gaia", type=int, help="Gaia DR3 number: use TGLC light curves and the extra tests for faint stars")
     ap.add_argument("--out", default="results")
     ap.add_argument("--cache", default=os.path.expanduser("~/.openskysearch_cache"))
     ap.add_argument("--max-fpp", type=float, default=DEFAULTS["max_fpp"])
@@ -568,7 +572,7 @@ def main():
         "gate_version": GATE_VERSION,
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "input": {"tic": a.tic, "period_days": a.period, "epoch_btjd": a.epoch,
-                  "duration_hours": a.duration},
+                  "duration_hours": a.duration, **({"gaia": str(a.gaia)} if a.gaia else {})},
         "policy": {"max_fpp": a.max_fpp, "max_nfpp": a.max_nfpp,
                    "fpp_statistic": "median", "triceratops_runs": a.runs,
                    "triceratops_early_stop": True,
@@ -596,14 +600,29 @@ def main():
     if missing:
         report["errors"].append(f"TIC is missing {missing}; used Sun-like fallback values, so derived-parameter tests are unreliable")
 
-    t, raw, flux, err, sectors, author, period, epoch = light_curve(a.tic, a.epoch, a.period, dur_days)
+    noisy = None
+    if a.gaia:
+        t, raw, flux, err, sectors, author, period, epoch, noisy = faint.light_curve(
+            a.tic, a.gaia, star["ra"], star["dec"], a.epoch, a.period, dur_days, refine_ephemeris, _binned,
+            DEFAULTS["max_lc_sectors"], log)
+    else:
+        t, raw, flux, err, sectors, author, period, epoch = light_curve(a.tic, a.epoch, a.period, dur_days)
     report["data"] = {"author": author, "sectors": sectors, "n_cadences": int(len(t)),
-                      "period_days": period, "epoch_btjd": epoch, "ephemeris_refined": (period, epoch) != (a.period, a.epoch)}
+                      "period_days": period, "epoch_btjd": epoch, "ephemeris_refined": (period, epoch) != (a.period, a.epoch),
+                      **({} if noisy is None else {"noisy_days_left_out": noisy})}
 
     leo = stage("leo_vetter", lambda: run_leo(a.tic, t, raw, flux, err, period,
                                               epoch, dur_days, star, sectors,
                                               not a.no_pixel, a.out))
-    if not a.no_triceratops and "depth" in leo:
+    extra = None
+    if a.gaia and "depth" in leo:
+        extra = stage("faint_star_tests", lambda: faint.run(a.tic, a.gaia, star["ra"], star["dec"], star["Tmag"], t, flux,
+                                                            period, epoch, dur_days, leo["metrics"].get("Rp")))
+    # On faint stars most signals fail here, and nothing after this can save them.
+    done = extra is not None and "error" not in extra and not (leo["passed"] and extra["passed"])
+    if done:
+        log("already rejected, so TRICERATOPS is not needed")
+    elif not a.no_triceratops and "depth" in leo:
         stage("triceratops", lambda: run_triceratops_limited(
             (a.tic, t, flux, err, period, epoch, dur_days, max(leo["depth"], 1e-6),
              sectors, a.draws, a.runs, a.cache, a.max_fpp, a.max_nfpp,
@@ -618,7 +637,11 @@ def main():
         reasons += leo.get("false_alarm_failures", []) + leo.get("false_positive_failures", [])
         if "error" in leo:
             reasons.append("LEO-Vetter stage errored")
-    if "FPP" not in tri:
+    if extra is not None:
+        reasons += extra.get("failures", ["faint-star tests errored"])
+    if done:
+        pass
+    elif "FPP" not in tri:
         reasons.append("TRICERATOPS did not run")
     else:
         if tri["FPP"] >= a.max_fpp:

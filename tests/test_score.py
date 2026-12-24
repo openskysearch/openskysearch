@@ -51,9 +51,10 @@ class Score(unittest.TestCase):
                     put(f"verdicts/ORI-001_TIC{i}_P3.0000.json", v)
                 if c is not None:
                     put(f"candidates/ORI-001_TIC{i}_P3.0000.json", c)
-            r = score.signals(d)
+            r = score.signals(d, {"ORI-001": {"stars": [{"tic": 1, "gaia": "12345678901234567890", "sectors": [1, 2], "ccd": [11, 32]}]}})
         self.assertEqual([x["state"] for x in r], ["testing", "testing", "rejected", "candidate", "sent", "accepted"])
         self.assertEqual((r[0]["epoch"], r[0]["hours"], r[0]["sectors"]), (2000.5, 2.0, [1, 2]))
+        self.assertEqual([(x.get("gaia"), x.get("ccd")) for x in r[:2]], [(None, None), ("12345678901234567890", [11, 32])])   # the page needs these for faint stars
         self.assertEqual(r[2]["why"], ["the dip comes from a neighboring star", "the dip does not have the shape of a transit"])
         self.assertEqual(self.run_with([log()])["finished"], {"ORI-001": "ada"})
 

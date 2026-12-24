@@ -30,6 +30,8 @@
   let reExtra = () => {}, drawPath = () => {}, fullMoons = () => 0, first10 = () => 0, skinOf = null, catchD = 0, chanceOn = false, chanceName = "", openSky9 = () => {}, shapeOf = null, openL = null, fullNow = () => false, wantNew = false, pointGlobe = () => {}, drawJoin = () => {}, drawSweep = () => {}, openSweep = () => {}, goSweep = () => {}, sky = null;
   // Someone who hasn't picked a constellation gets a well-known one by chance, so newcomers don't all search the same 12 batches.
   const POP = ["Ori", "Leo", "Sco", "Cyg", "UMa", "Dra", "Lyr", "Peg"]; if (!store.get().home && !POP.includes(store.get().home0)) store.set({home0: POP[Math.floor(Math.random() * POP.length)]});
+  // The list of faint stars: 12 batches of 50 for each constellation, fewer where little of their light is published yet.
+  const batchesOf = i => Array.from({length: DATA.few[CON[i][0]] ?? 12}, (_, k) => `${CON[i][0].toUpperCase()}-${101 + k}`);
   const CON = DATA.con; let home = Math.max(0, CON.findIndex(c => c[0] === (store.get().home || store.get().home0 || "Ori")));
 
   // ---------- Sky globe: every not settled TESS candidate at its real position ----------
@@ -980,12 +982,11 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
       for (const q of lit) { halo(q, 13, .75); disc(x, q[0], q[1], phone ? 2.8 : 3.6, "#fff6e6"); } if (tip && k0 > 0 && k0 < 1) halo(tip, 20, 1);
       if (!phone) { x.globalAlpha = 1; x.font = `14px "IBM Plex Sans",sans-serif`; x.textAlign = "right"; x.fillStyle = C.signal; x.fillText("● possible planets", w - 28, h - 52); x.fillStyle = C.ember; x.fillText("● known planets", w - 28, h - 28); }
     };
-    const PER = 12; // batches of 50 stars prepared per constellation
     const chip = () => { for (const q of $("k-c").children) q.setAttribute("aria-pressed", +q.value === home); };
     const info = () => {
       const c = CON[home], n = pi.filter(i => i === home).length, m = ki.filter(i => i === home).length, b = board.constellations[c[0]], e = $("k-i"); e.firstChild.textContent = c[1];
-      e.children[1].replaceChildren(...[["Stars TESS watched here", num(c[2])], ["Ready to search now", num(50 * Math.max(0, PER - (b ? +b.batches || 0 : 0)))], ["Possible planets waiting", n], ["Known planets", m]].map(([a, v]) => { const d = document.createElement("div"), t = document.createElement("dt"), q = document.createElement("dd"); t.textContent = a; q.textContent = v; d.append(t, q); return d; }));
-      e.lastChild.textContent = b && b.batches ? `${num(+b.stars || 0)} stars searched here so far.` : "Nobody has searched here with us yet. You’d be the first. Every constellation starts with 600 stars, in 12 batches.";
+      e.children[1].replaceChildren(...[["Stars TESS watched here", num(c[2])], ["Ready to search now", num(50 * batchesOf(home).filter(k => !board.finished[k]).length)], ["Possible planets waiting", n], ["Known planets", m]].map(([a, v]) => { const d = document.createElement("div"), t = document.createElement("dt"), q = document.createElement("dd"); t.textContent = a; q.textContent = v; d.append(t, q); return d; }));
+      e.lastChild.textContent = b && b.batches ? `${num(+b.stars || 0)} stars searched here so far.` : batchesOf(home).length ? `Nobody has searched here with us yet. You’d be the first. There are ${num(50 * batchesOf(home).length)} faint stars waiting, in ${batchesOf(home).length} batches.` : "The light of its faint stars isn’t published yet. If you search here, you get the nearest constellation that’s ready.";
       $("k-g").textContent = `Search ${c[1]}`; $("k-s").value = home; chip();
     };
     const choose = i => { if (i === home) return; was = home; home = i; $("k-g").textContent = `Search ${CON[i][1]}`; store.set({home: CON[i][0]}); drawJoin(); drawSweep(); sky && sky(); mapSky(); chip(); $("k-s").value = i; if (still) { cam = view(i); k0 = 1; info(); draw(); return; } $("k-i").classList.add("gone"); const A = cam, B = view(i), t0 = performance.now(); let told = false; const go = t => { if (home !== i) return; const u = clamp((t - t0) / 1900, 0, 1), e = ease(clamp(u / .63, 0, 1)); cam = between(A, B, e); k0 = clamp((u - .5) / .5, 0, 1); bye = 1 - clamp(u * 1900 / 350, 0, 1); fl = Math.min(clamp(u / .08, 0, 1), clamp((.63 - u) / .16, 0, 1)); if (!told && u * 1900 > 350) { told = true; info(); $("k-i").classList.remove("gone"); } draw(); if (u < 1) requestAnimationFrame(go); }; k0 = 0; requestAnimationFrame(go); }; claim = choose;
@@ -1155,7 +1156,7 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
       const p = el("div", "gp"), t = el("div"), r = el("div", "row"), link = (x, h) => { const a = el("a", "btn sm", x); a.href = h; a.target = "_blank"; a.rel = "noopener"; return a; }, cap = el("p", "fine"), cv = el("canvas"), go = el("button", "btn sm go", "Show me the dip"); go.type = "button"; cv.hidden = true; cap.setAttribute("aria-live", "polite");
       t.append(el("p", "", long(s))); r.append(go, link(s.file ? "All test results" : "The search log", file), link("This star at ExoFOP", `https://exofop.ipac.caltech.edu/tess/target.php?id=${+s.tic}`)); p.append(t, cv, cap, r);
       if (!(+s.epoch > 0 && +s.hours > 0 && Array.isArray(s.sectors) && s.sectors.length)) go.remove();
-      go.onclick = async () => { go.disabled = true; cap.textContent = "Getting this star’s light from NASA’s archive, about 1 to 3 MB."; const T = [], F = []; for (const n of Sweep.nearby(s.sectors.map(Number))) { try { const q = await fetch(Sweep.url(+s.tic, n)); if (!q.ok) continue; const c = Sweep.read(await q.arrayBuffer()); for (let i = 0; i < c.t.length; i++) { T.push(c.t[i]); F.push(c.f[i]); } } catch (_) {} }
+      go.onclick = async () => { go.disabled = true; cap.textContent = `Getting this star’s light from NASA’s archive, ${s.gaia ? "less than 1 MB" : "about 1 to 3 MB"}.`; const T = [], F = [], star = {tic: +s.tic, sectors: s.sectors.map(Number), ...(/^\d+$/.test(s.gaia) && Array.isArray(s.ccd) ? {gaia: s.gaia, ccd: s.ccd.map(Number)} : {})}; for (const n of Sweep.nearby(star.sectors)) { try { const q = await fetch(Sweep.url(star, n)); if (!q.ok) continue; const c = Sweep.read(await q.arrayBuffer()); for (let i = 0; i < c.t.length; i++) { T.push(c.t[i]); F.push(c.f[i]); } } catch (_) {} }
         if (T.length < 300) { go.disabled = false; go.textContent = "Try again"; cap.textContent = "The archive didn’t answer. Please try again in a moment."; return; } go.remove(); cv.hidden = false;
         const D = +s.hours / 24, P = +s.period, R = Math.min(2.2 * D, P / 2), pts = []; for (let i = 0; i < T.length; i++) { const m = Math.round((T[i] - s.epoch) / P), x = T[i] - s.epoch - m * P; if (Math.abs(x) <= R) pts.push([x, F[i], Math.abs(m) % 2]); }
         const paint = () => { if (!cv.isConnected) { removeEventListener("resize", paint); return; } const [x, w, h] = fit(cv), o = pts.map(q => q[1]).sort((a, b) => a - b), lo = o[Math.floor(o.length * .01)], hi = o[Math.floor(o.length * .99)], pad = (hi - lo) * .12 || 1e-4, X = v => 14 + (v + R) / 2 / R * (w - 28), Y = v => clamp(12 + (hi + pad - v) / (hi - lo + 2 * pad) * (h - 44), 6, h - 34); x.clearRect(0, 0, w, h);
@@ -1227,32 +1228,36 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
         if (h.XTENSION !== "BINTABLE") { p += Math.ceil(size / 2880) * 2880; continue; }
         const w = {L: 1, B: 1, A: 1, I: 2, J: 4, E: 4, K: 8, D: 8}, col = {}; let off = 0;
         for (let i = 1; i <= +h.TFIELDS; i++) { const m = /^(\d*)([A-Z])/.exec(h["TFORM" + i]); col[h["TTYPE" + i]] = [off, m[2]]; off += (m[1] === "" ? 1 : +m[1]) * w[m[2]]; }
-        const get = (c, r) => { const o = p + r * n1 + col[c][0]; return col[c][1] === "D" ? v.getFloat64(o) : col[c][1] === "E" ? v.getFloat32(o) : v.getInt32(o); };
+        const get = (c, r) => { const o = p + r * n1 + col[c][0]; const k = col[c][1]; return k === "D" ? v.getFloat64(o) : k === "E" ? v.getFloat32(o) : k === "I" ? v.getInt16(o) : v.getInt32(o); };
         const t = [], f = [];
+        if (col.cal_psf_flux) {   // a TGLC file, for faint stars: the mean of its two ways to measure the star
+          for (let r = 0; r < n2; r++) { const a = get("time", r), b = (get("cal_aper_flux", r) + get("cal_psf_flux", r)) / 2; if (isFinite(a) && b > 0 && isFinite(b) && get("TESS_flags", r) === 0 && get("TGLC_flags", r) === 0) { t.push(a); f.push(b); } }
+          return clean(t, f, 28);
+        }
         for (let r = 0; r < n2; r++) { const a = get("TIME", r), b = get("PDCSAP_FLUX", r); if (isFinite(a) && isFinite(b) && get("QUALITY", r) === 0) { t.push(a); f.push(b); } }
         return clean(t, f);
       }
       throw Error("no table");
     }
-    // 20-minute points, then divide each stretch between gaps by its running middle value (1.2 days).
-    function clean(t, f) {
+    // 20-minute points, then divide each stretch between gaps by its running middle value (1.2 days, or 0.8 for faint stars).
+    function clean(t, f, w = 43) {
       if (t.length < 500) return {t: [], f: []};
       const m = med(f), T = [], F = [], ot = [], of = [];
       for (let i = 0; i < t.length;) { const k = Math.floor(t[i] / BIN); let a = 0, b = 0, n = 0; for (; i < t.length && Math.floor(t[i] / BIN) === k; i++) { a += t[i]; b += f[i] / m; n++; } T.push(a / n); F.push(b / n); }
       for (let i = 0; i < T.length;) {
         let j = i + 1; while (j < T.length && T[j] - T[j - 1] <= .5) j++;
-        if (j - i >= 72) for (let k = i; k < j; k++) { ot.push(T[k]); of.push(F[k] / med(F.slice(Math.max(i, k - 43), Math.min(j, k + 44)))); }
+        if (j - i >= 72) for (let k = i; k < j; k++) { ot.push(T[k]); of.push(F[k] / med(F.slice(Math.max(i, k - w), Math.min(j, k + w + 1)))); }
         i = j;
       }
       const s = 1.4826 * med(of.map(v => Math.abs(v - 1))), keep = of.map(v => v < 1 + 4 * s);
       return {t: ot.filter((_, i) => keep[i]), f: of.filter((_, i) => keep[i])};
     }
     // Box least squares. A generator, so the page can draw while it works: it yields the share done.
-    function* search(t, f) {
+    function* search(t, f, faint = false) {
       const n = t.length; if (n < 600) return null;
       const err = mad(f), t0 = t[0], span = t[n - 1] - t0, df = .25 * DUR[0] / span, f0 = 1 / Math.min(13, span / 3), N = Math.ceil((2 - f0) / df);
       const mean = f.reduce((a, b) => a + b, 0) / n, x = Float64Array.from(t, v => v - t0), y = Float64Array.from(f, v => v - mean);
-      const S = new Float64Array(3000), C = new Float64Array(3000), pw = new Float64Array(N);
+      const S = new Float64Array(3000), C = new Float64Array(3000), pw = new Float64Array(N), ds = new Float64Array(N);
       const one = (P, os) => {
         const w = DUR[0] / os, nb = Math.ceil(P / w), W = DUR.map(d => Math.round(d / w)), top = nb + W[3];
         S.fill(0, 0, top + 1); C.fill(0, 0, top + 1);
@@ -1267,24 +1272,38 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
         }
         return [best, at, dur, dep];
       };
-      for (let i = 0; i < N; i++) { pw[i] = one(1 / (f0 + i * df), 5)[0]; if (i % 60 === 0) yield i / N; }
+      for (let i = 0; i < N; i++) { { const r = one(1 / (f0 + i * df), faint ? 10 : 5); pw[i] = r[0]; ds[i] = r[2]; } if (i % 60 === 0) yield i / N; }
       // take off the slow rise of noise with period before judging how much the best one stands out
       const q = new Float64Array(N), M = [], z = Math.floor(N / 40), ex = N % 40;
       for (let i = 0, a = 0; i < 40; i++) { const b = a + z + (i < ex ? 1 : 0); M.push(med(pw.subarray(a, b))); a = b; }
       let i = 0;
       for (let k = 0; k < N; k++) { const g = Math.min(39, k * 39 / N), a = Math.floor(g); q[k] = pw[k] - (M[a] + (M[Math.min(39, a + 1)] - M[a]) * (g - a)); if (q[k] > q[i]) i = k; }
-      const sde = q[i] / mad(q);
-      let P = 1 / (f0 + i * df), r = one(P, 10), E = r[1], D = r[2], b = [0];
-      for (let k = 0, c = P; k < 400; k++) { const p = c * (1 + D / span * (k / 199.5 - 1)), s = one(p, 10); if (s[0] > b[0]) { b = s; P = p; } if (k % 20 === 0) yield 1; }
-      E = b[1]; D = b[2];
-      const each = {}, full = Math.max(2, .56 * D / BIN);
-      for (let k = 0; k < n; k++) { const m = Math.round((x[k] - E) / P), ph = Math.abs(x[k] - E - m * P), e = each[m] ||= [[], []]; if (ph < .4 * D) e[0].push(f[k]); else if (ph > .7 * D && ph < 1.6 * D) e[1].push(f[k]); }
-      const odd = [], even = [];
-      for (const k in each) { const [a, o] = each[k]; if (a.length >= full && o.length >= full) (k % 2 ? odd : even).push(med(o) - a.reduce((u, v) => u + v, 0) / a.length); }
-      const o = {P, E: E + t0, D, depth: b[3] * 1e6, snr: b[0], sde, dips: odd.length + even.length, odd: odd.length ? med(odd) * 1e6 : null, even: even.length ? med(even) * 1e6 : null, pw: thin(q, 160)};
-      o.flags = flags(o);
-      o.signal = !o.flags.length && o.sde >= 9 && o.snr >= 8 && o.dips >= 3;
-      return o;
+      const noise = mad(q), show = thin(q, 160);
+      if (!faint) return yield* measure(i);
+      // Faint stars: stray light comes and goes with Earth's day, so leave those periods out, and if
+      // the strongest box fails the quick checks, give the next ones a chance.
+      const per = k => 1 / (f0 + k * df), tried = [];
+      for (let k = 0; k < N; k++) if ([1 / 2, 2 / 3, 1, 3 / 2, 2, 3].some(d => Math.abs(per(k) - d) < .012 * d) || ds[k] / per(k) > .12) q[k] = -9;
+      for (let n = 0; n < 4; n++) {
+        i = 0; for (let k = 0; k < N; k++) if (q[k] > q[i]) i = k;
+        const o = yield* measure(i); tried.push(o); if (!o.flags.length) return o;
+        const c = per(i); for (let k = 0; k < N; k++) if ([1 / 2, 1, 2].some(m => Math.abs(per(k) / c - m) < .01)) q[k] = -9;
+      }
+      return tried[0];
+      function* measure(i) {
+        const sde = q[i] / noise;
+        let P = 1 / (f0 + i * df), r = one(P, 10), E = r[1], D = r[2], b = [0];
+        for (let k = 0, c = P; k < 400; k++) { const p = c * (1 + D / span * (k / 199.5 - 1)), s = one(p, 10); if (s[0] > b[0]) { b = s; P = p; } if (k % 20 === 0) yield 1; }
+        E = b[1]; D = b[2];
+        const each = {}, full = Math.max(2, .56 * D / BIN);
+        for (let k = 0; k < n; k++) { const m = Math.round((x[k] - E) / P), ph = Math.abs(x[k] - E - m * P), e = each[m] ||= [[], []]; if (ph < .4 * D) e[0].push(f[k]); else if (ph > .7 * D && ph < 1.6 * D) e[1].push(f[k]); }
+        const odd = [], even = [];
+        for (const k in each) { const [a, o] = each[k]; if (a.length >= full && o.length >= full) (k % 2 ? odd : even).push(med(o) - a.reduce((u, v) => u + v, 0) / a.length); }
+        const o = {P, E: E + t0, D, depth: b[3] * 1e6, snr: b[0], sde, dips: odd.length + even.length, odd: odd.length ? med(odd) * 1e6 : null, even: even.length ? med(even) * 1e6 : null, pw: show};
+        o.flags = flags(o);
+        o.signal = !o.flags.length && o.sde >= (faint ? 8 : 9) && o.snr >= 8 && o.dips >= 3;
+        return o;
+      }
     }
     const thin = (q, m) => Array.from({length: m}, (_, i) => { let v = 0; for (let k = Math.floor(i * q.length / m); k < (i + 1) * q.length / m; k++) v = Math.max(v, q[k]); return v; });
     function flags(b) {
@@ -1301,7 +1320,12 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
       for (const a of s) { const r = s.filter(v => a - v >= 0 && a - v < 4).slice(0, 3); if (r.length > best.length) best = r; }
       return best.sort((a, b) => a - b);
     }
-    const url = (tic, s) => { const t = String(tic).padStart(16, "0"), z = String(s).padStart(4, "0"); return `https://archive.stsci.edu/hlsps/tess-spoc/s${z}/target/${t.slice(0, 4)}/${t.slice(4, 8)}/${t.slice(8, 12)}/${t.slice(12)}/hlsp_tess-spoc_tess_phot_${t}-s${z}_tess_v1_lc.fits`; };
+    const url = (star, s) => {
+      const z = String(s).padStart(4, "0"), cut = t => t.match(/.{4}/g).slice(0, 4).join("/");
+      if (star.gaia) { const c = star.ccd[star.sectors.indexOf(s)], w = `cam${Math.floor(c / 10)}-ccd${c % 10}`; return `https://archive.stsci.edu/hlsps/tglc/s${z}/${w}/${cut(star.gaia.padStart(21, "0"))}/hlsp_tglc_tess_ffi_gaiaid-${star.gaia}-s${z}-${w}_tess_v1_llc.fits`; }
+      const t = String(star.tic).padStart(16, "0");
+      return `https://archive.stsci.edu/hlsps/tess-spoc/s${z}/target/${cut(t)}/hlsp_tess-spoc_tess_phot_${t}-s${z}_tess_v1_lc.fits`;
+    };
     return {read, clean, search, nearby, url, med};
   })();
   // ---------- The search: 50 real stars, searched on this device ----------
@@ -1322,7 +1346,7 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
     const stepsBox = () => { const e = document.createElement("div"); e.className = "st3"; e.innerHTML = `<ol><li><svg viewBox="0 0 40 32"><circle cx="17" cy="14" r="9"/><path d="m24 21 9 8M11 14h3l2 4 2-4h4"/></svg><b>Search</b>10 stars, or all 50</li><li><svg viewBox="0 0 40 32"><path d="M10 4h16l5 5v19H10zM15 13h11M15 18h11M15 23h7"/></svg><b>Copy your log</b>One button does it</li><li><svg viewBox="0 0 40 32"><path d="M20 22V5m-7 7 7-7 7 7M7 20v8h26v-8"/></svg><b>Paste it on GitHub</b>Only if you want credit</li></ol><span class="fine">If one of your signals passes our tests, this site lists it under your name. Only curious? Stop after the search. No account needed.</span>`; return e; };
     const later = () => new Promise(r => document.hidden ? setTimeout(r, 0) : requestAnimationFrame(r)), wait = ms => new Promise(r => setTimeout(r, ms));
     // Work in short slices so the page stays smooth.
-    const solve = async c => { const g = Sweep.search(c.t, c.f); let e = performance.now() + 9; for (;;) { const v = g.next(); if (v.done) return v.value; if (performance.now() > e) { await later(); e = performance.now() + (document.hidden ? 60 : 9); } } };
+    const solve = async (c, faint) => { const g = Sweep.search(c.t, c.f, faint); let e = performance.now() + 9; for (;;) { const v = g.next(); if (v.done) return v.value; if (performance.now() > e) { await later(); e = performance.now() + (document.hidden ? 60 : 9); } } };
     let run = 0, mode = "", rows = [], batch = null, ids = [], paused = false, wake = null, right = 0, cur = null, done = false;
 
     // ----- picture -----
@@ -1375,7 +1399,7 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
       if (!live) return {c: unpack(P[i]), s: [P[i][1]]};
       const T = [], F = [], s = [];
       for (const n of Sweep.nearby(batch.stars[i].sectors)) {
-        let r = null; for (let k = 0; k < 3 && !r; k++) { try { r = await fetch(Sweep.url(batch.stars[i].tic, n)); if (r.status !== 404 && !r.ok) r = null; } catch (_) { r = null; } if (!r) await wait(700 * 3 ** k); }
+        let r = null; for (let k = 0; k < 3 && !r; k++) { try { r = await fetch(Sweep.url(batch.stars[i], n)); if (r.status !== 404 && !r.ok) r = null; } catch (_) { r = null; } if (!r) await wait(700 * 3 ** k); }
         if (!r) throw Error("net"); if (r.status === 404) continue;
         const c = Sweep.read(await r.arrayBuffer()); if (c.t.length) { for (let j = 0; j < c.t.length; j++) { T.push(c.t[j]); F.push(c.f[j]); } s.push(n); }
       }
@@ -1386,14 +1410,14 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
       const id = ++run, N = ids.length, get = {}, ask = i => get[i] || (get[i] = load(i, live).then(async o => ({...o, r: null}), e => ({e})));
       paused = false; stopb();
       for (let i = rows.length; i < N; i++) {
-        if (live && i && i % 10 === 0 && i !== rows.at0 && (innerWidth < 761 || i === 10 && !Object.keys(store.get().swept || {}).length)) { say(`${i} new stars done.`, `They’re saved on this ${innerWidth < 761 ? "phone" : "device"}. The next 10 use about 20 MB.`, btn("Search 10 more", () => { rows.at0 = i; sweep(true); }, "btn go"), btn("Stop here", () => finish(true))); return; }
+        if (live && i && i % 10 === 0 && i !== rows.at0 && (innerWidth < 761 || i === 10 && !Object.keys(store.get().swept || {}).length)) { say(`${i} new stars done.`, `They’re saved on this ${innerWidth < 761 ? "phone" : "device"}. The next 10 use about 3 MB.`, btn("Search 10 more", () => { rows.at0 = i; sweep(true); }, "btn go"), btn("Stop here", () => finish(true))); return; }
         count(i + 1); mark(i, "on"); if (!live && i > 3) { const e = msg.children[1]; if (/^\d+ stars? to go/.test(e.textContent)) e.textContent = N - i - 1 > 1 ? `${N - i - 1} stars to go. Most will be quiet.` : N - i - 1 ? "1 star to go." : "This is the last one."; } { const z = !live && ({7: "Each strip is 27 days of starlight, one dot every few minutes to half an hour.", 13: "A slow wave means the star is spinning, with dark spots on its face.", 24: "A Jupiter dims its star by about 1 percent. An Earth, by about a hundredth of that.", 31: "TESS has watched most of the sky this way since 2018.", 38: "Even if every star had a planet, most would never cross in front."})[i]; if (z && msg.children[1] && /stars? to go/.test(msg.children[1].textContent)) msg.children[0].textContent = "While you wait"; if (z && msg.children[1]) { fact9 = z; } if (fact9 && !live && msg.children[1] && /stars? to go/.test(msg.children[1].textContent)) msg.children[1].textContent = `${N - i - 1 > 1 ? N - i - 1 + " stars to go. " : ""}${fact9}`; if (rows.length && rows[rows.length - 1].signal) fact9 = ""; } const h = [ask(i)]; if (live) { ask(Math.min(N - 1, i + 1)); ask(Math.min(N - 1, i + 2)); }
         if (live) say(`Star ${i + 1}: TIC ${ids[i]}`, "Downloading its light from NASA’s archive.", ...stopb());
         const o = await h[0]; if (id !== run) return; delete get[i];
         if (o.e) { say("The connection to the archive dropped.", "Your finished stars are saved. Try again in a moment.", btn("Try again", () => sweep(true), "btn go"), btn("Stop here", () => finish(true))); mark(i, ""); return; }
         if (o.c.t.length < 600) { rows.push({tic: ids[i], sectors: o.s, signal: null, status: "no_data"}); mark(i, "q"); if (live) save({live: {id: batch.id, con: batch.constellation, rows}}); continue; }
         const a = {c: o.c, r: null}, t0 = performance.now(); if (live) { say(`Star ${i + 1}: TIC ${ids[i]}`, "Trying thousands of year lengths, looking for a dip that repeats.", ...stopb()); if (!still) play(a, 500, 0, .3); }
-        const r = await solve(o.c); if (id !== run) return; if (!live && FACT[ids[i]]) r.signal = true; a.r = r; cur = a;
+        const r = await solve(o.c, live && !!batch.stars[i].gaia); if (id !== run) return; if (!live && FACT[ids[i]]) r.signal = true; a.r = r; cur = a;
         const row = {tic: ids[i], sectors: o.s, signal: r.signal || null, best: small(r), flags: r.flags, status: "searched"};
         const ms = live ? 700 : i < 4 ? 900 : i < 9 ? 480 : i < 22 ? 280 : 190; if (!live && i === 0) say("Just noise.", "Each dot is how bright the star was at one moment. The line below jumps if a dip keeps coming back.", ...stopb());  if (!live && i === 3) say("Most stars look like this.", "Planets only show up when their path crosses in front of their star, so we check a lot of them.", ...stopb());
         if (r.signal && !still) { await play(a, 700, live ? .3 : 0, .74); if (id !== run) return; say("Wait. This one repeats.", "Something dims this star again and again."); await play(a, 400, .74, 1); } else await play(a, ms, live ? .3 : 0); if (id !== run) return;
@@ -1435,7 +1459,7 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
       look();
     });
     const where = () => CON[home][1];
-    const logText = () => JSON.stringify({schema_version: "0.1", batch: batch.id, constellation: batch.constellation, tool: "browser sweep 0.1.0", finished_at: new Date().toISOString().slice(0, 19) + "Z", submitted_by: {github: "", credit_name: store.get().name || "", agent: "", model: ""}, stars: rows}, null, 1);
+    const logText = () => JSON.stringify({schema_version: "0.1", batch: batch.id, constellation: batch.constellation, tool: "browser sweep 0.2.0", finished_at: new Date().toISOString().slice(0, 19) + "Z", submitted_by: {github: "", credit_name: store.get().name || "", agent: "", model: ""}, stars: rows}, null, 1);
     const seen1 = () => { const b = cv.closest(".game").getBoundingClientRect(); return Math.min(innerHeight, b.bottom) - Math.max(66, b.top) > b.height * .3; }, look = () => { const b = cv.closest(".game").getBoundingClientRect(), g = bar.parentElement.getBoundingClientRect(); if (!seen1()) return; if (b.top < 70 || g.bottom > innerHeight) scrollBy({top: b.top < 70 ? b.top - 76 : Math.min(b.top - 76, g.bottom - innerHeight + 14), behavior: still ? "auto" : "smooth"}); };
     const log = open => { const b = $("s-l"), q = rows.filter(r => !r.signal).length, truth = r => FACT[r.tic] ? (FACT[r.tic][0] === "p" ? "planet" : "impostor") : ""; b.hidden = false; b.open = !!open; b.querySelector("pre").textContent = rows.filter(r => r.signal).map(r => { const t = truth(r); return `TIC ${r.tic}  every ${yr(r.best.period_days)}  ${!t || r.view === t ? r.view || "" : `you said ${r.view}, it’s ${t === "planet" ? "a planet" : "an impostor"}`}`; }).join("\n") + `\n${q} stars: no dip`; };
     // JSON, zlib, base64url: a 50-star log fits in a link. tools/intake.py unpacks it.
@@ -1453,7 +1477,7 @@ col=mix(sky,col,A);col=col/(1.+max(max(col.r,col.g),col.b)*.18);col+=(h(vec3(gl_
     }
     function finish(live) { cv.closest(".game").classList.remove("busy");
       run++; const q = rows.filter(r => !r.signal).length, s = rows.filter(r => r.signal), n = rows.filter(r => r.status === "searched").length, all = rows.length >= ids.length; count(rows.length); done = true; wall(true);
-      if (!live) { const won = [375506058, 22529346].map((k, i) => rows.some(r => +r.tic === k && r.v === "p") ? EXT * 5 + i : 0).filter(v => v && !nightLog().cab.includes(v)); if (won.length) store.set({night: {...(store.get().night || {}), cab: [...nightLog().cab, ...won]}}); let stamp = false; { const e = store.get().extra || {}, m = Array.isArray(e.ms) ? e.ms : []; if (all && !m.includes(-1) && right >= Math.min(3, s.length)) { stamp = true; store.set({extra: {...e, ms: [...m, -1]}}); } } if (won.length || stamp) setTimeout(() => drawLog(null), 0); save({practice: n}); top.textContent = all ? "Practice done" : "Practice"; const pl = s.filter(r => FACT[r.tic] && FACT[r.tic][0] === "p").length; const gotp = s.filter(r => FACT[r.tic] && FACT[r.tic][0] === "p" && r.v === "p").length; log(); const fool = s.filter(r => FACT[r.tic] && FACT[r.tic][0] === "i" && r.v === "p").length; say(pl ? gotp === pl && fool ? `You spotted ${pl > 1 ? "both planets" : "the planet"}, but ${fool > 1 ? "two impostors" : "an impostor"} fooled you.` : gotp === pl ? `You searched ${n} stars and found ${pl > 1 ? `${pl} planets` : "a planet"}.` : pl > 1 ? `You spotted ${gotp || "none"} of the ${pl} planets.` : "The planet got past you." : `You just searched ${n} stars.`, `${s.length ? `You ${right === s.length ? "told every planet and impostor apart" : `got ${right} of ${s.length} dips right`}. ` : ""}${won.length ? `${right < Math.min(3, s.length) && !((store.get().extra || {}).ms || []).includes(-1) ? "Get 3 of 4 next time to earn a stamp. " : ""}${won.length > 1 ? "Both planets join" : sig(EXT, won[0] % 5).name + " joins"} your collection${stamp ? ", plus a mission stamp" : ""}. ` : ""}${right < s.length ? "" : `The other ${q} stars were quiet, and that’s normal.`}\nWe knew these answers. The next stars are new, and nobody here has searched them. Start with 10, about two minutes and 20 MB. Do 50 and you have a full search to post.`, ...([...(right * 2 > s.length ? [btn(`Try 10 new stars in ${where()}`, () => begin(true), "btn go")] : []), ...(right < s.length ? [fool ? btn("Learn to spot impostors", () => openL(4), right * 2 > s.length ? "btn" : "btn go") : btn("See how a planet shapes its dip", () => openL(0), right * 2 > s.length ? "btn" : "btn go")] : []), btn(right < s.length ? `Try again for ${s.length} of ${s.length}` : "Replay the practice", () => begin(false), "btn"), ...(right * 2 > s.length ? [] : [btn(`Try 10 new stars in ${where()}`, () => begin(true), "btn")])]), ...(won.length ? [(() => { const e = document.createElement("div"), k = document.createElement("b"); e.className = "got in pgt"; k.className = "gk9"; k.textContent = won.length > 1 ? "Two travel posters for you" : "A travel poster for you"; e.append(k, ...won.map((v, i) => { const q = sig(EXT, v % 5), l = document.createElement("span"), n = document.createElement("span"), m = document.createElement("em"), z = document.createElement("small"); l.className = "g1"; m.textContent = q.name; z.textContent = `${num(q.ly)} light-years away`; n.append(m, z); const t = poster9(q, innerWidth < 1000 ? 84 : 92); t.style.setProperty("--i", i); l.append(t, n); return l; })); return e; })()] : [])); if (!still) { const G = cv.closest(".game"); G.classList.add("late9"); setTimeout(() => G.classList.remove("late9"), 5200); } setTimeout(look, 60); return; }
+      if (!live) { const won = [375506058, 22529346].map((k, i) => rows.some(r => +r.tic === k && r.v === "p") ? EXT * 5 + i : 0).filter(v => v && !nightLog().cab.includes(v)); if (won.length) store.set({night: {...(store.get().night || {}), cab: [...nightLog().cab, ...won]}}); let stamp = false; { const e = store.get().extra || {}, m = Array.isArray(e.ms) ? e.ms : []; if (all && !m.includes(-1) && right >= Math.min(3, s.length)) { stamp = true; store.set({extra: {...e, ms: [...m, -1]}}); } } if (won.length || stamp) setTimeout(() => drawLog(null), 0); save({practice: n}); top.textContent = all ? "Practice done" : "Practice"; const pl = s.filter(r => FACT[r.tic] && FACT[r.tic][0] === "p").length; const gotp = s.filter(r => FACT[r.tic] && FACT[r.tic][0] === "p" && r.v === "p").length; log(); const fool = s.filter(r => FACT[r.tic] && FACT[r.tic][0] === "i" && r.v === "p").length; say(pl ? gotp === pl && fool ? `You spotted ${pl > 1 ? "both planets" : "the planet"}, but ${fool > 1 ? "two impostors" : "an impostor"} fooled you.` : gotp === pl ? `You searched ${n} stars and found ${pl > 1 ? `${pl} planets` : "a planet"}.` : pl > 1 ? `You spotted ${gotp || "none"} of the ${pl} planets.` : "The planet got past you." : `You just searched ${n} stars.`, `${s.length ? `You ${right === s.length ? "told every planet and impostor apart" : `got ${right} of ${s.length} dips right`}. ` : ""}${won.length ? `${right < Math.min(3, s.length) && !((store.get().extra || {}).ms || []).includes(-1) ? "Get 3 of 4 next time to earn a stamp. " : ""}${won.length > 1 ? "Both planets join" : sig(EXT, won[0] % 5).name + " joins"} your collection${stamp ? ", plus a mission stamp" : ""}. ` : ""}${right < s.length ? "" : `The other ${q} stars were quiet, and that’s normal.`}\nWe knew these answers. The next stars are new, and nobody here has searched them. Start with 10, a minute or two and 3 MB. Do 50 and you have a full search to post.`, ...([...(right * 2 > s.length ? [btn(`Try 10 new stars in ${where()}`, () => begin(true), "btn go")] : []), ...(right < s.length ? [fool ? btn("Learn to spot impostors", () => openL(4), right * 2 > s.length ? "btn" : "btn go") : btn("See how a planet shapes its dip", () => openL(0), right * 2 > s.length ? "btn" : "btn go")] : []), btn(right < s.length ? `Try again for ${s.length} of ${s.length}` : "Replay the practice", () => begin(false), "btn"), ...(right * 2 > s.length ? [] : [btn(`Try 10 new stars in ${where()}`, () => begin(true), "btn")])]), ...(won.length ? [(() => { const e = document.createElement("div"), k = document.createElement("b"); e.className = "got in pgt"; k.className = "gk9"; k.textContent = won.length > 1 ? "Two travel posters for you" : "A travel poster for you"; e.append(k, ...won.map((v, i) => { const q = sig(EXT, v % 5), l = document.createElement("span"), n = document.createElement("span"), m = document.createElement("em"), z = document.createElement("small"); l.className = "g1"; m.textContent = q.name; z.textContent = `${num(q.ly)} light-years away`; n.append(m, z); const t = poster9(q, innerWidth < 1000 ? 84 : 92); t.style.setProperty("--i", i); l.append(t, n); return l; })); return e; })()] : [])); if (!still) { const G = cv.closest(".game"); G.classList.add("late9"); setTimeout(() => G.classList.remove("late9"), 5200); } setTimeout(look, 60); return; }
       { const w = store.get().swept || {}, k = batch.constellation; if (all) store.set({swept: {...w, [k]: okInt(w[k]) + n}}); }
       if (all) log(true); const fresh = s.filter(r => !known(r.tic)); top.textContent = !all ? "Stopped early" : `Batch ${batch.id} done`;
       const copy = btn("Copy my log", async b => { try { await navigator.clipboard.writeText(logText()); b.textContent = "Copied"; } catch (_) { b.textContent = "Copying is blocked here"; } }, "btn");
@@ -1461,15 +1485,15 @@ const head = `${n} star${n === 1 ? "" : "s"} searched. ${fresh.length ? `${fresh
       if (!all) { say(head, `Finish all ${ids.length} to get credit. Your place is saved on this device.`, btn("Keep going", () => sweep(true), "btn go"), copy); return; }
       say(head, "Getting your search ready to send."); offer(head, fresh, copy);
     }
-    const free = i => { const mine = (Array.isArray(store.get().sent) ? store.get().sent : []).map(x => x && x.b); return Array.from({length: 12}, (_, k) => `${CON[i][0].toUpperCase()}-${String(k + 1).padStart(3, "0")}`).filter(b => !board.finished[b] && !mine.includes(b)); };
+    const free = i => { const mine = (Array.isArray(store.get().sent) ? store.get().sent : []).map(x => x && x.b); return batchesOf(i).filter(b => !board.finished[b] && !mine.includes(b)); };
     async function begin(live) {
       const id0 = ++run; done = false; right = 0; rows = []; cur = null; $("s-d").hidden = true; cv.closest(".game").classList.add("busy"); $("s-l").hidden = true; box.hidden = false;
       if (!live) { mode = "practice"; paint(null); ids = P.map(p => p[0]); top.textContent = "Practice run"; dots(50); say("Reading the first star.", "All of this runs on your device.", ...stopb()); look(); return sweep(false); }
-      mode = "live"; let old = saved().live; await Promise.race([boardIn, wait(3000)]); if (id0 !== run) return; if (old && old.id && board.finished[old.id]) { save({live: null}); old = null; }
+      mode = "live"; let old = saved().live; await Promise.race([boardIn, wait(3000)]); if (id0 !== run) return; if (old && old.id && (board.finished[old.id] || !/-1\d\d$/.test(old.id))) { save({live: null}); old = null; }
       if (!free(home).length && !(old && old.con === CON[home][0])) { const at = c => { const v = [0, 0, 0]; for (const [r, d] of c[3].flat()) { const a = r * Math.PI / 1800, e = d * Math.PI / 1800; v[0] += Math.cos(e) * Math.cos(a); v[1] += Math.cos(e) * Math.sin(a); v[2] += Math.sin(e); } const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, h = at(CON[home]), near = CON.map((c, i) => [i, at(c).reduce((t, x, j) => t + x * h[j], 0)]).filter(([i]) => i !== home && free(i).length).sort((a, b) => b[1] - a[1])[0]; if (near) claim(near[0]); }
       const c = CON[home][0]; top.textContent = `Searching ${where()}`; ids = []; count(0); dots(50); paint(null);
       say("Fetching a batch of 50 stars.", "One moment."); const id = run;
-      const bid = old && old.rows && old.rows.length < 50 && old.con === c ? old.id : (f => f[Math.floor(Math.random() * f.length)])(free(home).length ? free(home) : [`${c.toUpperCase()}-001`]);
+      const bid = old && old.rows && old.rows.length < 50 && old.con === c ? old.id : (f => f[Math.floor(Math.random() * f.length)])(free(home).length ? free(home) : [`${c.toUpperCase()}-101`]);
       try { const r = await fetch(`tasks/open/${bid}.json`); if (!r.ok) throw 0; batch = await r.json(); if (!batch.stars) throw 0; } catch (_) { batch = null; }
       if (id !== run) return;
       if (!batch) { top.textContent = "New stars"; box.hidden = true; say("New stars open when the site launches.", `This preview can’t reach NASA’s archive. On openskysearch.org this button downloads stars in ${where()} that nobody here has searched. Until then you can practice.`, btn("Practice on 50 real stars", () => begin(false), "btn go"), btn("Or send an AI agent", "#join")); return; }
@@ -1477,7 +1501,7 @@ const head = `${n} star${n === 1 ? "" : "s"} searched. ${fresh.length ? `${fresh
       sweep(true);
     }
     const idle = () => { { const e = $("s-w"), un = nightLog().played > 0; e.hidden = !un; e.textContent = `New stars come from ${where()}${home === openCase(dayNow()).con ? ", where tonight’s unsolved signal is" : ""}. You can choose another one below.`; } const o = saved().live, w = where(), on = o && o.rows && o.rows.length < 50; box.hidden = true; top.textContent = "Ready when you are"; cnt.textContent = ""; cur = {c: unpack(P.find(p => +p[0] === 22529346)), r: null, lo: .982, idle: 1}; paint(cur, 1);
-      say(on ? `You’re ${o.rows.length} stars into a batch.` : saved().practice || wantNew || (store.get().sent || []).length ? `Ready for new stars in ${w}?` : "Start with a practice run.", on ? "Your place is saved on this device." : saved().practice || wantNew || (store.get().sent || []).length ? `${(g => g.sure > 9 && g.sureOk / g.sure > .6 ? `On the Night Shift you’re right ${Math.round(100 * g.sureOk / g.sure)}% of the time when you’re sure. ` : "")(nightLog())}Your browser downloads 1 to 3 MB a star, straight from NASA’s public archive. Ten stars take a minute or two. No account needed. Stop there or do all 50, and your place is saved.` : "50 real stars we’ve already searched. Two planets and two impostors are hiding among them. It takes about a minute and downloads nothing.",
+      say(on ? `You’re ${o.rows.length} stars into a batch.` : saved().practice || wantNew || (store.get().sent || []).length ? `Ready for new stars in ${w}?` : "Start with a practice run.", on ? "Your place is saved on this device." : saved().practice || wantNew || (store.get().sent || []).length ? `${(g => g.sure > 9 && g.sureOk / g.sure > .6 ? `On the Night Shift you’re right ${Math.round(100 * g.sureOk / g.sure)}% of the time when you’re sure. ` : "")(nightLog())}Your browser downloads about a third of a megabyte a star, straight from NASA’s public archive. Ten stars take a minute or two. No account needed. Stop there or do all 50, and your place is saved.` : "50 real stars we’ve already searched. Two planets and two impostors are hiding among them. It takes about a minute and downloads nothing.",
         ...(on || saved().practice || wantNew || (store.get().sent || []).length ? [btn(on ? "Keep going" : `Try 10 new stars in ${w}`, () => { if (on) { const i = CON.findIndex(c => c[0] === o.con); if (i >= 0 && i !== home) claim(i); } begin(true); }, "btn go"), btn("Practice first", () => begin(false))] : [btn("Start the practice run", () => begin(false), "btn go"), btn(`Skip to new stars in ${w}`, () => begin(true))])); };
     // before anyone presses a button: a month of light, then its dips laid on top of each other
     let demo = false; const show = async () => { if (demo || still || mode) return; demo = true; const id = run, a = {c: cur.c, r: null, idle: 1}, on = () => id === run && !mode; a.r = await solve(a.c); if (!on() || !(a.r.signal || (a.r.signal = true))) return; for (let k = 0; k < 3 && on(); k++) { a.f = 0; a.at = 0; cur = a; if (k) await play(a, 3400); else { paint(a, 1); await wait(1500); } if (!on()) return; await wait(500); if (!on()) return; await fold(a); if (!on()) return; await wait(3200); } };
@@ -1519,7 +1543,7 @@ const text = steps(); if (navigator.share) { try { await navigator.share({title:
     { const Q = DATA.ori, box = $("rq"); Q.forEach(q => { const f = document.createElement("div"), c = document.createElement("canvas"), b = document.createElement("b"), p = document.createElement("span"); c.setAttribute("aria-hidden", "true"); b.textContent = `Every ${q.p} days`; p.textContent = q.k ? "Already known" : "Probably not a planet, not checked yet"; if (q.k) f.className = "kn"; f.append(c, b, p); box.append(f); });
       const pic = () => Q.forEach((q, i) => { const c = box.children[i].firstChild; if (!c.clientWidth) return; const [x, w, h] = fit(c), lo = Math.min(...q.y), hi = Math.max(...q.y), n = q.y.length, col = q.k ? C.ember : C.signal; x.clearRect(0, 0, w, h); x.strokeStyle = col; x.globalAlpha = .45; x.lineWidth = 1.5; x.beginPath(); const X = j => 6 + j / (n - 1) * (w - 12), Y = v => 8 + (hi - v) / (hi - lo) * (h - 16); q.y.forEach((v, j) => j ? x.lineTo(X(j), Y(v)) : x.moveTo(X(j), Y(v))); x.stroke(); x.globalAlpha = 1; q.y.forEach((v, j) => disc(x, X(j), Y(v), 2, col)); }); pic(); addEventListener("resize", pic); }
     const dots = (id, n, d) => { $(id).innerHTML = Array.from({length: d}, (_, i) => `<i${i < n ? "" : ' class="m"'}></i>`).join(""); };
-    dots("d-fp", 48, 49); dots("d-pl", 29, 48);
+    dots("d-fp", 126, 128); dots("d-pl", 33, 94);
   }
   // ---------- Star School: seven one-minute lessons, one for each star of the Big Dipper ----------
   {

@@ -60,7 +60,7 @@ def judge(rep, sig, match=archive_match):
         return "incomplete", None, ["the gate stopped before it had an answer"]
     leo = rep["stages"].get("leo_vetter", {})
     if rep["verdict"] == "rejected":
-        could_not = ("LEO-Vetter stage errored", "TRICERATOPS did not run", "cross-match errored")
+        could_not = ("LEO-Vetter stage errored", "TRICERATOPS did not run", "cross-match errored", "faint-star tests errored")
         real = [r for r in rep["reasons"] if r not in could_not]
         return ("done", "rejected", real) if real else ("incomplete", None, rep["reasons"])
     if not str(leo.get("pixel_tests", "")).startswith("ran"):
@@ -75,12 +75,22 @@ def judge(rep, sig, match=archive_match):
     return "done", rep["verdict"], rep["reasons"]
 
 
+def gaia_of(batch, tic):
+    """The Gaia number of a faint star, or None. It comes from our own batch file, never from what was sent in."""
+    with open(glob.glob(os.path.join(ROOT, f"tasks/*/{batch}.json"))[0]) as h:
+        star = next(x for x in json.load(h)["stars"] if x["tic"] == tic)
+    return str(int(star["gaia"])) if "gaia" in star else None
+
+
 def run(sub, out):
     with open(os.path.join(ROOT, sub)) as h:
         d = json.load(h)
     s = d["signal"]; work = os.path.join(out, "gate"); os.makedirs(work, exist_ok=True)
     cmd = [sys.executable, os.path.join(HERE, "..", "gate", "exoplanet_gate.py"), "--tic", str(int(s["tic"])), "--period", repr(float(s["period_days"])),
            "--epoch", repr(float(s["epoch_btjd"])), "--duration", repr(float(s["duration_hours"])), "--out", work]
+    gaia = gaia_of(d["batch"], s["tic"])
+    if gaia:
+        cmd += ["--gaia", gaia]
     try:
         subprocess.run(cmd, timeout=HOURS * 3600)
     except subprocess.TimeoutExpired:
@@ -117,7 +127,7 @@ def record(folder):
         if d["status"] == "done" and d["verdict"] == "candidate":
             with open(os.path.join(ROOT, sub)) as h:
                 s = json.load(h)
-            with open(os.path.join(ROOT, f"tasks/open/{s['batch']}.json")) as h:
+            with open(glob.glob(os.path.join(ROOT, f"tasks/*/{s['batch']}.json"))[0]) as h:
                 con = json.load(h)["constellation"]
             c = os.path.join(ROOT, "candidates", os.path.basename(v)); os.makedirs(os.path.dirname(c), exist_ok=True)
             with open(c, "w") as h:

@@ -22,7 +22,7 @@ Signals go through the gate by themselves. That can take from ten minutes to a f
 
 ## Before you send a candidate to ExoFOP
 
-A passed gate is not a planet. Look at the light curve and the pixel test, search for the star in ExoFOP and in papers, and send candidates in small batches. When you have sent one, add `"sent": "2027-01-31"` (the date) to its file in `candidates/`. If an outside body accepts it, put that body's name in `accepted_by`. The site and the points follow by themselves.
+A passed gate is not a planet. Look at the light curve and the pixel test, search for the star in ExoFOP, in papers and on Zenodo (other volunteer projects, such as PHANTOM, publish their candidates there), and send candidates in small batches. When you have sent one, add `"sent": "2027-01-31"` (the date) to its file in `candidates/`. If an outside body accepts it, put that body's name in `accepted_by`. The site and the points follow by themselves.
 
 ## Launch day
 

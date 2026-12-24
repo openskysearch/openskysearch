@@ -22,11 +22,11 @@ async function get(url) {
   let bad = 0;
   for (const s of pick) {
     const T = [], F = [];
-    for (const n of Sweep.nearby(s.sectors)) { const d = await get(Sweep.url(s.tic, n)); if (!d) continue; const c = Sweep.read(d); T.push(...c.t); F.push(...c.f); }
+    for (const n of Sweep.nearby(s.sectors)) { const d = await get(Sweep.url(s, n)); if (!d) continue; const c = Sweep.read(d); T.push(...c.t); F.push(...c.f); }
     const row = rows.get(s.tic); let ok;
     if (T.length < 600) ok = row && row.status === "no_data";
     else {
-      const g = Sweep.search(T, F); let v; do v = g.next(); while (!v.done);
+      const g = Sweep.search(T, F, !!s.gaia); let v; do v = g.next(); while (!v.done);
       const x = v.value, y = row && row.best;
       ok = !!y && Math.abs(y.period_days / x.P - 1) < 1e-3 && Math.abs(y.snr - x.snr) < .02 * Math.max(1, x.snr);
     }

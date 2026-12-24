@@ -95,7 +95,7 @@ def check_log(d, name, author, controls):
     if not all(math.isfinite(v) for r in d["stars"] for v in (r.get("best") or {}).values() if isinstance(v, (int, float))):
         bad.append("a number is out of range")
     if not bad:
-        if controls is None:
+        if controls is None or name not in controls:
             bad.append("the answer key is not set up yet, so a maintainer has to look at this one")
         else:
             bad += score.check(d, batch, controls[name])
@@ -145,16 +145,16 @@ def audit(d, name):
     return None, "The repeat search could not run, probably because the archive was down. A maintainer can run it again."
 
 
-def signals_of(d, controls):
+def signals_of(d, controls, batch):
     """Turn the signals flagged in a browser log into gate submissions. The planted known planet is left out."""
-    out = {}
+    out, faint = {}, {s["tic"] for s in batch["stars"] if "gaia" in s}
     for r in d["stars"]:
         b = r.get("best") or {}
         if r.get("signal") is not True or controls and r["tic"] == controls[d["batch"]]["tic"]:
             continue
         s = {"schema_version": "0.1", "batch": d["batch"],
              "signal": {"tic": r["tic"], "period_days": b["period_days"], "epoch_btjd": b["epoch_btjd"], "duration_hours": b["duration_hours"], "depth_ppm": b["depth_ppm"]},
-             "search": {"sectors": r.get("sectors") or [1], "light_curve_source": "TESS-SPOC", "method": d["tool"], "sde_or_snr": b["snr"]},
+             "search": {"sectors": r.get("sectors") or [1], "light_curve_source": "TGLC" if r["tic"] in faint else "TESS-SPOC", "method": d["tool"], "sde_or_snr": b["snr"]},
              "submitted_by": d["submitted_by"]}
         if not by_schema(s, "submission"):
             out[f"submissions/{d['batch']}/TIC{r['tic']}_P{b['period_days']:.4f}.json"] = s
@@ -202,7 +202,7 @@ def pull_request(ev):
     if sum(f["filename"].startswith("submissions/") for f in ours) > MAX_SIGNALS:
         bad.append(f"at most {MAX_SIGNALS} signals per pull request")
     if any(not (LOG_PATH.fullmatch(f["filename"]) or SIG_PATH.fullmatch(f["filename"])) for f in ours):
-        bad.append("a file has the wrong name. Use `logs/ORI-001.json` or `submissions/ORI-001/TIC123_P1.2345.json`")
+        bad.append("a file has the wrong name. Use `logs/ORI-101.json` or `submissions/ORI-101/TIC123_P1.2345.json`")
     if not bad:
         for f in ours:
             try:
@@ -291,7 +291,7 @@ def issue(ev, accept=False):
         return report(n, bad, text, look, "")
     if ev.get("auto") and not clean:
         print("a maintainer has to accept this one"); return 0
-    sig = signals_of(d, key()); d["thread"] = n               # where the gate's answers go
+    sig = signals_of(d, key(), read(f"tasks/open/{d['batch']}.json")); d["thread"] = n               # where the gate's answers go
     for p, x in {f"logs/{d['batch']}.json": d, **sig}.items():
         p = os.path.join(ROOT, p); os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
