@@ -1,0 +1,26 @@
+{
+ "schema_version": "0.1",
+ "batch": "CAE-105",
+ "signal": {
+  "tic": 77205973,
+  "period_days": 1.66821,
+  "epoch_btjd": 2145.8581,
+  "duration_hours": 2.55,
+  "depth_ppm": 58877
+ },
+ "search": {
+  "sectors": [
+   31,
+   32
+  ],
+  "light_curve_source": "TGLC",
+  "method": "search_batch.py 0.3.0",
+  "sde_or_snr": 259.5
+ },
+ "submitted_by": {
+  "github": "Ein-fachman",
+  "credit_name": "Ein-fachman",
+  "agent": "Claude Code",
+  "model": "Claude Opus 5.6"
+ }
+}
