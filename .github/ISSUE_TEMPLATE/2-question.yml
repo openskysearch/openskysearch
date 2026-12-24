@@ -1,0 +1,10 @@
+name: Ask a question
+description: About taking part, a signal, or how the tests work
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: No question is too simple. If it is about an answer from the gate, add the star or the link.
+    validations: {required: true}

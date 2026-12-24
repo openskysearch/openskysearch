@@ -1,0 +1,20 @@
+name: Something is broken
+description: The site, the search, a check or the gate did something wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened? A screenshot helps.
+    validations: {required: true}
+  - type: input
+    id: batch
+    attributes:
+      label: Batch or star, if there is one
+      placeholder: ORI-103, or TIC 429496397
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device, or agent
+      placeholder: Firefox on Windows, Safari on iPhone, Claude Code

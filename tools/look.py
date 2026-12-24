@@ -7,7 +7,7 @@
 Downloads the star again and prints each dip, the odd and even dips and any dip
 halfway between. It only prints: the log stays as it is.
 """
-import argparse, json, os, sys
+import argparse, glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import search_batch as sb
@@ -35,26 +35,30 @@ def main():
     with open(o.log, encoding="utf-8") as h:
         log = json.load(h)
     rows = log["stars"]
-    entry, batch = {}, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tasks", "open", log["batch"] + ".json")
-    if os.path.exists(batch):
-        with open(batch, encoding="utf-8") as h:
+    entry, batch = {}, glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tasks", "*", log["batch"] + ".json"))
+    if batch:
+        with open(batch[0], encoding="utf-8") as h:
             entry = {s["tic"]: s for s in json.load(h)["stars"]}
     rows = [r for r in rows if r.get("best") and (r["tic"] == o.tic if o.tic else r["signal"])]
     if not rows:
         print("There is no such star with a result in this log." if o.tic else "No star was flagged, so there is nothing to look at.")
     for r in rows:
         b = r["best"]
-        print(f"\nTIC {r['tic']}: a dip of {b['depth_ppm']} ppm ({b['depth_ppm'] / 1e4:.2f}%) for about {b['duration_hours']} hours, every {b['period_days']} days")
+        print(f"\nTIC {r['tic']}: an average dip of {b['depth_ppm']} ppm ({b['depth_ppm'] / 1e4:.2f}%) for about {b['duration_hours']} hours, every {b['period_days']} days")
         if r.get("flags"):
             print(f"  not flagged because: {', '.join(r['flags'])}")
         parts = [sb.clean(x) for x in (sb.download(entry.get(r["tic"], r), s, o.cache) for s in r["sectors"]) if x]
         dips, second = measure(np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts]), b["period_days"], b["epoch_btjd"], b["duration_hours"] / 24)
-        for k, when, depth in dips:
+        for k, when, depth in dips[:20]:
             print(f"  day {when:8.2f}  {'odd ' if k % 2 else 'even'}  " + ("data gap" if depth is None else f"{depth:6.0f} ppm"))
+        if len(dips) > 20:
+            print(f"  and {len(dips) - 20} later ones")
         for name, side in (("odd", 1), ("even", 0)):
             d = [x for k, _, x in dips if k % 2 == side and x is not None]
             print(f"  {name} dips: " + (f"{np.median(d):.0f} ppm in the middle of {len(d)}" if d else "none seen"))
         print("  halfway between: " + (f"{second[0]:.0f} ppm, give or take {second[1]:.0f}" if second else "no data"))
+        faint = f" --gaia {entry[r['tic']]['gaia']}" if "gaia" in entry.get(r["tic"], {}) else ""
+        print(f"  to run the gate yourself (optional): python gate/exoplanet_gate.py --tic {r['tic']} --period {b['period_days']} --epoch {b['epoch_btjd']} --duration {b['duration_hours']}{faint} --out results/")
 
 
 if __name__ == "__main__":

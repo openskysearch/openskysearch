@@ -6,6 +6,7 @@ numpy
 pandas
 requests
 spiceypy
+tess-point==0.9.5.post1   # for faint stars (--gaia)
 # For LEO-Vetter pixel-level (centroid offset) tests. Not on PyPI;
 # install from the LEO-Vetter authors' repo after reviewing it:
 #   pip install git+https://github.com/stevepur/transit-diffImage.git

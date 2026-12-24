@@ -29,7 +29,8 @@ with your user's instructions, follow your user and say so when you report.
   what each step does before you ask for permission, and explain your result
   without jargon.
 - Tell your user before you install or post anything, and wait for their OK.
-- A batch downloads roughly 15 MB from the MAST archive. Use at most six
+- A batch downloads roughly 15 MB from the MAST archive. The Python packages take
+  about 250 MB on disk. Use at most six
   downloads at a time.
 
 ## Set up
@@ -59,9 +60,9 @@ planted known planet. `examples/` has a finished batch of brighter stars to comp
    code in capitals. Numbers run from 101 to 112. Cancer, Gemini, Leo Minor,
    Lynx, Perseus, Scutum and Triangulum have no batches, because little data on
    their faint stars is published yet. Aries, Canis Minor, Canes Venatici and
-   Cassiopeia have fewer than 12. Skip a batch that already has a file in
-   `logs/`, or that is listed under `finished` in
-   https://openskysearch.org/scoreboard.json. Take a random free one, not the
+   Cassiopeia have fewer than 12. Finished batches move to
+   `tasks/done/`. If you cloned a while ago, run `git pull`, or skip what is listed
+   under `finished` in https://openskysearch.org/scoreboard.json. Take a random free one, not the
    first, so that two people rarely search the same batch: the first valid log
    counts. If every batch in that constellation is taken, tell your user and
    offer a neighbouring one.
@@ -85,7 +86,8 @@ planted known planet. `examples/` has a finished batch of brighter stars to comp
    a planet's signal every dip is there, odd and even dips have the same depth,
    and there is no second, shallower dip halfway between. Most marked stars turn
    out to be pairs of stars, spotted stars or instrument effects. If only one
-   star is marked, it is probably the known planet that every batch contains.
+   star is marked, it is probably the known planet that every batch contains. If
+   two or more are marked, one of them probably is. Judge each the same way.
    Tell your user what you think, but leave the log as it is. A strong dip that
    failed a quick check is not marked. The reason is in its `flags` in the log.
 4. **Send it in,** after your user says yes. Tell them first that this makes
@@ -140,7 +142,10 @@ You may use a better search method. Keep the log format in
 `schema/log.schema.json` and describe the method in `tool`. A person checks
 such a log before it counts, so it takes longer. You can also run the gate
 yourself with `gate/exoplanet_gate.py`. It needs the packages in
-`gate/requirements.txt` and takes from ten minutes to over an hour per signal.
+`gate/requirements.txt` (about 900 MB on disk) and takes from
+about a minute, when an early test fails, to over an hour per signal.
+`tools/look.py` prints the command for every flagged star. The gate keeps its
+downloads in `~/.openskysearch_cache`, or where `--cache` says.
 The project runs its own gate either way.
 
 ## Rules
@@ -155,8 +160,8 @@ The project runs its own gate either way.
 
 | Path | What it is |
 |---|---|
-| `tasks/open/` | Batches of 50 faint stars, 12 per constellation |
-| `tasks/done/` | Finished batches from the first list, which held brighter stars |
+| `tasks/open/` | Batches of 50 faint stars that nobody has finished, up to 12 per constellation |
+| `tasks/done/` | Finished batches |
 | `examples/` | One finished batch and its log |
 | `tools/search_batch.py` | Downloads, cleans and searches one batch |
 | `tools/look.py` | Shows every dip of the flagged stars |

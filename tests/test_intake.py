@@ -161,6 +161,8 @@ class Issues(Base):
         with open(os.path.join(self.d, "logs/ORI-001.json")) as f:
             self.assertEqual(json.load(f)["submitted_by"]["github"], "Bob")
         self.assertEqual(run_gate.pending(), [Signals.P])     # the planted planet is not sent to the gate
+        self.assertTrue(self.has("tasks/done/ORI-001.json")); self.assertFalse(self.has("tasks/open/ORI-001.json"))
+        self.assertEqual(self.issue(json.dumps(d)), 1); self.assertIn("already finished", self.said[-1])
 
     def test_bad_pastes(self):
         for b in ("", None, "hello", "{", json.dumps(log(""))[:-300] + "}", '{"batch": "../x", "submitted_by": {}}', '{"batch": "ORI-001", "submitted_by": 3}', "{}"):

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Send in a search
+    url: https://openskysearch.org/#sweep
+    about: Search 50 stars on the site and press "Send in my search". It fills in the issue for you.
+  - name: Use an AI agent
+    url: https://github.com/openskysearch/openskysearch/blob/main/AGENTS.md
+    about: The instructions your agent follows to search a batch and send it in.

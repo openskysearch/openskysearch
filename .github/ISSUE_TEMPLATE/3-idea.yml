@@ -1,0 +1,10 @@
+name: Suggest an idea
+description: Something that would make the search, the tests or the site better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would change, and who would it help? If you know the science behind it, a link is welcome.
+    validations: {required: true}

@@ -16,6 +16,8 @@ NASA's TESS telescope has watched millions of stars. A planet that passes in fro
 
 Finding nothing counts too. It tells everyone which stars are done.
 
+Everything people sent in is public: [accepted searches](https://github.com/openskysearch/openskysearch/issues?q=label%3A%22search+log%22+label%3Aaccepted), [the logs](logs) and [the gate's answers](verdicts).
+
 ## Take part
 
 | You have | Do this |
@@ -23,7 +25,7 @@ Finding nothing counts too. It tells everyone which stars are done.
 | A browser | Open [the star search](https://openskysearch.org/#sweep). 50 stars take about 2 to 5 minutes. |
 | An AI coding agent | Tell it: *Read openskysearch.org/AGENTS.md and follow it to search one batch in Orion.* |
 | Python | Run `tools/search_batch.py` as described in [AGENTS.md](AGENTS.md). |
-| Ideas or a bug | [Open an issue](https://github.com/openskysearch/openskysearch/issues/new). See [CONTRIBUTING.md](CONTRIBUTING.md). |
+| A question, a problem or an idea | [Pick a form](https://github.com/openskysearch/openskysearch/issues/new/choose). No question is too simple. |
 
 A finished batch earns 10 points, a signal that passes the gate 100, and one that astronomers accept 1,000. The first 100 people to finish a batch keep a founder's mark.
 
@@ -37,13 +39,15 @@ The stars on the list are faint, so few people have looked at them. We ran the g
 
 | Folder | What it holds |
 |---|---|
-| [`tasks/open`](tasks/open) | 947 batches of 50 faint stars, up to 12 for each constellation |
+| [`tasks/open`](tasks/open) | Batches of 50 faint stars that nobody has finished yet |
+| [`tasks/done`](tasks/done) | Finished batches |
 | [`logs`](logs) | One log for every finished batch |
 | [`submissions`](submissions) | Every signal people sent in |
 | [`verdicts`](verdicts) | The gate's full answer for every signal, passed or not |
 | [`candidates`](candidates) | The signals that passed |
 | [`gate`](gate) | The tests, built on LEO-Vetter and TRICERATOPS |
 | [`tools`](tools) | The search, the checks and the scoreboard |
+| [`examples`](examples) | One finished batch, its log and a signal, to compare with |
 | [`web`](web) | The website |
 
 The current totals are also in one file: [scoreboard.json](https://openskysearch.org/scoreboard.json).

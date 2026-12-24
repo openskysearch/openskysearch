@@ -4,6 +4,8 @@ set -euo pipefail
 out=$1; mkdir -p "$out/tasks"
 cp index.html og.png CNAME AGENTS.md "$out/"
 cp -r tasks/open "$out/tasks/open"
+# A visitor may be halfway through a batch that someone else just finished.
+if [ -d tasks/done ]; then cp -n tasks/done/*.json "$out/tasks/open/" || true; fi
 if [ -n "${CONTROLS_B64:-}" ]; then
   k=$(mktemp); trap 'rm -f "$k"' EXIT
   printf %s "$CONTROLS_B64" | base64 -d | gunzip > "$k"

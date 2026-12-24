@@ -44,9 +44,9 @@ In a trial on 17,403 stars (T = 13.3 to 14.8), 357 were flagged and one passed t
 pip install -r requirements.txt
 python exoplanet_gate.py --tic 89020549 --period 2.10968 --epoch 1326.9 --duration 2.134 --out results/
 ```
-For a faint star, add `--gaia` and its Gaia number.
+For a faint star, add `--gaia` and its Gaia number. Every star in `tasks/` has one, and `python tools/look.py logs/XXX-000.json` prints the whole command for each flagged star.
 
-Epoch is BTJD (BJD - 2457000); duration is hours. `--draws` (default 1000000) and `--runs` (default 5) control TRICERATOPS. One signal takes from ten minutes to over an hour, mostly TRICERATOPS and TessCut downloads.
+Epoch is BTJD (BJD - 2457000); duration is hours. `--draws` (default 1000000) and `--runs` (default 5) control TRICERATOPS. A faint signal that fails an early test is done in about a minute. One that reaches TRICERATOPS takes from ten minutes to over an hour. Downloads are kept in `~/.openskysearch_cache`; `--cache` puts them somewhere else.
 
 Network hosts it needs: mast.stsci.edu, archive.stsci.edu, mastresolver.stsci.edu, gea.esac.esa.int, exofop.ipac.caltech.edu.
 

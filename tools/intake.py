@@ -72,16 +72,21 @@ def by_schema(d, name):
     return out
 
 
+def task(name):
+    """Where a batch is: tasks/open until its log is accepted, then tasks/done."""
+    return next((p for p in (f"tasks/open/{name}.json", f"tasks/done/{name}.json") if exists(p)), None)
+
+
 def check_log(d, name, author, controls):
     bad = by_schema(d, "log")
     if bad:
         return bad
     if d["batch"] != name:
         return ["the batch inside the log is not the batch in its name"]
-    if not exists(f"tasks/open/{name}.json"):
-        return [f"there is no open batch {name}"]
     if exists(f"logs/{name}.json"):
         return [f"batch {name} is already finished, thank you anyway. Please pick another one"]
+    if not exists(f"tasks/open/{name}.json"):
+        return [f"there is no open batch {name}"]
     if "thread" in d:
         bad.append("`thread` is filled in by the project, so please remove it")
     batch = read(f"tasks/open/{name}.json")
@@ -110,7 +115,7 @@ def check_signal(d, path, author, have_log):
     s = d["signal"]
     if d["batch"] != m[1] or s["tic"] != int(m[2]) or f"{s['period_days']:.4f}" != m[3]:
         bad.append("the file name does not match the batch, star and period inside it")
-    if not exists(f"tasks/open/{m[1]}.json") or s["tic"] not in {x["tic"] for x in read(f"tasks/open/{m[1]}.json")["stars"]}:
+    if not task(m[1]) or s["tic"] not in {x["tic"] for x in read(task(m[1]))["stars"]}:
         bad.append("this star is not in that batch")
     if not have_log:
         bad.append("send in the log of the batch first, or together with the signal")
@@ -296,6 +301,8 @@ def issue(ev, accept=False):
         p = os.path.join(ROOT, p); os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
             json.dump(x, f, indent=1)
+    done = os.path.join(ROOT, f"tasks/done/{d['batch']}.json"); os.makedirs(os.path.dirname(done), exist_ok=True)
+    os.replace(os.path.join(ROOT, f"tasks/open/{d['batch']}.json"), done)
     output(batch=d["batch"], signals=len(sig), issue=n)
     print(f"accepted {d['batch']} with {len(sig)} signals")
     return 0

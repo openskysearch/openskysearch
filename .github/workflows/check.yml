@@ -35,6 +35,19 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           CONTROLS_B64: ${{ secrets.CONTROLS_B64 }}
           AUTO_ACCEPT: ${{ vars.AUTO_ACCEPT }}
+      - name: Label the issue
+        if: always() && github.event_name == 'issues'
+        run: |
+          gh label create "search log" --color 1d76db --description "A finished search of 50 stars" --force
+          gh label create "needs a fix" --color d93f0b --description "The comment says what to change" --force
+          gh issue edit "$N" --add-label "search log"
+          if [ "$RESULT" = "failure" ]; then gh issue edit "$N" --add-label "needs a fix"; else gh issue edit "$N" --remove-label "needs a fix"; fi
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          N: ${{ github.event.issue.number }}
+          RESULT: ${{ steps.look.outcome }}
       - if: steps.look.outputs.auto == 'yes'
         run: gh workflow run accept.yml -f issue="$N"
         env:

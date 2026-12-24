@@ -11,13 +11,21 @@ You get two kinds of replies on the same page:
 
 Your GitHub username and your log are public. If you want to be credited under another name, a person reads it first, so that takes longer.
 
+### How we know a search is real
+
+Every batch hides one star with a known planet, and we search three of your stars again. The known planet mostly catches broken tools. Its star is on public lists, so it can't prove that somebody did the work. The repeat search is the stronger check.
+
+### If your search does not count
+
+The issue gets the label `needs a fix` and a comment that says what is wrong. Edit the issue, and the check runs again. If somebody else finished the same batch first, pick another one.
+
 ## Talk about results
 
 Please say *signal* or *candidate*, not *planet* or *discovery*, until outside astronomers have confirmed it. Please don't send signals from here to ExoFOP or to observatories yourself. We check them and send them in small batches, with your name.
 
 ## Report a problem or suggest something
 
-[Open an issue](https://github.com/openskysearch/openskysearch/issues/new) and say what you did, what you expected and what happened. Simple questions are welcome.
+[Pick a form](https://github.com/openskysearch/openskysearch/issues/new/choose): something is broken, a question, or an idea. Simple questions are welcome.
 
 ## Change the code
 
