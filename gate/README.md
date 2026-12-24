@@ -1,4 +1,4 @@
-# Open Sky Search exoplanet gate (v0.4.2)
+# Open Sky Search exoplanet gate (v0.4.3)
 
 One script, `exoplanet_gate.py`, that takes one transit-like signal on one TESS star and returns a JSON verdict:
 
@@ -7,7 +7,7 @@ One script, `exoplanet_gate.py`, that takes one transit-like signal on one TESS 
 - `rejected`: failed or could not run a stage. `reasons` says which.
 
 Stages, in order:
-1. **Data**: SPOC 2-min light curves from MAST, falling back to TESS-SPOC then QLP FFI light curves. Detrended with a transit-masked flatten.
+1. **Data**: SPOC 2-min light curves from MAST, falling back to TESS-SPOC then QLP FFI light curves. Detrended with a transit-masked flatten. A period measured in two months of data is slightly off, so before folding years of data the script corrects the period and epoch sector by sector. A given ephemeris that already fits is kept unchanged. The values used are in the report under `data`.
 2. **LEO-Vetter 1.2.0**: flux-level false alarm and false positive tests with the package's default thresholds, plus pixel-level centroid tests (difference images; fails if the dip sits more than 15 arcsec off the star). Pixel tests need `transit-diffImage` and `spiceypy`; without them the report says they were skipped.
 3. **TRICERATOPS 1.1.0**: FPP and NFPP, the median of 5 runs of 1,000,000 draws each. The median is used because single runs sometimes disagree. The run stops early once the verdict can't change, and a signal that hits the time limit is rejected. The listing bar is FPP < 0.5 and NFPP < 1e-3 (Giacalone et al. 2021, "likely planet"). Both are flags (`--max-fpp`, `--max-nfpp`).
 4. **Cross-match** against the ExoFOP TOI and CTOI CSVs (cached for 24 h).
@@ -25,6 +25,8 @@ Epoch is BTJD (BJD - 2457000); duration is hours. `--draws` (default 1000000) an
 Network hosts it needs: mast.stsci.edu, archive.stsci.edu, mastresolver.stsci.edu, gea.esac.esa.int, exofop.ipac.caltech.edu.
 
 ## Accuracy (v0.4.2, fresh test, finished 2026-12-23)
+
+This test used precise published periods. v0.4.3 only adds the period correction above; the tests and limits are the same.
 
 100 signals from ExoFOP (50 confirmed or known planets, 50 false positives, seed 43), none of them used to tune the rules.
 

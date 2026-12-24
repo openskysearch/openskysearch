@@ -34,7 +34,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-GATE_VERSION = "0.4.2"
+GATE_VERSION = "0.4.3"
 
 # Defaults. These are Open Sky Search policy, not physics: change them only after
 # the benchmark says to, and record the change in the output.
@@ -149,19 +149,90 @@ def tic_params(tic):
     return star, missing
 
 
+def _binned(lc, width=1 / 72):
+    """20-minute points, each stretch between data gaps divided by a running 1.2-day median."""
+    t, f = np.asarray(lc.time.value, float), np.asarray(lc.flux.value, float)
+    k, inv = np.unique(np.floor(t / width).astype(int), return_inverse=True)
+    n = np.bincount(inv)
+    t, f = np.bincount(inv, t) / n, np.bincount(inv, f) / n
+    out = []
+    for seg in np.split(np.arange(len(t)), np.where(np.diff(t) > 0.5)[0] + 1):
+        if len(seg) >= 36:
+            b = f[seg]
+            out.append((t[seg], b / [np.median(b[max(0, i - 43):i + 44]) for i in range(len(b))]))
+    return [np.concatenate(x) for x in zip(*out)] if out else [np.empty(0), np.empty(0)]
+
+
+def _dip_snr(t, f, period, epoch, dur_days):
+    """How strongly the box at this period and epoch stands out, in units of the scatter."""
+    away = np.abs((t - epoch + period / 2) % period - period / 2)
+    inside = away < dur_days / 2
+    n = inside.sum()
+    return -np.inf if n < 3 else (1 - f[inside].mean()) * np.sqrt(n)
+
+
+def refine_ephemeris(parts, period, epoch, dur_days):
+    """Follow the signal from the data nearest its epoch out to all other sectors.
+
+    A period measured in one or two months of data is a little off. Added up over
+    years that puts the dips in the wrong place, and every later test then looks
+    at the wrong moments. So period and epoch are fitted to the nearest data
+    first, and again each time data further away is added. If the ephemeris that
+    was given already explains all the data (nearly) as well, it is kept as it is.
+    Returns period, epoch and whether they were changed.
+    """
+    parts = sorted((p for p in parts if len(p[0])), key=lambda p: max(p[0].min() - epoch, epoch - p[0].max(), 0))
+    if not parts:
+        return period, epoch, False
+    P, E = period, epoch
+    t, f, slack = np.empty(0), np.empty(0), 0.0
+    while parts:
+        first = not len(t)
+        gap = lambda p: 0 if first else max(p[0].min() - t.max(), t.min() - p[0].max(), 0)
+        parts.sort(key=lambda p: gap(p) if not first else max(p[0].min() - epoch, epoch - p[0].max(), 0))
+        nt, nf = np.concatenate([t, parts[0][0]]), np.concatenate([f, parts[0][1]])
+        parts = parts[1:]
+        mid = E + P * np.round(((nt if first else t).mean() - E) / P)
+        cycles = max(1.0, np.abs(nt - mid).max() / P)
+        if first:
+            slack = 0.5 * dur_days / cycles
+        reach = min(slack, 0.5 * P / cycles)           # beyond half a period the phases repeat
+        step = 0.1 * dur_days / cycles
+        n = int(np.ceil(reach / step))
+        best = (-np.inf, P, mid)
+        for k in sorted(range(-n, n + 1), key=abs):    # nearest first, so a tie keeps the smaller change
+            for e in mid + np.arange(-5, 6) * 0.1 * dur_days:
+                s = _dip_snr(nt, nf, P + k * step, e, dur_days)
+                if s > best[0] * (1 + 1e-9) or best[0] == -np.inf:
+                    best = (s, P + k * step, e)
+        _, P, E = best
+        t, f = nt, nf
+        slack = 0.3 * dur_days / max(1.0, np.ptp(t) / 2 / P)
+    if _dip_snr(t, f, period, epoch, dur_days) >= 0.9 * _dip_snr(t, f, P, E, dur_days):
+        return period, epoch, False
+    return float(P), float(E + P * np.round((epoch - E) / P)), True
+
+
 def light_curve(tic, epoch, period, dur_days, author="SPOC"):
-    """Download and detrend TESS light curves; returns time, raw, flux, err, sectors.
+    """Download and detrend TESS light curves; returns time, raw, flux, err,
+    sectors, author, and the period and epoch that fit these sectors best.
 
     Tries SPOC 2-min first, then TESS-SPOC and QLP FFI light curves, which is
-    where stars skipped by the 2-min pipeline live.
+    where stars skipped by the 2-min pipeline live. A source that covers the
+    epoch comes first, because that is where the signal was seen.
     """
     import lightkurve as lk
 
+    def off(res):
+        """Days between the epoch and each light curve, 0 if it lies inside."""
+        a, b = (np.asarray(res.table[k], dtype=float) - 56999.5 for k in ("t_min", "t_max"))
+        return np.maximum(np.maximum(a - epoch, epoch - b), 0)
+
     authors = [author] + [a for a in ("SPOC", "TESS-SPOC", "QLP") if a != author]
-    for auth in authors:
-        res = lk.search_lightcurve(f"TIC {tic}", mission="TESS", author=auth)
-        if len(res) == 0:
-            continue
+    found = [(a, lk.search_lightcurve(f"TIC {tic}", mission="TESS", author=a)) for a in authors]
+    found = [(a, r) for a, r in found if len(r)]
+    found.sort(key=lambda x: off(x[1]).min() > 1)      # stable: the usual order otherwise
+    for auth, res in found:
         if auth == "SPOC":
             # Keep one cadence per sector (prefer 120 s) to avoid duplicates.
             two_min = res[np.isclose(res.exptime.value, 120)]
@@ -169,6 +240,9 @@ def light_curve(tic, epoch, period, dur_days, author="SPOC"):
         cap = DEFAULTS["max_lc_sectors"]
         if len(res) > cap:
             try:
+                if off(res).min() < off(res[np.argsort(np.asarray(res.table["sequence_number"], dtype=float))[-cap:]]).min():
+                    res = res[np.sort(np.argsort(off(res), kind="stable")[:cap])]
+                    log(f"the epoch is not in the latest {cap} sectors, using the nearest ones")
                 seq = np.asarray(res.table["sequence_number"], dtype=float)
                 res = res[np.argsort(seq)[-cap:]]
             except Exception:
@@ -179,10 +253,13 @@ def light_curve(tic, epoch, period, dur_days, author="SPOC"):
         if lcc is None or len(lcc) == 0:
             continue
         times, raws, fluxes, errs, sectors = [], [], [], [], []
-        for lc in lcc:
-            lc = lc.remove_nans().normalize()
-            if len(lc) < 100:
-                continue
+        lcs = [lc.remove_nans().normalize() for lc in lcc]
+        lcs = [lc for lc in lcs if len(lc) >= 100]
+        given = period, epoch
+        period, epoch, moved = refine_ephemeris([_binned(lc) for lc in lcs], period, epoch, dur_days)
+        if moved:
+            log(f"ephemeris refined: period {given[0]} -> {period:.6f} d, epoch {given[1]} -> {epoch:.4f}")
+        for lc in lcs:
             sectors.append(int(lc.meta.get("SECTOR")))
             mask = lc.create_transit_mask(period=period, transit_time=epoch,
                                           duration=3 * dur_days)
@@ -200,7 +277,7 @@ def light_curve(tic, epoch, period, dur_days, author="SPOC"):
             out = [np.asarray(np.concatenate(x), dtype=float)[order]
                    for x in (times, raws, fluxes, errs)]
             good = np.all([np.isfinite(x) for x in out], axis=0)
-            return (*[x[good] for x in out], sorted(set(sectors)), auth)
+            return (*[x[good] for x in out], sorted(set(sectors)), auth, period, epoch)
     raise RuntimeError(f"No usable TESS light curves for TIC {tic}")
 
 
@@ -519,15 +596,16 @@ def main():
     if missing:
         report["errors"].append(f"TIC is missing {missing}; used Sun-like fallback values, so derived-parameter tests are unreliable")
 
-    t, raw, flux, err, sectors, author = light_curve(a.tic, a.epoch, a.period, dur_days)
-    report["data"] = {"author": author, "sectors": sectors, "n_cadences": int(len(t))}
+    t, raw, flux, err, sectors, author, period, epoch = light_curve(a.tic, a.epoch, a.period, dur_days)
+    report["data"] = {"author": author, "sectors": sectors, "n_cadences": int(len(t)),
+                      "period_days": period, "epoch_btjd": epoch, "ephemeris_refined": (period, epoch) != (a.period, a.epoch)}
 
-    leo = stage("leo_vetter", lambda: run_leo(a.tic, t, raw, flux, err, a.period,
-                                              a.epoch, dur_days, star, sectors,
+    leo = stage("leo_vetter", lambda: run_leo(a.tic, t, raw, flux, err, period,
+                                              epoch, dur_days, star, sectors,
                                               not a.no_pixel, a.out))
     if not a.no_triceratops and "depth" in leo:
         stage("triceratops", lambda: run_triceratops_limited(
-            (a.tic, t, flux, err, a.period, a.epoch, dur_days, max(leo["depth"], 1e-6),
+            (a.tic, t, flux, err, period, epoch, dur_days, max(leo["depth"], 1e-6),
              sectors, a.draws, a.runs, a.cache, a.max_fpp, a.max_nfpp,
              a.tri_budget), DEFAULTS["triceratops_hard_limit_min"]))
     xm = stage("crossmatch", lambda: crossmatch(a.tic, a.period, DEFAULTS["period_tol"],
